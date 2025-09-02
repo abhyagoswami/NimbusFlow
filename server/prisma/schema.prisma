@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model events {
+  id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  org_id        String        @db.Uuid
+  name          String
+  status        String        @default("planning")
+  starts_at     DateTime?     @db.Timestamptz(6)
+  ends_at       DateTime?     @db.Timestamptz(6)
+  timezone      String?       @default("Australia/Brisbane")
+  venue_name    String?
+  venue_address String?
+  venue_info    String?
+  settings      String?
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  organisations organisations @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  guests        guests[]
+}
+
+model organisations {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String
+  email      String?  @db.Citext
+  phone      String?
+  address    String?
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  events     events[]
+  users      users[]
+}
+
+model users {
+  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  org_id        String?        @db.Uuid
+  email         String         @unique @db.Citext
+  phone         String?
+  full_name     String?
+  created_at    DateTime       @default(now()) @db.Timestamptz(6)
+  organisations organisations? @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model guests {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  event_id     String   @db.Uuid
+  first_name   String?
+  last_name    String?
+  email        String?  @db.Citext
+  phone        String?
+  organisation String?
+  external_ref String?
+  claim_code   String?  @unique
+  created_at   DateTime @default(now()) @db.Timestamp(6)
+  events       events   @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}

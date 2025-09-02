@@ -1,0 +1,19 @@
+# Get the image
+FROM node:20-alpine
+
+# Change directory to working directory
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+
+RUN npm ci
+
+# Copy all the client files inside the container
+# This will be commented out when hot reloading is implemented for client
+COPY . .
+
+# Expose the container port and run the app
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

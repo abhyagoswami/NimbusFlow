@@ -1,0 +1,59 @@
+services:
+  # PostgreSQL Database Service
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    image: server-db:latest
+    pull_policy: build
+    container_name: psql-db
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: appdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/initialize:/docker-entrypoint-initdb.d
+    networks:
+      - backend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dev -d appdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Express Application Service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    image: server-app:latest
+    pull_policy: build
+    container_name: express-app
+    environment:
+      # Database connection using internal Docker hostname 'db'
+      DATABASE_URL: "postgresql://dev:dev@db:5432/appdb"
+      NODE_ENV: development
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+# Networks
+networks:
+  backend:
+    driver: bridge
+    name: nimbus-backend
+
+# Volumes
+volumes:
+  pgdata:
+    name: nimbus-pgdata

@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:3000
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Get Users
+GET {{baseUrl}}/get-users
+
+### Test user creation
+GET {{baseUrl}}/test-db

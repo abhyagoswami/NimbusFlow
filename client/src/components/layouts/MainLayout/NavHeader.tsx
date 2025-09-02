@@ -12,8 +12,13 @@ export const NavHeader = () => {
           <div className="flex items-center">
             <Link
               to="/"
-              className="text-2xl font-bold hover:text-primary transition-colors"
+              className="text-2xl font-bold hover:text-primary transition-colors flex items-center"
             >
+              <img
+                src="nimbusflow-icon.png"
+                alt="nimbus flow icon"
+                className="inline-block w-12 mr-2"
+              />
               NimbusFlow
             </Link>
           </div>

@@ -33,8 +33,8 @@ export const DaysTillActiveProgressBar = ({
     return progressPercent < 0
       ? 0
       : progressPercent > 100
-      ? 100
-      : progressPercent;
+        ? 100
+        : progressPercent;
   }, [daysAway, activeAtDate]);
 
   React.useEffect(() => {

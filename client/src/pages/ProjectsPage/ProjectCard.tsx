@@ -39,8 +39,8 @@ export const ProjectCard = ({ project, imgSrc }: ProjectCardProps) => {
             </Badge>
           </CardItem>
         </div>
-        <CardItem translateZ="60" className="text-start mt-2">
-          <Typography.Muted className="text-xs line-clamp-2">
+        <CardItem translateZ="60" className="text-start">
+          <Typography.Muted className="text-sm line-clamp-2">
             {project.description}
           </Typography.Muted>
         </CardItem>

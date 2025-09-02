@@ -1,0 +1,853 @@
+[
+  {
+    "id": "activity-3",
+    "date": "2025-08-31T12:00:18.714Z",
+    "guest": {
+      "id": "9f593477-3b53-4abd-8ddf-b88e0fecafd8",
+      "name": "Pauline Stamm",
+      "email": "Lexi_Kreiger@gmail.com",
+      "status": "declined",
+      "tags": [
+        "Guest of Honor",
+        "Exhibitor",
+        "Sponsor"
+      ],
+      "constraints": [
+        "No Dairy"
+      ],
+      "notes": "Antepono peccatus aliqua cum caste celo baiulus vitiosus auctor culpa.",
+      "createdAt": "2025-06-14T19:23:13.809Z",
+      "role": "guest",
+      "numberOfGuests": 4
+    },
+    "project": {
+      "id": "10",
+      "title": "Birthday Bash",
+      "description": "Party layout for a milestone birthday, with a dance floor, buffet, and lounge seating.",
+      "status": "Active",
+      "createdAt": "2025-08-15T02:05:45.194Z",
+      "updatedAt": "2025-08-19T11:28:38.563Z",
+      "activeAt": "2025-08-10T09:45:11.170Z",
+      "members": [
+        "Lurline9",
+        "Drew.Beier87",
+        "Deondre.Huels83"
+      ]
+    }
+  },
+  {
+    "id": "activity-6",
+    "date": "2025-08-31T10:38:04.714Z",
+    "guest": {
+      "id": "2ba7f133-c553-4f15-b974-c94411e011ce",
+      "name": "Arlene Hirthe-Conn",
+      "email": "Margarete_Fadel@hotmail.com",
+      "status": "staff",
+      "tags": [],
+      "constraints": [
+        "Vegetarian"
+      ],
+      "notes": "Currus nobis subiungo cubicularis clarus placeat sollicito.",
+      "createdAt": "2023-12-29T15:04:19.943Z",
+      "role": "admin",
+      "numberOfGuests": 6
+    },
+    "project": {
+      "id": "10",
+      "title": "Birthday Bash",
+      "description": "Party layout for a milestone birthday, with a dance floor, buffet, and lounge seating.",
+      "status": "Active",
+      "createdAt": "2025-08-15T02:05:45.194Z",
+      "updatedAt": "2025-08-19T11:28:38.563Z",
+      "activeAt": "2025-08-10T09:45:11.170Z",
+      "members": [
+        "Lurline9",
+        "Drew.Beier87",
+        "Deondre.Huels83"
+      ]
+    }
+  },
+  {
+    "id": "activity-15",
+    "date": "2025-08-31T07:27:43.714Z",
+    "guest": {
+      "id": "f44f4104-808a-4743-a9a3-11c1cb21a6fe",
+      "name": "Miriam Schumm I",
+      "email": "Gabe_Pacocha@hotmail.com",
+      "status": "invited",
+      "tags": [],
+      "constraints": [
+        "Vegan",
+        "Vegetarian"
+      ],
+      "notes": "Triduana atrocitas acceptus vis traho.",
+      "createdAt": "2024-02-27T20:55:18.884Z",
+      "role": "guest",
+      "numberOfGuests": 1
+    },
+    "project": {
+      "id": "6",
+      "title": "Art Exhibition",
+      "description": "Gallery-style layout for an art exhibition, featuring display walls, lighting, and open walkways.",
+      "status": "Planning",
+      "createdAt": "2024-10-10T11:20:33.188Z",
+      "updatedAt": "2024-10-19T09:03:11.810Z",
+      "activeAt": "2025-08-29T09:45:11.170Z",
+      "members": [
+        "Nina_Ullrich79",
+        "Ned84"
+      ]
+    }
+  },
+  {
+    "id": "activity-2",
+    "date": "2025-08-31T06:55:54.714Z",
+    "guest": {
+      "id": "fe393982-d48d-416f-913b-7a74e5f1a936",
+      "name": "Marie Rutherford",
+      "email": "Bettye35@yahoo.com",
+      "status": "invited",
+      "tags": [
+        "Volunteer",
+        "Speaker"
+      ],
+      "constraints": [
+        "No Nuts"
+      ],
+      "notes": "Ceno error arceo sortitus cibo.",
+      "createdAt": "2024-11-01T05:05:05.376Z",
+      "role": "guest",
+      "numberOfGuests": 2
+    },
+    "project": {
+      "id": "10",
+      "title": "Birthday Bash",
+      "description": "Party layout for a milestone birthday, with a dance floor, buffet, and lounge seating.",
+      "status": "Active",
+      "createdAt": "2025-08-15T02:05:45.194Z",
+      "updatedAt": "2025-08-19T11:28:38.563Z",
+      "activeAt": "2025-08-10T09:45:11.170Z",
+      "members": [
+        "Lurline9",
+        "Drew.Beier87",
+        "Deondre.Huels83"
+      ]
+    }
+  },
+  {
+    "id": "activity-18",
+    "date": "2025-08-31T04:57:09.714Z",
+    "guest": {
+      "id": "68d7c39e-33d0-469d-bf59-34445effec91",
+      "name": "Annette Windler",
+      "email": "Fletcher93@hotmail.com",
+      "status": "accepted",
+      "tags": [
+        "Speaker",
+        "Panelist"
+      ],
+      "constraints": [
+        "Vegetarian"
+      ],
+      "notes": "Ocer valetudo acies ullus aestivus tergo arguo trado solitudo canto.",
+      "createdAt": "2023-10-30T08:49:50.244Z",
+      "role": "guest",
+      "numberOfGuests": 1
+    },
+    "project": {
+      "id": "9",
+      "title": "Fashion Show",
+      "description": "Runway layout for a fashion show, with seating for guests and backstage prep areas.",
+      "status": "Completed",
+      "createdAt": "2025-08-13T02:14:09.630Z",
+      "updatedAt": "2025-08-21T22:41:52.504Z",
+      "activeAt": null,
+      "members": [
+        "Faye6",
+        "Liliana.Kohler39",
+        "Annabelle71",
+        "Norwood.Treutel"
+      ]
+    }
+  },
+  {
+    "id": "activity-9",
+    "date": "2025-08-31T04:48:52.714Z",
+    "guest": {
+      "id": "dcc648c1-699f-41a8-b3d0-00068c0557d2",
+      "name": "Steven Kuhlman",
+      "email": "Javonte67@yahoo.com",
+      "status": "invited",
+      "tags": [
+        "Speaker",
+        "Panelist",
+        "Exhibitor"
+      ],
+      "constraints": [
+        "Allergy"
+      ],
+      "notes": "Dolorum voluptas decretum.",
+      "createdAt": "2024-01-29T08:33:25.085Z",
+      "role": "guest",
+      "numberOfGuests": 1
+    },
+    "project": {
+      "id": "2",
+      "title": "Tech Expo 2025",
+      "description": "Open expo hall layout for the annual Tech Expo, with modular booths, demo zones, and a networking lounge.",
+      "status": "Planning",
+      "createdAt": "2025-05-20T15:30:22.093Z",
+      "updatedAt": "2025-06-18T10:26:55.764Z",
+      "activeAt": "2025-08-25T09:45:11.169Z",
+      "members": [
+        "Elwyn.Kuhic",
+        "Frieda.Skiles",
+        "Percival_Connelly63",
+        "Teagan_Kessler"
+      ]
+    }
+  },
+  {
+    "id": "activity-25",
+    "date": "2025-08-31T02:14:52.714Z",
+    "guest": {
+      "id": "f7bc3056-bacb-4a35-bee0-af092366cbee",
+      "name": "Linda Renner",
+      "email": "Lorine_Rippin@hotmail.com",
+      "status": "invited",
+      "tags": [
+        "VIP",
+        "Organizer",
+        "Press"
+      ],
+      "constraints": [],
+      "notes": "Derideo cernuus rem audax crastinus molestias.",
+      "createdAt": "2025-01-27T17:44:25.686Z",
+      "role": "guest",
+      "numberOfGuests": 2
+    },
+    "project": {
+      "id": "6",
+      "title": "Art Exhibition",
+      "description": "Gallery-style layout for an art exhibition, featuring display walls, lighting, and open walkways.",
+      "status": "Planning",
+      "createdAt": "2024-10-10T11:20:33.188Z",
+      "updatedAt": "2024-10-19T09:03:11.810Z",
+      "activeAt": "2025-08-29T09:45:11.170Z",
+      "members": [
+        "Nina_Ullrich79",
+        "Ned84"
+      ]
+    }
+  },
+  {
+    "id": "activity-14",
+    "date": "2025-08-31T02:02:47.714Z",
+    "guest": {
+      "id": "9912f444-5714-4320-a079-b587320ff562",
+      "name": "Kate Hoeger III",
+      "email": "Andreanne4@gmail.com",
+      "status": "declined",
+      "tags": [
+        "Panelist",
+        "Guest of Honor"
+      ],
+      "constraints": [
+        "Wheelchair"
+      ],
+      "notes": "Dedico nesciunt amo absens ver voro comis.",
+      "createdAt": "2024-12-05T13:28:47.047Z",
+      "role": "guest",
+      "numberOfGuests": 1
+    },
+    "project": {
+      "id": "2",
+      "title": "Tech Expo 2025",
+      "description": "Open expo hall layout for the annual Tech Expo, with modular booths, demo zones, and a networking lounge.",
+      "status": "Planning",
+      "createdAt": "2025-05-20T15:30:22.093Z",
+      "updatedAt": "2025-06-18T10:26:55.764Z",
+      "activeAt": "2025-08-25T09:45:11.169Z",
+      "members": [
+        "Elwyn.Kuhic",
+        "Frieda.Skiles",
+        "Percival_Connelly63",
+        "Teagan_Kessler"
+      ]
+    }
+  },
+  {
+    "id": "activity-11",
+    "date": "2025-08-30T12:58:19.714Z",
+    "guest": {
+      "id": "bd8f5593-8745-4e95-9698-e4e42f130876",
+      "name": "Jake Lueilwitz",
+      "email": "Logan51@gmail.com",
+      "status": "staff",
+      "tags": [
+        "Press"
+      ],
+      "constraints": [
+        "Vegan"
+      ],
+      "notes": "Debitis aperio pax delego cedo spectaculum sustineo tibi degenero.",
+      "createdAt": "2024-05-01T04:56:12.499Z",
+      "role": "admin",
+      "numberOfGuests": 5
+    },
+    "project": {
+      "id": "4",
+      "title": "Annual Gala Dinner",
+      "description": "Banquet layout for a formal dinner event, with round tables, a stage for speeches, and a dance floor.",
+      "status": "Completed",
+      "createdAt": "2025-02-27T05:06:38.486Z",
+      "updatedAt": "2025-03-29T17:21:25.594Z",
+      "activeAt": "2025-09-08T09:45:11.169Z",
+      "members": [
+        "Precious_Auer98",
+        "Joanie_Ankunding"
+      ]
+    }
+  },
+  {
+    "id": "activity-23",
+    "date": "2025-08-30T04:55:50.714Z",
+    "guest": {
+      "id": "87c5ce1d-4097-4b9a-9851-f99ccd6aafde",
+      "name": "Johnathan McLaughlin",
+      "email": "Maybelle1@yahoo.com",
+      "status": "staff",
+      "tags": [
+        "Speaker",
+        "Organizer"
+      ],
+      "constraints": [
+        "No Alcohol",
+        "Gluten Free"
+      ],
+      "notes": "Custodia tricesimus cras spectaculum.",
+      "createdAt": "2025-05-19T05:32:57.046Z",
+      "role": "planner",
+      "numberOfGuests": 6
+    },
+    "project": {
+      "id": "1",
+      "title": "Jack's Wedding",
+      "description": "Elegant ballroom layout for Jack and Emma's wedding, featuring a central dance floor, guest tables, and a stage for the band.",
+      "status": "Active",
+      "createdAt": "2025-01-05T16:37:47.013Z",
+      "updatedAt": "2025-01-14T20:53:10.024Z",
+      "activeAt": "2025-09-13T09:45:11.168Z",
+      "members": [
+        "Joanie22",
+        "Jamarcus_Batz-Gutkowski"
+      ]
+    }
+  },
+  {
+    "id": "activity-20",
+    "date": "2025-08-30T03:08:52.714Z",
+    "guest": {
+      "id": "59bd0cc6-26cb-48fc-9b0d-52622a66174a",
+      "name": "Rickey Renner",
+      "email": "Cyril88@hotmail.com",
+      "status": "accepted",
+      "tags": [
+        "Organizer"
+      ],
+      "constraints": [],
+      "notes": "Thorax decumbo caries eius vomica celebrer tot necessitatibus varius.",
+      "createdAt": "2025-07-30T21:24:57.091Z",
+      "role": "guest",
+      "numberOfGuests": 3
+    },
+    "project": {
+      "id": "7",
+      "title": "Charity Auction",
+      "description": "Auction hall setup for a charity event, with item displays, a stage for bidding, and a cocktail area.",
+      "status": "Planning",
+      "createdAt": "2025-01-08T13:51:50.111Z",
+      "updatedAt": "2025-05-20T15:20:19.101Z",
+      "activeAt": null,
+      "members": [
+        "Bret71",
+        "Greyson_Koss"
+      ]
+    }
+  },
+  {
+    "id": "activity-1",
+    "date": "2025-08-30T02:14:18.714Z",
+    "guest": {
+      "id": "f274c442-f951-48db-9a7e-a1f108443304",
+      "name": "Edna Mraz",
+      "email": "Talia.Daniel49@hotmail.com",
+      "status": "staff",
+      "tags": [
+        "Guest of Honor",
+        "Panelist"
+      ],
+      "constraints": [],
+      "notes": "Comparo aggero depono abbas tollo.",
+      "createdAt": "2024-12-18T12:52:57.598Z",
+      "role": "admin",
+      "numberOfGuests": 8
+    },
+    "project": {
+      "id": "1",
+      "title": "Jack's Wedding",
+      "description": "Elegant ballroom layout for Jack and Emma's wedding, featuring a central dance floor, guest tables, and a stage for the band.",
+      "status": "Active",
+      "createdAt": "2025-01-05T16:37:47.013Z",
+      "updatedAt": "2025-01-14T20:53:10.024Z",
+      "activeAt": "2025-09-13T09:45:11.168Z",
+      "members": [
+        "Joanie22",
+        "Jamarcus_Batz-Gutkowski"
+      ]
+    }
+  },
+  {
+    "id": "activity-17",
+    "date": "2025-08-29T23:48:38.714Z",
+    "guest": {
+      "id": "42ba3489-1d76-4258-be4f-57801b924c01",
+      "name": "Kevin Pouros",
+      "email": "Elian17@gmail.com",
+      "status": "accepted",
+      "tags": [],
+      "constraints": [
+        "Wheelchair",
+        "Vegetarian"
+      ],
+      "notes": "Tres pecus vindico cimentarius modi itaque causa totus conspergo utilis.",
+      "createdAt": "2025-03-17T23:36:18.222Z",
+      "role": "guest",
+      "numberOfGuests": 3
+    },
+    "project": {
+      "id": "3",
+      "title": "Startup Pitch Night",
+      "description": "Theater-style seating for a pitch event, with a main stage, judges' table, and audience area.",
+      "status": "Completed",
+      "createdAt": "2024-11-19T15:34:20.516Z",
+      "updatedAt": "2025-03-13T05:44:29.151Z",
+      "activeAt": "2025-09-20T09:45:11.169Z",
+      "members": [
+        "Modesta82",
+        "Sydnie68",
+        "Easter.Jacobson",
+        "Arvilla36"
+      ]
+    }
+  },
+  {
+    "id": "activity-10",
+    "date": "2025-08-29T22:30:47.714Z",
+    "guest": {
+      "id": "cc49a1d7-6f5b-46c5-be4c-2a12647c56f6",
+      "name": "Nancy Casper-Bradtke",
+      "email": "Miles_Ernser18@hotmail.com",
+      "status": "staff",
+      "tags": [
+        "Guest of Honor"
+      ],
+      "constraints": [
+        "Vegan",
+        "Gluten Free"
+      ],
+      "notes": "Vulgaris uberrime suus iste.",
+      "createdAt": "2025-01-25T14:43:38.736Z",
+      "role": "admin",
+      "numberOfGuests": 5
+    },
+    "project": {
+      "id": "5",
+      "title": "Medical Conference",
+      "description": "Conference layout for medical professionals, with lecture halls, poster sessions, and networking areas.",
+      "status": "Planning",
+      "createdAt": "2025-01-11T09:27:46.575Z",
+      "updatedAt": "2025-07-11T08:58:32.441Z",
+      "activeAt": "2025-09-03T09:45:11.169Z",
+      "members": [
+        "Stephany85",
+        "Marques_Hirthe85",
+        "Jefferey_Waters56"
+      ]
+    }
+  },
+  {
+    "id": "activity-21",
+    "date": "2025-08-29T12:12:03.714Z",
+    "guest": {
+      "id": "f274c442-f951-48db-9a7e-a1f108443304",
+      "name": "Edna Mraz",
+      "email": "Talia.Daniel49@hotmail.com",
+      "status": "staff",
+      "tags": [
+        "Guest of Honor",
+        "Panelist"
+      ],
+      "constraints": [],
+      "notes": "Comparo aggero depono abbas tollo.",
+      "createdAt": "2024-12-18T12:52:57.598Z",
+      "role": "admin",
+      "numberOfGuests": 8
+    },
+    "project": {
+      "id": "7",
+      "title": "Charity Auction",
+      "description": "Auction hall setup for a charity event, with item displays, a stage for bidding, and a cocktail area.",
+      "status": "Planning",
+      "createdAt": "2025-01-08T13:51:50.111Z",
+      "updatedAt": "2025-05-20T15:20:19.101Z",
+      "activeAt": null,
+      "members": [
+        "Bret71",
+        "Greyson_Koss"
+      ]
+    }
+  },
+  {
+    "id": "activity-5",
+    "date": "2025-08-29T11:29:47.714Z",
+    "guest": {
+      "id": "0cba61d3-44d9-4282-a396-e56273c69d52",
+      "name": "Miguel Considine",
+      "email": "Eda71@gmail.com",
+      "status": "declined",
+      "tags": [
+        "Sponsor"
+      ],
+      "constraints": [
+        "No Nuts",
+        "No Dairy"
+      ],
+      "notes": "Celebrer vigilo corrumpo ante desino.",
+      "createdAt": "2024-07-22T09:59:21.548Z",
+      "role": "guest",
+      "numberOfGuests": 3
+    },
+    "project": {
+      "id": "2",
+      "title": "Tech Expo 2025",
+      "description": "Open expo hall layout for the annual Tech Expo, with modular booths, demo zones, and a networking lounge.",
+      "status": "Planning",
+      "createdAt": "2025-05-20T15:30:22.093Z",
+      "updatedAt": "2025-06-18T10:26:55.764Z",
+      "activeAt": "2025-08-25T09:45:11.169Z",
+      "members": [
+        "Elwyn.Kuhic",
+        "Frieda.Skiles",
+        "Percival_Connelly63",
+        "Teagan_Kessler"
+      ]
+    }
+  },
+  {
+    "id": "activity-16",
+    "date": "2025-08-29T10:43:21.714Z",
+    "guest": {
+      "id": "cab9df32-d212-4e23-a832-9e33844b108e",
+      "name": "Johnny Breitenberg",
+      "email": "Neoma.Romaguera67@yahoo.com",
+      "status": "invited",
+      "tags": [],
+      "constraints": [
+        "No Dairy"
+      ],
+      "notes": "Angelus taedium dedecor.",
+      "createdAt": "2024-05-15T03:56:54.803Z",
+      "role": "guest",
+      "numberOfGuests": 3
+    },
+    "project": {
+      "id": "6",
+      "title": "Art Exhibition",
+      "description": "Gallery-style layout for an art exhibition, featuring display walls, lighting, and open walkways.",
+      "status": "Planning",
+      "createdAt": "2024-10-10T11:20:33.188Z",
+      "updatedAt": "2024-10-19T09:03:11.810Z",
+      "activeAt": "2025-08-29T09:45:11.170Z",
+      "members": [
+        "Nina_Ullrich79",
+        "Ned84"
+      ]
+    }
+  },
+  {
+    "id": "activity-7",
+    "date": "2025-08-29T09:49:55.714Z",
+    "guest": {
+      "id": "acdd22c5-da9f-439b-8b6f-624a959c3e8d",
+      "name": "Sara Stamm",
+      "email": "Litzy.Jacobson@yahoo.com",
+      "status": "declined",
+      "tags": [
+        "Family"
+      ],
+      "constraints": [
+        "No Dairy"
+      ],
+      "notes": "Vitae odio cura.",
+      "createdAt": "2024-12-18T15:24:22.819Z",
+      "role": "guest",
+      "numberOfGuests": 8
+    },
+    "project": {
+      "id": "5",
+      "title": "Medical Conference",
+      "description": "Conference layout for medical professionals, with lecture halls, poster sessions, and networking areas.",
+      "status": "Planning",
+      "createdAt": "2025-01-11T09:27:46.575Z",
+      "updatedAt": "2025-07-11T08:58:32.441Z",
+      "activeAt": "2025-09-03T09:45:11.169Z",
+      "members": [
+        "Stephany85",
+        "Marques_Hirthe85",
+        "Jefferey_Waters56"
+      ]
+    }
+  },
+  {
+    "id": "activity-22",
+    "date": "2025-08-29T09:44:58.714Z",
+    "guest": {
+      "id": "3ee96bea-ecff-48b7-9f46-6938659bf414",
+      "name": "Alvin Kihn DDS",
+      "email": "Camron_Trantow62@yahoo.com",
+      "status": "staff",
+      "tags": [
+        "Speaker"
+      ],
+      "constraints": [
+        "Gluten Free",
+        "Vegetarian"
+      ],
+      "notes": "Virtus blanditiis fugit tolero.",
+      "createdAt": "2024-10-22T06:28:46.698Z",
+      "role": "planner",
+      "numberOfGuests": 5
+    },
+    "project": {
+      "id": "2",
+      "title": "Tech Expo 2025",
+      "description": "Open expo hall layout for the annual Tech Expo, with modular booths, demo zones, and a networking lounge.",
+      "status": "Planning",
+      "createdAt": "2025-05-20T15:30:22.093Z",
+      "updatedAt": "2025-06-18T10:26:55.764Z",
+      "activeAt": "2025-08-25T09:45:11.169Z",
+      "members": [
+        "Elwyn.Kuhic",
+        "Frieda.Skiles",
+        "Percival_Connelly63",
+        "Teagan_Kessler"
+      ]
+    }
+  },
+  {
+    "id": "activity-24",
+    "date": "2025-08-29T08:43:45.714Z",
+    "guest": {
+      "id": "3a535043-1d36-4412-8e6f-c1e5c81e3dcf",
+      "name": "Dr. Merle Brown",
+      "email": "Elfrieda.Torphy@gmail.com",
+      "status": "invited",
+      "tags": [
+        "Panelist"
+      ],
+      "constraints": [],
+      "notes": "Necessitatibus vinco capio ceno bos.",
+      "createdAt": "2023-10-30T11:15:16.731Z",
+      "role": "guest",
+      "numberOfGuests": 3
+    },
+    "project": {
+      "id": "9",
+      "title": "Fashion Show",
+      "description": "Runway layout for a fashion show, with seating for guests and backstage prep areas.",
+      "status": "Completed",
+      "createdAt": "2025-08-13T02:14:09.630Z",
+      "updatedAt": "2025-08-21T22:41:52.504Z",
+      "activeAt": null,
+      "members": [
+        "Faye6",
+        "Liliana.Kohler39",
+        "Annabelle71",
+        "Norwood.Treutel"
+      ]
+    }
+  },
+  {
+    "id": "activity-4",
+    "date": "2025-08-29T04:32:52.714Z",
+    "guest": {
+      "id": "b3912b4a-3a96-4a63-9df5-07197b84d869",
+      "name": "Felipe Langosh",
+      "email": "Maxie.Wilkinson5@gmail.com",
+      "status": "invited",
+      "tags": [
+        "Family",
+        "Press",
+        "Volunteer"
+      ],
+      "constraints": [
+        "Allergy",
+        "No Dairy"
+      ],
+      "notes": "Trucido accusamus civitas impedit patruus eaque coruscus desparatus.",
+      "createdAt": "2024-12-15T14:34:58.073Z",
+      "role": "guest",
+      "numberOfGuests": 3
+    },
+    "project": {
+      "id": "6",
+      "title": "Art Exhibition",
+      "description": "Gallery-style layout for an art exhibition, featuring display walls, lighting, and open walkways.",
+      "status": "Planning",
+      "createdAt": "2024-10-10T11:20:33.188Z",
+      "updatedAt": "2024-10-19T09:03:11.810Z",
+      "activeAt": "2025-08-29T09:45:11.170Z",
+      "members": [
+        "Nina_Ullrich79",
+        "Ned84"
+      ]
+    }
+  },
+  {
+    "id": "activity-19",
+    "date": "2025-08-29T02:34:59.714Z",
+    "guest": {
+      "id": "f44f4104-808a-4743-a9a3-11c1cb21a6fe",
+      "name": "Miriam Schumm I",
+      "email": "Gabe_Pacocha@hotmail.com",
+      "status": "invited",
+      "tags": [],
+      "constraints": [
+        "Vegan",
+        "Vegetarian"
+      ],
+      "notes": "Triduana atrocitas acceptus vis traho.",
+      "createdAt": "2024-02-27T20:55:18.884Z",
+      "role": "guest",
+      "numberOfGuests": 1
+    },
+    "project": {
+      "id": "3",
+      "title": "Startup Pitch Night",
+      "description": "Theater-style seating for a pitch event, with a main stage, judges' table, and audience area.",
+      "status": "Completed",
+      "createdAt": "2024-11-19T15:34:20.516Z",
+      "updatedAt": "2025-03-13T05:44:29.151Z",
+      "activeAt": "2025-09-20T09:45:11.169Z",
+      "members": [
+        "Modesta82",
+        "Sydnie68",
+        "Easter.Jacobson",
+        "Arvilla36"
+      ]
+    }
+  },
+  {
+    "id": "activity-12",
+    "date": "2025-08-29T01:47:41.714Z",
+    "guest": {
+      "id": "adceded7-3907-4f46-8884-712e2e6cdea4",
+      "name": "Mr. Josh Wunsch",
+      "email": "Carlotta.Mueller90@gmail.com",
+      "status": "accepted",
+      "tags": [
+        "Panelist",
+        "Performer",
+        "Speaker"
+      ],
+      "constraints": [],
+      "notes": "Vesper abeo adfero maiores soluta crastinus.",
+      "createdAt": "2024-01-02T21:20:22.898Z",
+      "role": "guest",
+      "numberOfGuests": 1
+    },
+    "project": {
+      "id": "10",
+      "title": "Birthday Bash",
+      "description": "Party layout for a milestone birthday, with a dance floor, buffet, and lounge seating.",
+      "status": "Active",
+      "createdAt": "2025-08-15T02:05:45.194Z",
+      "updatedAt": "2025-08-19T11:28:38.563Z",
+      "activeAt": "2025-08-10T09:45:11.170Z",
+      "members": [
+        "Lurline9",
+        "Drew.Beier87",
+        "Deondre.Huels83"
+      ]
+    }
+  },
+  {
+    "id": "activity-8",
+    "date": "2025-08-29T00:42:48.714Z",
+    "guest": {
+      "id": "dcc648c1-699f-41a8-b3d0-00068c0557d2",
+      "name": "Steven Kuhlman",
+      "email": "Javonte67@yahoo.com",
+      "status": "invited",
+      "tags": [
+        "Speaker",
+        "Panelist",
+        "Exhibitor"
+      ],
+      "constraints": [
+        "Allergy"
+      ],
+      "notes": "Dolorum voluptas decretum.",
+      "createdAt": "2024-01-29T08:33:25.085Z",
+      "role": "guest",
+      "numberOfGuests": 1
+    },
+    "project": {
+      "id": "1",
+      "title": "Jack's Wedding",
+      "description": "Elegant ballroom layout for Jack and Emma's wedding, featuring a central dance floor, guest tables, and a stage for the band.",
+      "status": "Active",
+      "createdAt": "2025-01-05T16:37:47.013Z",
+      "updatedAt": "2025-01-14T20:53:10.024Z",
+      "activeAt": "2025-09-13T09:45:11.168Z",
+      "members": [
+        "Joanie22",
+        "Jamarcus_Batz-Gutkowski"
+      ]
+    }
+  },
+  {
+    "id": "activity-13",
+    "date": "2025-08-29T00:00:10.714Z",
+    "guest": {
+      "id": "bd8f5593-8745-4e95-9698-e4e42f130876",
+      "name": "Jake Lueilwitz",
+      "email": "Logan51@gmail.com",
+      "status": "staff",
+      "tags": [
+        "Press"
+      ],
+      "constraints": [
+        "Vegan"
+      ],
+      "notes": "Debitis aperio pax delego cedo spectaculum sustineo tibi degenero.",
+      "createdAt": "2024-05-01T04:56:12.499Z",
+      "role": "admin",
+      "numberOfGuests": 5
+    },
+    "project": {
+      "id": "1",
+      "title": "Jack's Wedding",
+      "description": "Elegant ballroom layout for Jack and Emma's wedding, featuring a central dance floor, guest tables, and a stage for the band.",
+      "status": "Active",
+      "createdAt": "2025-01-05T16:37:47.013Z",
+      "updatedAt": "2025-01-14T20:53:10.024Z",
+      "activeAt": "2025-09-13T09:45:11.168Z",
+      "members": [
+        "Joanie22",
+        "Jamarcus_Batz-Gutkowski"
+      ]
+    }
+  }
+]

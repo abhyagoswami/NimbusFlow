@@ -44,7 +44,7 @@
 :root {
   --background: hsl(231.4 4.9% 94.6%);
   --foreground: hsl(60 20% 10%);
-  --card: hsl(231.4 4.9% 86.6%);
+  --card: hsl(231.4 4.9% 88.6%);
   --card-foreground: hsl(60 20% 10%);
   --popover: hsl(231.4 5.300000000000001% 83.6%);
   --popover-foreground: hsl(228.5 0% 15.099999999999994%);
@@ -54,7 +54,7 @@
   --secondary-foreground: hsl(264.2 36.7% 90%);
   --muted: hsl(231.4 5.300000000000001% 83.6%);
   --muted-foreground: hsl(60 20% 33.900000000000006%);
-  --accent: hsl(231.4 4.9% 94.6%);
+  --accent: hsl(231.4 6% 78%);
   --accent-foreground: hsl(60 20% 10%);
   --destructive: hsl(0 90% 33.3%);
   --destructive-foreground: hsl(360 70.3% 90%);
@@ -62,11 +62,11 @@
   --input: hsl(229.6 5% 70%);
   --ring: hsl(325.5 90% 26.299999999999997%);
   --radius: 0.5rem;
-  --chart-1: hsl(325.5 90% 80%);
-  --chart-2: hsl(264.7 79.5% 80%);
-  --chart-3: hsl(31 90% 80%);
-  --chart-4: hsl(31 90% 80%);
-  --chart-5: hsl(325.5 90% 80%);
+  --chart-1: hsl(325.5 90% 26.299999999999997%);
+  --chart-2: hsl(264.7 79.5% 22.400000000000006%);
+  --chart-3: hsl(31 85% 45%);
+  --chart-4: hsl(190 85% 35%);
+  --chart-5: hsl(325.5 85% 40%);
 
   --sidebar-background: hsl(231 5% 92%);
   --sidebar-foreground: hsl(60 20% 31%);
@@ -76,6 +76,7 @@
   --sidebar-accent-foreground: hsl(60 20% 10%);
   --sidebar-border: hsl(230 5% 67%);
   --sidebar-ring: hsl(326 90% 23%);
+  --sidebar: hsl(0 0% 98%);
 }
 
 .dark {
@@ -91,7 +92,7 @@
   --secondary-foreground: hsl(264.2 46.7% 5.7%);
   --muted: hsl(231.4 15.3% 16.4%);
   --muted-foreground: hsl(60 30% 66.1%);
-  --accent: hsl(231.4 14.9% 18.4%);
+  --accent: hsl(231.4 15% 28%);
   --accent-foreground: hsl(60 30% 96.1%);
   --destructive: hsl(0 100% 66.7%);
   --destructive-foreground: hsl(360 80.3% 4.8%);
@@ -113,6 +114,7 @@
   --sidebar-accent-foreground: hsl(60 30% 96.1%);
   --sidebar-border: hsl(230 15% 22%);
   --sidebar-ring: hsl(326 100% 66%);
+  --sidebar: hsl(240 5.9% 10%);
 }
 
 @layer base {
@@ -194,3 +196,9 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 } */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
