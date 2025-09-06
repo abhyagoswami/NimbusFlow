@@ -8,19 +8,24 @@ datasource db {
 }
 
 model events {
-  id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  org_id        String        @db.Uuid
-  name          String
-  status        String        @default("planning")
-  starts_at     DateTime?     @db.Timestamptz(6)
-  ends_at       DateTime?     @db.Timestamptz(6)
-  timezone      String?       @default("Australia/Brisbane")
+  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title         String
+  description   String?
+  org_id        String?        @db.Uuid
+  status        event_status   @default(planning)
+  starts_at     DateTime?      @db.Timestamptz(6)
+  ends_at       DateTime?      @db.Timestamptz(6)
+  timezone      String?        @default("Australia/Brisbane")
   venue_name    String?
   venue_address String?
   venue_info    String?
   settings      String?
-  created_at    DateTime      @default(now()) @db.Timestamptz(6)
-  organisations organisations @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  created_at    DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime       @default(now()) @db.Timestamptz(6)
+  active_at     DateTime       @default(now()) @db.Timestamptz(6)
+  floorplandata Json           @default("{}")
+  organisations organisations? @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  floorplans    floorplans[]
   guests        guests[]
 }
 
@@ -46,15 +51,77 @@ model users {
 }
 
 model guests {
-  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  event_id     String   @db.Uuid
-  first_name   String?
-  last_name    String?
-  email        String?  @db.Citext
-  phone        String?
-  organisation String?
-  external_ref String?
-  claim_code   String?  @unique
-  created_at   DateTime @default(now()) @db.Timestamp(6)
-  events       events   @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String
+  email        String?      @db.Citext
+  event_id     String       @db.Uuid
+  status       guest_status @default(invited)
+  role         guest_role   @default(guest)
+  guest_count  Int          @default(1)
+  table_number Int?
+  tags         String[]
+  constraints  String[]
+  notes        String?
+  claim_code   String       @default(dbgenerated("generate_claim_code()")) @db.Char(6)
+  created_at   DateTime     @default(now()) @db.Timestamptz(6)
+  events       events       @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([event_id, claim_code], map: "unique_claim_codes")
+}
+
+model floorplan_tables {
+  table_id     String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  floorplan_id String     @db.Uuid
+  table_number Int
+  table_label  String?
+  num_seats    Int
+  type         String
+  wall_id      String?    @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  x            Float
+  y            Float
+  rotation     Float      @default(0)
+  created_at   DateTime   @default(now()) @db.Timestamptz(6)
+  floorplans   floorplans @relation(fields: [floorplan_id], references: [floorplan_id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model floorplan_walls {
+  wall_id      String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  floorplan_id String     @db.Uuid
+  start_x      Float
+  start_y      Float
+  end_x        Float
+  end_y        Float
+  created_at   DateTime   @default(now()) @db.Timestamptz(6)
+  floorplans   floorplans @relation(fields: [floorplan_id], references: [floorplan_id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model floorplans {
+  floorplan_id     String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  event_id         String             @db.Uuid
+  width            Float
+  height           Float
+  created_at       DateTime           @default(now()) @db.Timestamptz(6)
+  floorplan_tables floorplan_tables[]
+  floorplan_walls  floorplan_walls[]
+  events           events             @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+enum event_status {
+  planning
+  active
+  completed
+  archived
+}
+
+enum guest_role {
+  admin
+  planner
+  guest
+}
+
+enum guest_status {
+  invited
+  accepted
+  declined
+  staff
 }

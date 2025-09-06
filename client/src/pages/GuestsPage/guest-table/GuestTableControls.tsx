@@ -115,7 +115,12 @@ export function GuestTableControls<TData>({
         {/* Filter By Status */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" title="Filter by status" className="lg:w-auto w-full">
+            <Button
+              variant="outline"
+              size="sm"
+              title="Filter by status"
+              className="lg:w-auto w-full"
+            >
               <FilterIcon className="h-4 w-4 mr-2" />
               Status
               {selectedStatuses.length > 0 && (
@@ -157,7 +162,12 @@ export function GuestTableControls<TData>({
         {/* Filter By Role */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" title="Filter by role" className="lg:w-auto w-full">
+            <Button
+              variant="outline"
+              size="sm"
+              title="Filter by role"
+              className="lg:w-auto w-full"
+            >
               <FilterIcon className="h-4 w-4 mr-2" />
               Role
               {selectedRoles.length > 0 && (

@@ -113,7 +113,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
         },
         { id: `${w.id}:end`, wallId: w.id, end: "end", x: w.end.x, y: w.end.y },
       ]),
-    [walls]
+    [walls],
   );
 
   // container sizing
@@ -153,7 +153,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
     const scaleY = (dim.h - margin) / worldHpx;
     const nextScale = Math.max(
       MIN_SCALE,
-      Math.min(MAX_SCALE, Math.min(scaleX, scaleY))
+      Math.min(MAX_SCALE, Math.min(scaleX, scaleY)),
     );
     const nextPos = {
       x: (dim.w - worldWpx * nextScale) / 2,
@@ -194,7 +194,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
   const getNearestAnchor = (
     pointer: Point,
     anchors: AnchorPoint[],
-    excludeId?: string
+    excludeId?: string,
   ): { anchor: AnchorPoint | null; d2: number } =>
     anchors.reduce<{ anchor: AnchorPoint | null; d2: number }>(
       (best, a) => {
@@ -202,7 +202,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
         const d2val = dist2(pointer, a);
         return d2val < best.d2 ? { anchor: a, d2: d2val } : best;
       },
-      { anchor: null, d2: Infinity }
+      { anchor: null, d2: Infinity },
     );
 
   // recompute overlay input position when editing and transforms change
@@ -354,7 +354,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
     setWalls((prev) => (prev.length ? prev.slice(0, -1) : prev));
   };
 
-  // begin editing a wall's label 
+  // begin editing a wall's label
   const startEditingWall = useCallback(
     (w: Wall) => {
       const lenM = Math.hypot(w.end.x - w.start.x, w.end.y - w.start.y) / PPM;
@@ -369,10 +369,10 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
       setEditingLabelWorldPos(labelWorld);
       setEditorScreenPos(worldToScreen(labelWorld));
     },
-    [stageScale]
+    [stageScale],
   );
 
-  // cancel editing 
+  // cancel editing
   const cancelEdit = () => {
     setEditingWallId(null);
     setEditingValue("");
@@ -420,7 +420,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
     cancelEdit();
   };
 
-  // focus the overlay input 
+  // focus the overlay input
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (editorScreenPos && inputRef.current) {
@@ -434,7 +434,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
       ref={hostRef}
       className={cn(
         "relative w-full h-full min-h-0 overflow-hidden bg-gray-50 dark:bg-slate-900",
-        className
+        className,
       )}
     >
       {/* simple controls */}
@@ -516,7 +516,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
           {/* WALLS + DRAFT + SNAP VISUALS */}
           <Layer>
             {walls.map((w) => {
-              // live length label 
+              // live length label
               const meters =
                 Math.hypot(w.end.x - w.start.x, w.end.y - w.start.y) / PPM;
               const mid = midpoint(w.start, w.end);
@@ -589,7 +589,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
                   const meters =
                     Math.hypot(
                       draftEnd.x - draftStart.x,
-                      draftEnd.y - draftStart.y
+                      draftEnd.y - draftStart.y,
                     ) / PPM;
                   const mid = midpoint(draftStart, draftEnd);
                   const n = unitNormal(draftStart, draftEnd);

@@ -26,7 +26,6 @@ export default function CanvasControls({
         className,
       )}
     >
-      
       <Button
         size="icon"
         variant="outline"

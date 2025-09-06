@@ -16,7 +16,7 @@ export const Router = () => {
       <MainLayout>
         <Routes>
           <Route path="/" element={<HomePage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/guests" element={<GuestsPage />} />
           <Route path="/live" element={<LivePage />} />

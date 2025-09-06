@@ -43,7 +43,7 @@ const GridLines: React.FC<Props> = ({
         opacity={opacity}
         strokeWidth={thicknessPx}
         listening={false}
-      />
+      />,
     );
   }
 
@@ -57,7 +57,7 @@ const GridLines: React.FC<Props> = ({
         opacity={opacity}
         strokeWidth={thicknessPx}
         listening={false}
-      />
+      />,
     );
   }
 
@@ -71,7 +71,7 @@ const GridLines: React.FC<Props> = ({
         opacity={opacity}
         strokeWidth={thicknessPx}
         listening={false}
-      />
+      />,
     );
   }
   if (heightMeters % 1 !== 0) {
@@ -84,7 +84,7 @@ const GridLines: React.FC<Props> = ({
         opacity={opacity}
         strokeWidth={thicknessPx}
         listening={false}
-      />
+      />,
     );
   }
 

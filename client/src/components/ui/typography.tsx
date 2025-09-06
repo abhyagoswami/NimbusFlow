@@ -123,5 +123,9 @@ export const Small = ({ className, children }: TypographyProps) => {
 };
 
 export const Muted = ({ className, children }: TypographyProps) => {
-  return <p className={cn("text-muted-foreground text-xs sm:text-sm", className)}>{children}</p>;
+  return (
+    <p className={cn("text-muted-foreground text-xs sm:text-sm", className)}>
+      {children}
+    </p>
+  );
 };

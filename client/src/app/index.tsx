@@ -5,7 +5,7 @@ import { Router } from "@/app/router";
 function App() {
   return (
     <>
-      <AppProvider >
+      <AppProvider>
         <Router />
       </AppProvider>
     </>
