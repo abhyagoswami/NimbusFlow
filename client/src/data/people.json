@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Blake Smith",
+    "designation": "Logistics Manager",
+    "image": "https://i.pravatar.cc/150?img=11"
+  },
+  {
+    "id": 2,
+    "name": "Alex Anderson",
+    "designation": "Event Manager",
+    "image": "https://i.pravatar.cc/150?img=12"
+  },
+  {
+    "id": 3,
+    "name": "Jordan Smith",
+    "designation": "Venue Coordinator",
+    "image": "https://i.pravatar.cc/150?img=13"
+  },
+  {
+    "id": 4,
+    "name": "Sage Garcia",
+    "designation": "Security Coordinator",
+    "image": "https://i.pravatar.cc/150?img=14"
+  },
+  {
+    "id": 5,
+    "name": "Blake Lopez",
+    "designation": "Registration Staff",
+    "image": "https://i.pravatar.cc/150?img=15"
+  },
+  {
+    "id": 6,
+    "name": "Blake Rodriguez",
+    "designation": "Event Manager",
+    "image": "https://i.pravatar.cc/150?img=16"
+  },
+  {
+    "id": 7,
+    "name": "Drew Williams",
+    "designation": "Operations Staff",
+    "image": "https://i.pravatar.cc/150?img=17"
+  }
+]

@@ -2,11 +2,14 @@ export type Guest = {
   id: string;
   name: string;
   email: string;
+  event_id: string;
   status: "invited" | "accepted" | "declined" | "staff";
+  role: "admin" | "planner" | "guest";
+  guest_count: number;
+  table_number: number | null;
   tags: string[];
   constraints: string[];
-  notes: string;
-  createdAt: string;
-  role: "admin" | "planner" | "guest";
-  numberOfGuests: number; // minimum 1 if guest and accepted
+  notes: string | null;
+  claim_code: string;
+  created_at: string;
 };

@@ -4,13 +4,12 @@ import * as Typography from "@/components/ui/typography";
 import { formatDate } from "@/helpers/format-date";
 import { DaysTillActiveProgressBar } from "@/pages/ProjectsPage/DaysTillActiveProgressBar";
 import type { Project } from "@/types/Project";
-import React from "react";
 
 const statusStyles: Record<Project["status"], string> = {
-  Planning: "bg-yellow-100 text-yellow-800",
-  Active: "bg-green-100 text-green-800",
-  Completed: "bg-blue-100 text-blue-800",
-  Archived: "bg-gray-100 text-gray-700",
+  planning: "bg-yellow-100 text-yellow-800",
+  active: "bg-green-100 text-green-800",
+  completed: "bg-blue-100 text-blue-800",
+  archived: "bg-gray-100 text-gray-700",
 };
 
 export type ProjectCardProps = {
@@ -21,7 +20,7 @@ export type ProjectCardProps = {
 export const ProjectCard = ({ project, imgSrc }: ProjectCardProps) => {
   return (
     <CardContainer>
-      <CardBody className="bg-card relative group/card  dark:hover:shadow-2xl dark:hover:shadow-pink-500/[0.1] dark:border-white/[0.2] w-auto h-auto rounded-xl p-6 border shadow-sm outline-ring space-y-4">
+      <CardBody className="bg-card relative group/card  dark:hover:shadow-2xl dark:hover:shadow-pink-500/[0.1] dark:border-white/[0.2] h-auto rounded-xl p-6 border shadow-sm outline-ring space-y-4 w-full">
         <div className="flex justify-between items-center">
           <CardItem
             translateZ="50"
@@ -31,7 +30,7 @@ export const ProjectCard = ({ project, imgSrc }: ProjectCardProps) => {
           </CardItem>
           <CardItem translateZ="50" className="text-xs font-medium">
             <Badge
-              className={`px-3 py-1 rounded-full ${
+              className={`px-3 py-1 rounded-full capitalize ${
                 statusStyles[project.status]
               }`}
             >
@@ -52,7 +51,7 @@ export const ProjectCard = ({ project, imgSrc }: ProjectCardProps) => {
           />
         </CardItem>
         <CardItem className="w-full" translateZ="60">
-          <DaysTillActiveProgressBar activeAtDate={project.activeAt} />
+          <DaysTillActiveProgressBar activeAtDate={project.active_at} />
         </CardItem>
         <div className="flex justify-between items-center ">
           <CardItem
@@ -61,7 +60,7 @@ export const ProjectCard = ({ project, imgSrc }: ProjectCardProps) => {
             as="p"
             className="text-xs text-secondary"
           >
-            {project.members.length} Members
+            {project?.members?.length ?? 0} Members
           </CardItem>
           <CardItem
             translateZ={20}
@@ -69,7 +68,7 @@ export const ProjectCard = ({ project, imgSrc }: ProjectCardProps) => {
             as="p"
             className="text-xs text-secondary"
           >
-            Updated: {formatDate(project.updatedAt)}
+            Updated: {formatDate(project.updated_at)}
           </CardItem>
         </div>
       </CardBody>

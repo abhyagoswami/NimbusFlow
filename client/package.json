@@ -5,10 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:static": "vite --mode static",
     "build": "tsc -b && vite build",
+    "build:static": "tsc -b && vite build --mode static",
     "lint": "eslint .",
     "preview": "vite preview",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "generate:data": "npm run generate:projects && npm run generate:guests && npm run generate:activities && npm run generate:people",
+    "generate:projects": "tsx src/scripts/generateProjects.ts",
+    "generate:guests": "tsx src/scripts/generateGuests.ts",
+    "generate:activities": "tsx src/scripts/generateActivities.ts",
+    "generate:people": "tsx src/scripts/generatePeople.ts"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.10",
@@ -26,7 +33,10 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@tabler/icons-react": "^3.34.1",
     "@tailwindcss/vite": "^4.1.11",
+    "@tanstack/react-query": "^5.87.1",
     "@tanstack/react-table": "^8.21.3",
+    "@tsparticles/react": "^3.0.0",
+    "@tsparticles/slim": "^3.9.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -41,7 +51,8 @@
     "react-router": "^7.8.1",
     "recharts": "^2.15.4",
     "tailwind-merge": "^3.3.1",
-    "tailwindcss": "^4.1.11"
+    "tailwindcss": "^4.1.11",
+    "tsparticles-engine": "^2.12.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",

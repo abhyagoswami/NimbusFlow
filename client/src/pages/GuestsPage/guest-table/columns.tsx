@@ -206,7 +206,7 @@ export const columns: ColumnDef<Guest>[] = [
       );
     },
     cell: ({ row }) => {
-      const numberOfGuests = row.original.numberOfGuests;
+      const numberOfGuests = row.original.guest_count;
       return <Typography.InlineCode>{numberOfGuests}</Typography.InlineCode>;
     },
   },

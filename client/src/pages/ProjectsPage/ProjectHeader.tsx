@@ -14,14 +14,14 @@ import { useNavigate } from "react-router";
 
 export type ProjectHeaderProps = {
   projects: Project[];
-  filterProjectsBySearch: (searchValue: string) => void;
+  setFilterValue: (searchValue: string) => void;
 };
 
-const STATUSES = ["Planning", "Active", "Completed", "Archived"] as const;
+const STATUSES = ["planning", "active", "completed", "archived"] as const;
 
 export const ProjectHeader = ({
   projects,
-  filterProjectsBySearch,
+  setFilterValue,
 }: ProjectHeaderProps) => {
   const [searchValue, setSearchValue] = React.useState("");
   const [isInputFocused, setIsInputFocused] = React.useState(false);
@@ -56,7 +56,7 @@ export const ProjectHeader = ({
               value={searchValue}
               onValueChange={(searchValue) => {
                 setSearchValue(searchValue);
-                filterProjectsBySearch(searchValue);
+                setFilterValue(searchValue);
               }}
               onFocus={() => setIsInputFocused(true)}
               onBlur={handleBlur}

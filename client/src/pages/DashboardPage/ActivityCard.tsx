@@ -57,7 +57,7 @@ export const ActivityCard = ({ activity }: ActivityCardProps) => {
       <div className="flex-1 flex flex-col gap-1 text-start min-w-0">
         <Tooltip>
           <TooltipTrigger className="text-start">
-            <Typography.Medium className="text-sm lg:text-base font-semibold truncate">
+            <Typography.Medium className="text-sm lg:text-base font-semibold truncate max-w-max md:max-w-[180px]">
               {getActivityMessage(activity.guest)}
             </Typography.Medium>
           </TooltipTrigger>

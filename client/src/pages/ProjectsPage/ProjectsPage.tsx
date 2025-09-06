@@ -1,54 +1,57 @@
 import { ProjectHeader } from "@/pages/ProjectsPage/ProjectHeader";
 import { ProjectCard } from "@/pages/ProjectsPage/ProjectCard";
-import projectsData from "@/pages/ProjectsPage/data/projects.json";
-import type { Project } from "@/types/Project";
+import { ProjectCardSkeleton } from "@/pages/ProjectsPage/ProjectCardSkeleton";
 import { Link } from "react-router";
 import React from "react";
+import { useProjects } from "@/hooks/useProjects";
 
-// ! TEMPORARY
-const ORIGINAL_PROJECTS = projectsData as Project[];
 const NUM_IMAGES = 3;
 
 export const ProjectsPage = () => {
-  // Source of truth - original data from API
-  const [originalProjects, setOriginalProjects] = React.useState<Project[]>([]);
-  // Display state - what's currently shown (filtered or full list)
-  const [displayedProjects, setDisplayedProjects] = React.useState<Project[]>(
-    [],
+  const { data: projects, isLoading, error } = useProjects();
+
+  const [filterValue, setFilterValue] = React.useState("");
+
+  // Handle loading state
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <ProjectHeader projects={[]} setFilterValue={setFilterValue} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <ProjectCardSkeleton key={idx} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Handle error state
+  if (error) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-center">
+          <p className="text-destructive">
+            Failed to load projects: {error.message}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Use API data (projects will be defined here since we handled loading/error states)
+  const filteredProjects = (projects || []).filter((project) =>
+    project.title.toLowerCase().includes(filterValue.toLowerCase()),
   );
-
-  const filterProjectsBySearch = (searchValue: string) => {
-    const filtered = searchValue
-      ? originalProjects.filter((project) =>
-          project.title.toLowerCase().includes(searchValue.toLowerCase()),
-        )
-      : originalProjects;
-    setDisplayedProjects(filtered);
-  };
-
-  // ! TEMPORARY UNTIL WE GET REACT QUERY - Simulate API call
-  React.useEffect(() => {
-    // This would be your API call
-    // const fetchProjects = async () => {
-    //   const response = await api.getProjects();
-    //   setOriginalProjects(response.data);
-    //   setDisplayedProjects(response.data);
-    // };
-    // fetchProjects();
-
-    // For now, using static data
-    setOriginalProjects(ORIGINAL_PROJECTS);
-    setDisplayedProjects(ORIGINAL_PROJECTS);
-  }, []);
 
   return (
     <div className="space-y-6">
       <ProjectHeader
-        projects={originalProjects}
-        filterProjectsBySearch={filterProjectsBySearch}
+        projects={projects || []}
+        setFilterValue={setFilterValue}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {displayedProjects.map((project, idx) => (
+        {filteredProjects.map((project, idx) => (
           <Link
             key={project.id}
             to={`/sandbox/${project.id}`}

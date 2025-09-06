@@ -4,7 +4,7 @@ import { AnimatedList } from "@/components/magicui/animated-list";
 import { ActivityCard } from "@/pages/DashboardPage/ActivityCard";
 import { Separator } from "@/components/ui/separator";
 import type { Activity } from "@/types/Activity";
-import activityData from "@/pages/DashboardPage/data/activity.json";
+import activityData from "@/data/activities.json";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 type SideDashboardProps = {

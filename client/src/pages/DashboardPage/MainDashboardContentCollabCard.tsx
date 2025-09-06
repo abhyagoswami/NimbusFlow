@@ -1,7 +1,7 @@
 import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
 import { Card, CardContent } from "@/components/ui/card";
 import * as Typography from "@/components/ui/typography";
-import staticPeople from "./data/people.json";
+import staticPeople from "@/data/people.json";
 
 export const MainDashBoardContentCollabCard = () => {
   return (

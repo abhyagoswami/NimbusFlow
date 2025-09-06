@@ -2,7 +2,6 @@ import { DashboardHeading } from "@/pages/DashboardPage/DashboardHeading";
 import { QuickLinkCard } from "@/pages/DashboardPage/QuickLinkCard";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
 import { Plus, UserPlus, Calendar, Users } from "lucide-react";
 
 type QuickLinksProps = {

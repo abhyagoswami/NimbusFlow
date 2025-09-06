@@ -64,7 +64,7 @@ const eventTemplates = [
   },
 ];
 
-const statuses = ["Planning", "Active", "Completed", "Archived"] as const;
+const statuses = ["planning", "active", "completed", "archived"] as const;
 
 function randomDateInPastYear() {
   return faker.date.between({
@@ -86,20 +86,65 @@ function randomActiveAt() {
   return null;
 }
 
+function randomStartsAt() {
+  if (Math.random() > 0.3) {
+    // 70% chance of having a start date
+    const now = new Date();
+    const future = new Date(
+      now.getTime() + Math.floor(Math.random() * 60) * 24 * 60 * 60 * 1000,
+    );
+    return future.toISOString();
+  }
+  return null;
+}
+
+function randomEndsAt(startsAt: string | null) {
+  if (startsAt && Math.random() > 0.2) {
+    // 80% chance of having an end date if there's a start date
+    const startDate = new Date(startsAt);
+    const endDate = new Date(
+      startDate.getTime() + Math.floor(Math.random() * 7) * 24 * 60 * 60 * 1000,
+    );
+    return endDate.toISOString();
+  }
+  return null;
+}
+
 function generateProjects(count: number) {
   return Array.from({ length: count }).map((_, i) => {
     const template = eventTemplates[i % eventTemplates.length];
     const status = faker.helpers.arrayElement(statuses);
     const createdAt = randomDateInPastYear();
     const updatedAt = faker.date.between({ from: createdAt, to: new Date() });
+    const startsAt = randomStartsAt();
+    const endsAt = randomEndsAt(startsAt);
+
     return {
       id: (i + 1).toString(),
       title: template.title,
       description: template.description,
+      org_id: null, // No organization for generated data
       status,
-      createdAt: createdAt.toISOString(),
-      updatedAt: updatedAt.toISOString(),
-      activeAt: randomActiveAt(),
+      starts_at: startsAt,
+      ends_at: endsAt,
+      timezone: "Australia/Brisbane",
+      venue_name: faker.company.name() + " Event Center",
+      venue_address: faker.location.streetAddress({ useFullAddress: true }),
+      venue_info: faker.lorem.sentence(),
+      settings: null,
+      created_at: createdAt.toISOString(),
+      updated_at: updatedAt.toISOString(),
+      active_at: randomActiveAt(),
+      floorplandata: {
+        tables: faker.number.int({ min: 5, max: 20 }),
+        capacity: faker.number.int({ min: 50, max: 300 }),
+        layout: faker.helpers.arrayElement([
+          "theater",
+          "banquet",
+          "classroom",
+          "cocktail",
+        ]),
+      },
       members: Array.from(
         { length: faker.number.int({ min: 1, max: 4 }) },
         () => faker.internet.username(),
@@ -110,6 +155,6 @@ function generateProjects(count: number) {
 
 const projects = generateProjects(10);
 
-const outPath = path.join(__dirname, "projects.json");
+const outPath = path.join(__dirname, "../data/projects.json");
 writeFileSync(outPath, JSON.stringify(projects, null, 2));
 console.log(`Generated ${projects.length} projects to ${outPath}`);

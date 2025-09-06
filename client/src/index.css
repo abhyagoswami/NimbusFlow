@@ -53,7 +53,7 @@
   --secondary: hsl(264.7 79.5% 22.400000000000006%);
   --secondary-foreground: hsl(264.2 36.7% 90%);
   --muted: hsl(231.4 5.300000000000001% 83.6%);
-  --muted-foreground: hsl(60 20% 33.900000000000006%);
+  --muted-foreground: hsl(60 20% 25%);
   --accent: hsl(231.4 6% 78%);
   --accent-foreground: hsl(60 20% 10%);
   --destructive: hsl(0 90% 33.3%);

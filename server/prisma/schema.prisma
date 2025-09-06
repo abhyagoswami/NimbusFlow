@@ -29,6 +29,26 @@ model events {
   guests        guests[]
 }
 
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model guests {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String
+  email        String?      @db.Citext
+  event_id     String       @db.Uuid
+  status       guest_status @default(invited)
+  role         guest_role   @default(guest)
+  guest_count  Int          @default(1)
+  table_number Int?
+  tags         String[]
+  constraints  String[]
+  notes        String?
+  claim_code   String       @default(dbgenerated("generate_claim_code()")) @db.Char(6)
+  created_at   DateTime     @default(now()) @db.Timestamptz(6)
+  events       events       @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([event_id, claim_code], map: "unique_claim_codes")
+}
+
 model organisations {
   id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name       String
@@ -48,25 +68,6 @@ model users {
   full_name     String?
   created_at    DateTime       @default(now()) @db.Timestamptz(6)
   organisations organisations? @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-}
-
-model guests {
-  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name         String
-  email        String?      @db.Citext
-  event_id     String       @db.Uuid
-  status       guest_status @default(invited)
-  role         guest_role   @default(guest)
-  guest_count  Int          @default(1)
-  table_number Int?
-  tags         String[]
-  constraints  String[]
-  notes        String?
-  claim_code   String       @default(dbgenerated("generate_claim_code()")) @db.Char(6)
-  created_at   DateTime     @default(now()) @db.Timestamptz(6)
-  events       events       @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-
-  @@unique([event_id, claim_code], map: "unique_claim_codes")
 }
 
 model floorplan_tables {

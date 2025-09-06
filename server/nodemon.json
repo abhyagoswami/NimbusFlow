@@ -1,6 +1,6 @@
 {
   "watch": [
-    "index.js",
+    "app.js",
     "routes/",
     "controllers/",
     "middleware/",
@@ -19,5 +19,5 @@
     "NODE_ENV": "development"
   },
   "delay": "1000",
-  "exec": "node index.js"
-} 
+  "exec": "node app.js"
+}

@@ -1,10 +1,210 @@
 @baseUrl = http://localhost:3000
 
-### Health Check
+### Health check
+### Health check
 GET {{baseUrl}}/health
 
-### Get Users
-GET {{baseUrl}}/get-users
-
 ### Test user creation
-GET {{baseUrl}}/test-db
+GET {{baseUrl}}/test
+
+### Purge db (for testing only)
+GET {{baseUrl}}/purge
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Get user by id (add id after /)
+GET {{baseUrl}}/user/00000000-0000-0000-000000000000
+
+### Post user
+# TODO
+
+### Post many users
+# TODO
+
+### Update user
+# TODO
+
+### Delete user
+# TODO
+
+### Delete many users
+# TODO
+
+### Get all guests
+GET {{baseUrl}}/guests
+
+### Get guest by id
+GET {{baseUrl}}/guest/22222222-2222-2222-2222-222222222222
+
+### Post guest
+POST /guest HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+Content-Length: 117
+
+name=test&email=test%40email.com&eventId=11111111-1111-1111-1111-111111111111&tags=%5B%5D&numberOfGuests=1&guestList=
+
+### Post many guests
+POST /guests HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+Content-Length: 780
+
+{
+	"guests": [
+		{
+		"name": "test-group-1",
+		"email": "email@testg1.com",
+		"status": "invited",
+		"role": "guest",
+		"numberOfGuests": 1,
+		"eventId": "11111111-1111-1111-1111-111111111111",
+		"tags": [],
+		"constraints": [],
+		"notes": ""
+		},
+		{
+		"name": "test-group-2",
+		"email": "email@testg2.com",
+		"status": "accepted",
+		"role": "planner",
+		"numberOfGuests": 1,
+		"eventId": "11111111-1111-1111-1111-111111111111",
+		"tags": [],
+		"constraints": [],
+		"notes": ""
+		},
+		{
+		"name": "test-group-3",
+		"email": "email@testg3.com",
+		"status": "invited",
+		"role": "guest",
+		"numberOfGuests": 1,
+		"eventId": "11111111-1111-1111-1111-111111111111",
+		"tags": [],
+		"constraints": [],
+		"notes": ""
+		}
+	]
+}
+
+### Update guest
+PUT /guest/22222222-2222-2222-2222-222222222222 HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+Content-Length: 160
+
+{
+	"name": "test-group-1-updated",
+	"email": "email@testg1.com",
+	"status": "invited",
+	"role": "guest",
+	"numberOfGuests": 1,
+	"notes": ""
+}
+
+### Delete guest
+DELETE {{baseUrl}}/guest/22222222-2222-2222-2222-222222222222
+
+
+### Delete many guests
+DELETE /guest/id HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+Content-Length: 144
+
+{
+	"guests": [
+		"42f5f9e2-1f8d-49c4-96bc-9a885ccd7725",
+		"fe9f4236-9f3c-45fc-ab3a-1d280b13799c",
+		"85dba5a6-6c29-414f-92a5-103d3b215aa5"
+	]
+}
+
+### Get all projects
+GET {{baseUrl}}/projects
+
+### Get project by id
+GET {{baseUrl}}/project/11111111-1111-1111-1111-111111111111
+
+### Post project
+POST /project?= HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+Content-Length: 10
+
+title=test
+
+### Post many projects
+POST /projects HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+Content-Length: 253
+
+{
+	"projects": [
+		{
+			"title": "test group 1",
+			"description": "desc 1",
+			"status": "planning",
+			"floorplandata": {}
+		},
+		{
+			"title": "test group 2",
+			"description": "this is a test",
+			"status": "planning",
+			"floorplandata": {}
+	}
+	]
+}
+
+### Update project
+PUT /project/11111111-1111-1111-1111-111111111111 HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+Content-Length: 283
+
+{
+		"title": "test-udated2",
+		"description": null,
+		"org_id": null,
+		"status": "planning",
+		"starts_at": null,
+		"ends_at": null,
+		"timezone": "Australia/Brisbane",
+		"venue_name": null,
+		"venue_address": null,
+		"venue_info": null,
+		"settings": null,
+		"floorplandata": {}
+	}
+
+### Delete project
+DELETE /project/11111111-1111-1111-1111-111111111111 HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+
+
+
+### Delete many projects
+DELETE /guest/id HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.0.2
+Host: localhost:3000
+Content-Length: 104
+
+{
+	"projects": [
+		"c2d99946-24e9-46b8-80f8-591711373c77",
+		"4093cdbd-ed20-4acb-8ab7-b5a4fad26003"
+	]
+}

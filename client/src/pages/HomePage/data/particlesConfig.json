@@ -1,0 +1,84 @@
+{
+  "background": {
+    "color": {
+      "value": "transparent"
+    }
+  },
+  "fpsLimit": 120,
+  "interactivity": {
+    "events": {
+      "onClick": {
+        "enable": true,
+        "mode": "push"
+      },
+      "onHover": {
+        "enable": true,
+        "mode": "repulse"
+      },
+      "resize": {
+        "enable": true
+      }
+    },
+    "modes": {
+      "push": {
+        "quantity": 4
+      },
+      "repulse": {
+        "distance": 200,
+        "duration": 0.4
+      }
+    }
+  },
+  "particles": {
+    "color": {
+      "value": ["#ff4db8", "#c44df0", "#66d9ef", "#f8f8f2"]
+    },
+    "links": {
+      "color": "#ff4db8",
+      "distance": 180,
+      "enable": true,
+      "opacity": 0.6,
+      "width": 1
+    },
+    "move": {
+      "direction": "none",
+      "enable": true,
+      "outModes": {
+        "default": "out"
+      },
+      "random": false,
+      "speed": 3,
+      "straight": false
+    },
+    "number": {
+      "density": {
+        "enable": true,
+        "area": 800
+      },
+      "value": 110
+    },
+    "opacity": {
+      "value": {
+        "min": 0.4,
+        "max": 0.8
+      }
+    },
+    "shape": {
+      "type": "circle"
+    },
+    "size": {
+      "value": {
+        "min": 1,
+        "max": 4
+      }
+    },
+    "twinkle": {
+      "particles": {
+        "enable": true,
+        "frequency": 0.05,
+        "opacity": 1
+      }
+    }
+  },
+  "detectRetina": true
+}

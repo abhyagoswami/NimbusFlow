@@ -73,7 +73,7 @@ docker compose ps
   docker pull postgres:15
 ```
 
-If all else fails try `docker system prune -a` and then run `./start-services.sh` again.
+If all else fails try `docker system prune -a --volumes` and then run `./start-services.sh` again.
 
 ## Success Criteria
 
