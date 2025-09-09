@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { IconLayoutNavbarCollapse } from "@tabler/icons-react";
+// import { IconLayoutNavbarCollapse } from "@tabler/icons-react";
 import {
   AnimatePresence,
   MotionValue,
@@ -14,7 +14,7 @@ import { useRef, useState } from "react";
 export const FloatingDock = ({
   items,
   desktopClassName,
-  mobileClassName,
+  // mobileClassName,
 }: {
   items: { title: string; icon: React.ReactNode; onClick: () => void }[];
   desktopClassName?: string;
@@ -28,6 +28,7 @@ export const FloatingDock = ({
   );
 };
 
+/*
 // * NOT CURRENTLY IN USE
 const FloatingDockMobile = ({
   items,
@@ -87,6 +88,7 @@ const FloatingDockMobile = ({
     </div>
   );
 };
+*/
 
 const FloatingDockDesktop = ({
   items,

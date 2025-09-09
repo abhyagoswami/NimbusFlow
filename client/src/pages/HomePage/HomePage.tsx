@@ -18,15 +18,15 @@ export const HomePage = () => {
         <IntroContent className="flex flex-col md:flex-row md:w-[90%] lg:w-[85%] mx-auto" />
         <FeatureContent className="mt-12" />
         <div
-          className="mt-16 flex flex-col md:flex-row gap-8 justify-center items-start relative perspective-1000 transform-gpu transition-transform duration-500 w-[90%]"
+          className="mt-16 flex flex-col md:flex-row gap-8 justify-center items-start relative transform-gpu transition-transform duration-500 w-full max-w-6xl mx-auto px-4 "
           style={{
             transform: "perspective(850px) rotateY(-15deg) rotateX(5deg)",
           }}
         >
-          <MacBook className="transform-gpu transition-transform duration-500 hover:scale-105 w-[80%]">
+          <MacBook className="transform-gpu transition-transform duration-500 hover:scale-105 w-full md:w-[75%] lg:w-[80%]">
             <img src="/tool-demo1.png" alt="" className="h-full" />
           </MacBook>
-          <IPhone className="w-[20%] duration-500 hover:scale-105 md:-ml-8">
+          <IPhone className="w-[60%] md:w-[25%] lg:w-[20%] mx-auto md:mx-0 duration-500 hover:scale-105 md:-ml-8">
             <img src="/tool-demo2.png" alt="" className="h-full" />
           </IPhone>
         </div>

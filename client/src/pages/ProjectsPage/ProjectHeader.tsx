@@ -25,8 +25,28 @@ export const ProjectHeader = ({
 }: ProjectHeaderProps) => {
   const [searchValue, setSearchValue] = React.useState("");
   const [isInputFocused, setIsInputFocused] = React.useState(false);
+  const inputRef = React.useRef<HTMLInputElement>(null);
+
   const filterProjectsByStatus = (status: (typeof STATUSES)[number]) =>
     projects.filter((project) => project.status === status);
+
+  // Handle Cmd+K keyboard shortcut
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        inputRef.current?.focus();
+        setIsInputFocused(true);
+      } else if (e.key === "Escape" && isInputFocused) {
+        e.preventDefault();
+        inputRef.current?.blur();
+        setIsInputFocused(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isInputFocused]);
 
   const handleBlur = () => {
     // Small delay to allow onSelect to fire first
@@ -52,7 +72,8 @@ export const ProjectHeader = ({
         <div className="relative">
           <Command>
             <CommandInput
-              placeholder="Search projects..."
+              ref={inputRef}
+              placeholder="Search projects... (⌘K)"
               value={searchValue}
               onValueChange={(searchValue) => {
                 setSearchValue(searchValue);
@@ -95,10 +116,10 @@ function ProjectCommandGroup({
   const navigate = useNavigate();
 
   return (
-    <CommandGroup heading={title}>
+    <CommandGroup className="capitalize" heading={title}>
       {projects.map((project) => (
         <CommandItem
-          className="cursor-pointer"
+          className="cursor-pointer capitalize"
           key={project.id}
           onSelect={() => navigate(`/sandbox/${project.id}`)}
         >

@@ -2,8 +2,6 @@ import { MainDashboardHeader } from "@/pages/DashboardPage/MainDashboardHeader";
 import { MainDashboardContentProfileCard } from "@/pages/DashboardPage/MainDashboardContentProfileCard";
 import { MainDashboardContentChartCard } from "@/pages/DashboardPage/MainDashboardContentChartCard";
 import { type ChartConfig } from "@/components/ui/chart";
-import { Card, CardContent } from "@/components/ui/card";
-import * as Typography from "@/components/ui/typography";
 import { MainDashBoardContentCollabCard } from "@/pages/DashboardPage/MainDashboardContentCollabCard";
 import { MainDashboardCalendar } from "@/pages/DashboardPage/MainDashboardCalendar";
 

@@ -1,6 +1,7 @@
 import { DataSourceIndicator } from "@/components/DataSourceIndicator";
 import { Footer } from "@/components/layouts/MainLayout/Footer";
 import { NavHeader } from "@/components/layouts/MainLayout/NavHeader";
+import { Toaster } from "@/components/ui/sonner";
 import React from "react";
 
 interface MainLayoutProps {
@@ -17,6 +18,7 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
           {children}
         </div>
       </main>
+      <Toaster />
 
       <Footer />
     </div>

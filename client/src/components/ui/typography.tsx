@@ -129,3 +129,20 @@ export const Muted = ({ className, children }: TypographyProps) => {
     </p>
   );
 };
+
+const Typography = {
+  H1,
+  H2,
+  H3,
+  H4,
+  P,
+  Blockquote,
+  InlineCode,
+  Lead,
+  Large,
+  Medium,
+  Small,
+  Muted,
+};
+
+export default Typography;

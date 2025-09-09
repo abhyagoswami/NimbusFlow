@@ -1,47 +1,40 @@
-import { columns } from "@/pages/GuestsPage/guest-table/columns";
-import { GuestListTable } from "@/pages/GuestsPage/guest-table/GuestListTable";
-import { GuestTableSkeleton } from "@/pages/GuestsPage/GuestTableSkeleton";
 import { GuestHeader } from "@/pages/GuestsPage/GuestHeader";
-import projectStaticData from "@/data/projects.json";
-import type { Project } from "@/types/Project";
-import { useGuests } from "@/hooks/useGuests";
-
-const getProjectData = () => {
-  return projectStaticData as Project[];
-};
+import { EventErrorFallback } from "@/components/EventErrorFallback";
+import { GuestList } from "@/pages/GuestsPage/GuestList";
+import { useProjects } from "@/hooks/useProjects";
+import { ProjectProvider } from "@/pages/GuestsPage/context/ProjectContext/ProjectContext";
+import Typography from "@/components/ui/typography";
 
 export const GuestsPage = () => {
-  const { data: guests, isLoading, error } = useGuests();
+  const { data: projects, isLoading, error, refetch } = useProjects();
 
   if (isLoading) {
     return (
-      <div className="space-y-0">
-        <GuestHeader projects={getProjectData()} />
-        <div className="container mx-auto">
-          <GuestTableSkeleton rows={10} />
+      <header className="flex flex-col py-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="text-left">
+          <Typography.H1 className="text-3xl">Guest List</Typography.H1>
+          <Typography.Muted className="text-lg">
+            View and manage all your event guests in one place.
+          </Typography.Muted>
         </div>
-      </div>
+        <div className="flex items-center gap-2">
+          <Typography.P className="text-sm">Project:</Typography.P>
+          <div className="h-9 px-4 py-2 border border-input bg-background rounded-md text-sm">
+            Loading...
+          </div>
+        </div>
+      </header>
     );
   }
 
   if (error) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <p className="text-destructive">
-            Failed to load guests: {error.message}
-          </p>
-        </div>
-      </div>
-    );
+    return <EventErrorFallback error={error.message} onRetry={refetch} />;
   }
 
   return (
-    <div className="space-y-0">
-      <GuestHeader projects={getProjectData()} />
-      <div className="container mx-auto">
-        <GuestListTable columns={columns} data={guests || []} />
-      </div>
-    </div>
+    <ProjectProvider initialProjects={projects || []}>
+      <GuestHeader />
+      <GuestList />
+    </ProjectProvider>
   );
 };

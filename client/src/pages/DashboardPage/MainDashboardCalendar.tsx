@@ -1,59 +1,47 @@
 import { Calendar } from "@/components/ui/calendar";
-import { Card, CardHeader } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { DashboardHeading } from "@/pages/DashboardPage/DashboardHeading";
 import { EventRangePicker } from "@/pages/DashboardPage/EventRangePicker";
 import React from "react";
-import type { DateRange } from "react-day-picker";
 
 export const MainDashboardCalendar = () => {
-  const [selectedRanges, setSelectedRanges] = React.useState<DateRange[]>([
-    {
-      from: new Date(),
-      to: new Date(new Date().setDate(new Date().getDate() + 7)), // today to next week
-    },
-    {
-      from: new Date(new Date().setDate(new Date().getDate() + 30)), // start in one month
-      to: new Date(new Date().setDate(new Date().getDate() + 37)), // go for one week
-    },
+  const [selectedDates, setSelectedDates] = React.useState<Date[]>([
+    new Date(), // today
+    new Date(new Date().setDate(new Date().getDate() + 7)), // next week
+    new Date(new Date().setDate(new Date().getDate() + 14)), // two weeks from now
+    new Date(new Date().setMonth(new Date().getMonth() + 1)), // one month from now
   ]);
 
-  const [currentRangeIndex, setCurrentRangeIndex] = React.useState(0);
+  const [currentDateIndex, setCurrentDateIndex] = React.useState(0);
 
-  // Get dates for non-active ranges (to show with secondary styling)
-  const getSecondaryRangeDates = () => {
-    const allDates: Date[] = [];
-    selectedRanges.forEach((range, index) => {
-      if (index !== currentRangeIndex && range.from && range.to) {
-        const current = new Date(range.from);
-        while (current <= range.to) {
-          allDates.push(new Date(current));
-          current.setDate(current.getDate() + 1);
-        }
-      }
-    });
-    return allDates;
+  // Get other selected dates (non-active dates to show with secondary styling)
+  const getSecondaryDates = () => {
+    return selectedDates.filter((_, index) => index !== currentDateIndex);
   };
 
-  // Get start dates for secondary ranges
-  const getSecondaryRangeStarts = () => {
-    const startDates: Date[] = [];
-    selectedRanges.forEach((range, index) => {
-      if (index !== currentRangeIndex && range.from) {
-        startDates.push(new Date(range.from));
-      }
-    });
-    return startDates;
-  };
+  // Handle clicking on secondary dates to switch to that event
+  const handleDateSelect = (date: Date | undefined) => {
+    if (!date) return;
 
-  // Get end dates for secondary ranges
-  const getSecondaryRangeEnds = () => {
-    const endDates: Date[] = [];
-    selectedRanges.forEach((range, index) => {
-      if (index !== currentRangeIndex && range.to) {
-        endDates.push(new Date(range.to));
-      }
-    });
-    return endDates;
+    // Check if the clicked date matches any of our event dates
+    const eventIndex = selectedDates.findIndex(
+      (eventDate) => eventDate.toDateString() === date.toDateString(),
+    );
+
+    if (eventIndex !== -1) {
+      // If it's an existing event date, switch to that event
+      setCurrentDateIndex(eventIndex);
+    } else if (eventIndex === currentDateIndex) {
+      // If it's the current event date, do nothing (already selected)
+      return;
+    } else {
+      // If it's a new date, update the current event's date
+      setSelectedDates((prev) => {
+        const newDates = [...prev];
+        newDates[currentDateIndex] = date;
+        return newDates;
+      });
+    }
   };
 
   return (
@@ -64,35 +52,24 @@ export const MainDashboardCalendar = () => {
           subHeading="View and manage your upcoming events"
           className="text-center sm:text-center md:text-start"
         />
-        {/* range selector drop down */}
+        {/* date selector dropdown */}
         <EventRangePicker
-          selectedRanges={selectedRanges}
-          currentRangeIndex={currentRangeIndex}
-          onRangeSelect={setCurrentRangeIndex}
+          selectedDates={selectedDates}
+          currentDateIndex={currentDateIndex}
+          onDateSelect={setCurrentDateIndex}
         />
       </div>
       <div className="w-full space-y-4">
         <Calendar
-          mode="range"
-          selected={selectedRanges[currentRangeIndex]}
-          onSelect={(range) => {
-            if (range) {
-              setSelectedRanges((prev) => {
-                const newRanges = [...prev];
-                newRanges[currentRangeIndex] = range;
-                return newRanges;
-              });
-            }
-          }}
-          defaultMonth={selectedRanges[currentRangeIndex]?.from}
+          mode="single"
+          selected={selectedDates[currentDateIndex]}
+          onSelect={handleDateSelect}
+          defaultMonth={selectedDates[currentDateIndex]}
           numberOfMonths={2}
-          required={true}
           className="rounded-lg border shadow-sm w-full bg-card border-none"
           modifiers={{
-            // Other ranges with secondary color (non-active ranges)
-            secondary: getSecondaryRangeDates(),
-            secondaryStart: getSecondaryRangeStarts(),
-            secondaryEnd: getSecondaryRangeEnds(),
+            // Other selected dates with secondary color (non-active dates)
+            secondary: getSecondaryDates(),
           }}
         />
       </div>

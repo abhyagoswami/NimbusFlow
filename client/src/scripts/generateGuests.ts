@@ -3,6 +3,7 @@ import { faker } from "@faker-js/faker";
 import { writeFileSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import events from "@/data/projects.json";
 
 /**
  * This script generates a set of sample guests with random data. Writes to ./guests.json
@@ -66,14 +67,11 @@ export const generateGuests = (numGuests: number = 50): Guest[] => {
     // Generate claim code (6 character alphanumeric)
     const claimCode = faker.string.alphanumeric({ length: 6, casing: "upper" });
 
-    // Generate random event_id (for now, we'll use a fake UUID)
-    const eventId = faker.string.uuid();
-
     return {
       id: faker.string.uuid(),
       name: faker.person.fullName(),
       email: faker.internet.email(),
-      event_id: eventId,
+      event_id: faker.helpers.arrayElement(events).id, // Random event from projects.json,
       status,
       role,
       guest_count: guestCount,

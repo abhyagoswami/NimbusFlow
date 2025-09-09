@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+
 export type TableKind = "round" | "rect";
 
 export interface TableType {
@@ -9,6 +11,8 @@ export interface TableType {
   height: number;
   fill?: string;
   stroke?: string;
+  label?: string;
+  icon?: LucideIcon;
 }
 
 export interface PlacedTable {
@@ -17,5 +21,5 @@ export interface PlacedTable {
   x: number;
   y: number;
   rotation?: number;
-  assignedCount?: number; // LATER ADDITION TO SHOW TABLE CAPACITY
+  assignedCount?: number;
 }

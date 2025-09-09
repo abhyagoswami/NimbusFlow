@@ -1,5 +1,4 @@
 import * as Typography from "@/components/ui/typography";
-import type { Project } from "@/types/Project";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,17 +6,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import React from "react";
 import { ChevronDownIcon } from "lucide-react";
+import { useProjectContext } from "@/pages/GuestsPage/context/ProjectContext/useProjectContext";
 
-type GuestHeaderProps = {
-  projects: Project[];
-};
-// TODO: Make project selection functional with backend api
-export const GuestHeader = ({ projects }: GuestHeaderProps) => {
-  const [selectedProject, setSelectedProject] = React.useState(
-    projects[0]?.title || "",
-  );
+export const GuestHeader = () => {
+  const { selectedProject, setSelectedProject, projects } = useProjectContext();
 
   return (
     <header className="flex flex-col py-2 sm:flex-row sm:items-center sm:justify-between">
@@ -34,7 +27,7 @@ export const GuestHeader = ({ projects }: GuestHeaderProps) => {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">
-              {selectedProject || "Select Project"}{" "}
+              {selectedProject?.title || "Select Project"}{" "}
               <ChevronDownIcon className="ml-2" />
             </Button>
           </DropdownMenuTrigger>
@@ -42,7 +35,7 @@ export const GuestHeader = ({ projects }: GuestHeaderProps) => {
             {projects.map((project) => (
               <DropdownMenuItem
                 key={project.id}
-                onClick={() => setSelectedProject(project.title)}
+                onClick={() => setSelectedProject(project)}
               >
                 {project.title}
               </DropdownMenuItem>

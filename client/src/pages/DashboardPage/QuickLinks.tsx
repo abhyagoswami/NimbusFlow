@@ -9,26 +9,6 @@ type QuickLinksProps = {
 };
 
 export const QuickLinks = ({ className }: QuickLinksProps) => {
-  const handleCreateProject = () => {
-    // Navigate to create project page
-    console.log("Creating new project...");
-  };
-
-  const handleInviteGuest = () => {
-    // Navigate to invite guest page
-    console.log("Inviting guest...");
-  };
-
-  const handleManageEvents = () => {
-    // Navigate to events management
-    console.log("Managing events...");
-  };
-
-  const handleViewGuests = () => {
-    // Navigate to guests page
-    console.log("Viewing guests...");
-  };
-
   return (
     <div className={cn("flex flex-col gap-4 w-full", className)}>
       <div>
@@ -43,29 +23,29 @@ export const QuickLinks = ({ className }: QuickLinksProps) => {
             <QuickLinkCard
               icon={Plus}
               title="Create a new event project"
-              buttonText="Create"
-              onAction={handleCreateProject}
+              to="/projects"
+              description="Start planning your next event"
             />
 
             <QuickLinkCard
               icon={UserPlus}
               title="Invite a guest to your event"
-              buttonText="Invite"
-              onAction={handleInviteGuest}
+              to="/guests"
+              description="Add new guests to your guest list"
             />
 
             <QuickLinkCard
               icon={Calendar}
               title="Manage your event schedules"
-              buttonText="Manage"
-              onAction={handleManageEvents}
+              to="/projects"
+              description="View and organize your events"
             />
 
             <QuickLinkCard
               icon={Users}
               title="View all your guests"
-              buttonText="View"
-              onAction={handleViewGuests}
+              to="/guests"
+              description="See your complete guest list"
             />
           </div>
         </ScrollArea>

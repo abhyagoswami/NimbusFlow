@@ -10,10 +10,10 @@ export type Project = {
   venue_name: string | null;
   venue_address: string | null;
   venue_info: string | null;
-  settings: any | null;
+  settings: unknown | null;
   created_at: string;
   updated_at: string;
   active_at: string | null;
-  floorplandata: Record<string, any>; // TODO: Define a proper type when available
+  floorplandata: Record<string, unknown>; // TODO: Define a proper type when available
   members: string[]; // TODO: Replace with `User[]` type when available
 };

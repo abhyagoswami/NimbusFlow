@@ -89,7 +89,7 @@ export const guestsApi = {
     guestData: Omit<Guest, "id" | "created_at">,
   ): Promise<Guest> => {
     try {
-      const response = await fetch(`${API_BASE_URL}/guests`, {
+      const response = await fetch(`${API_BASE_URL}/guest`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

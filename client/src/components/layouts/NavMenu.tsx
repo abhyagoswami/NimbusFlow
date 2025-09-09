@@ -5,7 +5,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "../ui/navigation-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 import { Button } from "@/components/ui/button";
 import * as Typography from "@/components/ui/typography";

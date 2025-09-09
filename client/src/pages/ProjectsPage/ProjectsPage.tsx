@@ -1,6 +1,7 @@
 import { ProjectHeader } from "@/pages/ProjectsPage/ProjectHeader";
 import { ProjectCard } from "@/pages/ProjectsPage/ProjectCard";
 import { ProjectCardSkeleton } from "@/pages/ProjectsPage/ProjectCardSkeleton";
+import { EventErrorFallback } from "@/components/EventErrorFallback";
 import { Link } from "react-router";
 import React from "react";
 import { useProjects } from "@/hooks/useProjects";
@@ -8,11 +9,10 @@ import { useProjects } from "@/hooks/useProjects";
 const NUM_IMAGES = 3;
 
 export const ProjectsPage = () => {
-  const { data: projects, isLoading, error } = useProjects();
+  const { data: projects, isLoading, error, refetch } = useProjects();
 
   const [filterValue, setFilterValue] = React.useState("");
 
-  // Handle loading state
   if (isLoading) {
     return (
       <div className="space-y-6">
@@ -26,16 +26,13 @@ export const ProjectsPage = () => {
     );
   }
 
-  // Handle error state
   if (error) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <p className="text-destructive">
-            Failed to load projects: {error.message}
-          </p>
-        </div>
-      </div>
+      <EventErrorFallback
+        error={error.message}
+        onRetry={() => refetch()}
+        title="Unable to Load Your Event Projects"
+      />
     );
   }
 

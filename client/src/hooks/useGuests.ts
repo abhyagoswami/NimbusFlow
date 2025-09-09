@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { guestsService } from "@/services/guests";
 import type { Guest } from "@/types/Guest";
+import { toast } from "sonner";
 
 // Query keys for consistent cache management
 export const guestsKeys = {
@@ -64,6 +65,11 @@ export const useCreateGuest = () => {
           queryKey: guestsKeys.byEvent(newGuest.event_id),
         });
       }
+      toast.success(`Invite sent to ${newGuest.name} at ${newGuest.email}`);
+    },
+    onError: (error) => {
+      console.error("Error creating guest:", error);
+      toast.error("Failed to send invite. Please try again.");
     },
   });
 };

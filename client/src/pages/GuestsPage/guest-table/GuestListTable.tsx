@@ -18,16 +18,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
 import React from "react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import * as Typography from "@/components/ui/typography";
 import { GuestTableControls } from "@/pages/GuestsPage/guest-table/GuestTableControls";
+import { TablePagination } from "@/pages/GuestsPage/guest-table/components/TablePagination";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -44,6 +37,7 @@ export function GuestListTable<TData, TValue>({
   );
   const [columnVisibility, setColumnVisibility] = React.useState({});
   const [rowSelection, setRowSelection] = React.useState({});
+
   const table = useReactTable({
     data,
     columns,
@@ -123,54 +117,7 @@ export function GuestListTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end py-4">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <Typography.Muted className="text-sm">
-              Rows per page:
-            </Typography.Muted>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm">
-                  {table.getState().pagination.pageSize}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                {[10, 25, 50, 100].map((pageSize) => (
-                  <DropdownMenuItem
-                    key={pageSize}
-                    onClick={() => table.setPageSize(pageSize)}
-                  >
-                    {pageSize}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-          <Typography.Muted className="text-sm">
-            Page {table.getState().pagination.pageIndex + 1} of{" "}
-            {table.getPageCount()}
-          </Typography.Muted>
-          <div className="flex items-center space-x-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => table.previousPage()}
-              disabled={!table.getCanPreviousPage()}
-            >
-              Previous
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => table.nextPage()}
-              disabled={!table.getCanNextPage()}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      </div>
+      <TablePagination table={table} />
     </div>
   );
 }

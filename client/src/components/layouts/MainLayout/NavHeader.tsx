@@ -15,7 +15,7 @@ export const NavHeader = () => {
               className="text-2xl font-bold hover:text-primary transition-colors flex items-center"
             >
               <img
-                src="nimbusflow-icon.png"
+                src="/nimbusflow-icon.png"
                 alt="nimbus flow icon"
                 className="inline-block w-12 mr-2"
               />

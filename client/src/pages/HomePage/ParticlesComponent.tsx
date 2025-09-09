@@ -33,7 +33,7 @@ export const ParticlesComponent = ({ className }: ParticlesComponentProps) => {
     });
   }, []);
 
-  const particlesLoaded = useCallback(async (container?: Container) => {}, []);
+  const particlesLoaded = useCallback(async (_container?: Container) => {}, []);
 
   // Select config based on theme
   const getParticlesConfig = (): RecursivePartial<IOptions> => {

@@ -12,7 +12,7 @@ export const MainDashBoardContentCollabCard = () => {
             Collaborate
           </Typography.H1>
           <Typography.Muted className="text-[8px] sm:text-[12px]">
-            You are currently collaborating with...
+            You are currently working with...
           </Typography.Muted>
         </div>
         <div className="flex items-center">
