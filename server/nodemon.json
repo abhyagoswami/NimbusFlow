@@ -4,17 +4,12 @@
     "routes/",
     "controllers/",
     "middleware/",
+    "constants/",
     "models/",
-    "utils/"
+    "helpers/"
   ],
   "ext": "js,json",
-  "ignore": [
-    "node_modules/",
-    "*.test.js",
-    "*.spec.js",
-    "logs/",
-    "*.log"
-  ],
+  "ignore": ["node_modules/", "*.test.js", "*.spec.js", "logs/", "*.log"],
   "env": {
     "NODE_ENV": "development"
   },

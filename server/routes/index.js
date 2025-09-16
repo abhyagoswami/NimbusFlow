@@ -2,15 +2,18 @@ var express = require("express");
 var router = express.Router();
 var { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
+const httpError = require("../helpers/http-error")
+const countMismatch = require("../helpers/count-mismatch")
+const RESPONSE = require("../constants/status-codes")
 
 // TODO:
-//   - Implement proper saving of floorplans
+//   - Add seed function for initial data (check faker.js)
+//   - Add check-event-id to helpers
+//   - Implement proper saving of floorplans in db
+//   - Consolidate naming for events/projects
 //   - Handle errors (return not found json rather than error)
 //     - Not found errors from prisma
 //     - Invalid inputs
-
-const httpError = (status, message) =>
-  Object.assign(new Error(message), { status });
 
 router.get("/health", (req, res) => {
   res.json({ status: "OK", timestamp: new Date().toISOString() });
@@ -25,31 +28,69 @@ router.get("/test", async (req, res) => {
     },
   });
 
-  const newProject = await prisma.events.create({
-    data: {
-      id: "11111111-1111-1111-1111-111111111111",
-      title: "Test Project 1",
-      description: "This is a test project",
+  const projectIds = [
+    "11111111-1111-1111-1111-111111111111",
+    "44444444-4444-4444-4444-444444444444",
+    "55555555-5555-5555-5555-555555555555",
+  ];
+
+  await prisma.events.createMany({
+    data: projectIds.map((id) => ({
+      id: id,
+      title: "Test Project",
+      description: "This is a test project.",
       status: "archived",
+    })),
+  });
+
+  const newProjects = await prisma.events.findMany();
+
+  const newMember = await prisma.event_members.create({
+    data: {
+      event_id: "11111111-1111-1111-1111-111111111111",
+      user_id: "00000000-0000-0000-0000-000000000000",
     },
   });
 
-  const newGuest = await prisma.guests.create({
+  const guestIds = [
+    "22222222-2222-2222-2222-222222222222",
+    "77777777-7777-7777-7777-777777777777",
+    "88888888-8888-8888-8888-888888888888",
+  ];
+
+  await prisma.guests.createMany({
+    data: guestIds.map((id) => ({
+      id: id,
+      name: "Test Guest",
+      email: "test-guest@example.com",
+      event_id: "11111111-1111-1111-1111-111111111111",
+    })),
+  });
+
+  const newGuests = await prisma.guests.findMany();
+
+  const newDependant = await prisma.guest_dependants.create({
     data: {
-      id: "22222222-2222-2222-2222-222222222222",
-      name: "Test Guest 1",
-      email: `test-guest@example.com`,
-      event_id: newProject.id,
+      id: "33333333-3333-3333-3333-333333333333",
+      parent_id: "22222222-2222-2222-2222-222222222222",
     },
   });
 
   res.json({
     message: "Database connection successful, data added.",
-    insterted: [newUser, newProject, newGuest],
+    insterted: [
+      {
+        users: newUser,
+        projects: newProjects,
+        members: newMember,
+        guests: newGuests,
+        dependants: newDependant,
+      },
+    ],
   });
 });
 
-router.get("/purge", async (req, res) => {
+router.delete("/purge", async (req, res) => {
   // Deletes all data from the database - for testing purposes only
   await prisma.guests.deleteMany({});
   await prisma.events.deleteMany({});
@@ -64,36 +105,37 @@ router.get("/guests", async (req, res) => {
 });
 
 router.get("/guest/:id", async (req, res) => {
-  const { id } = req.params; // maybe change to req.body
+  const { id } = req.params;
   const guest = await prisma.guests.findUnique({
     where: { id: id },
   });
   res.json(guest);
 });
 
+router.get("/dependants/:id", async (req, res) => {
+  const { id } = req.params;
+  const dependants = await prisma.guest_dependants.findMany({
+    where: { parent_id: id },
+  });
+  res.json(dependants);
+});
+
 router.put("/guest/:id", async (req, res) => {
-  const eventId = req.body.eventId; // Check validity?
-  const guestCount = req.body.numberOfGuests; // If >1, process guestList?
+  const event_id = req.body.event_id;
+  const guest_count = parseInt(req.body.guest_count) || null;
+  const guest_list = req.body.guest_list || [];
 
-  if (guestCount) {
-    throw httpError(400, "Updating guest count not supported.");
-  }
+  countMismatch(guest_list, guest_count);
 
-  if (eventId) {
+  if (event_id) {
     const event = await prisma.events.findUnique({
-      where: { id: eventId },
+      where: { id: event_id },
     });
 
     if (!event) {
-      throw httpError(400, "Invalid event id.");
+      throw httpError(RESPONSE.BAD_REQUEST, "Invalid event id.");
     }
   }
-
-  // Process lists
-  const tags = req.body.tags ? JSON.parse(req.body.tags) : [];
-  const constraints = req.body.constraints
-    ? JSON.parse(req.body.constraints)
-    : [];
 
   const { id } = req.params;
   const updatedGuest = await prisma.guests.update({
@@ -102,37 +144,60 @@ router.put("/guest/:id", async (req, res) => {
       name: req.body.name,
       email: req.body.email,
       status: req.body.status,
-      tags,
-      constraints,
+      tags: req.body.tags,
+      constraints: req.body.constraints,
       notes: req.body.notes,
       role: req.body.role,
-      guest_count: guestCount,
-      event_id: eventId,
+      guest_count,
+      event_id,
     },
   });
-  res.json({
-    message: "Guest updated successfully",
-    updated: updatedGuest,
-  });
+
+  if (guest_count) {
+    // Delete existing +1s
+    await prisma.guest_dependants.deleteMany({
+      where: { parent_id: id },
+    });
+
+    // Repopulate +1s
+    if (guest_count > 1) {
+      if (guest_list.length === 0) {
+        for (let i = 1; i < guest_count; i++) {
+          await prisma.guest_dependants.create({
+            data: {
+              parent_id: updatedGuest.id,
+            },
+          });
+        }
+      } else {
+        for (const guest of guest_list) {
+          await prisma.guest_dependants.create({
+            data: {
+              parent_id: updatedGuest.id,
+              name: guest.name,
+              tags: guest.tags,
+              constraints: guest.constraints,
+              notes: guest.notes,
+            },
+          });
+        }
+      }
+    }
+  }
+
+  res.json(updatedGuest);
 });
 
 router.post("/guest", async (req, res) => {
   const name = req.body.name;
-  const event_id = req.body.event_id; // Check validity?
-  const guest_count = parseInt(req.body.guest_count); // If >1, process guestList?
-  const guestList = req.body.guestList ? JSON.parse(req.body.guestList) : [];
+  const event_id = req.body.event_id;
+  const guest_count = parseInt(req.body.guest_count || "1");
+  const guest_list = req.body.guest_list || [];
 
-  if (guest_count > 1) {
-    if (guestList.length !== guest_count - 1) {
-      throw httpError(
-        400,
-        "Guest list length does not match number of guests specified.",
-      );
-    }
-  }
+  countMismatch(guest_list, guest_count);
 
   if (!name || !event_id) {
-    throw httpError(400, "Guest name and valid event ID must be provided.");
+    throw httpError(RESPONSE.BAD_REQUEST, "Guest name and valid event ID must be provided.");
   }
 
   if (event_id) {
@@ -141,34 +206,46 @@ router.post("/guest", async (req, res) => {
     });
 
     if (!event) {
-      throw httpError(400, "Invalid event id.");
+      throw httpError(RESPONSE.BAD_REQUEST, "Invalid event id.");
     }
   }
 
-  const newObj = {
-    name,
-    email: req.body.email,
-    status: req.body.status,
-    tags: req.body.tags,
-    constraints: req.body.constraints,
-    notes: req.body.notes,
-    role: req.body.role,
-    guest_count,
-    event_id,
-  };
-
   const newGuest = await prisma.guests.create({
-    data: newObj,
+    data: {
+      name,
+      email: req.body.email,
+      status: req.body.status,
+      tags: req.body.tags,
+      constraints: req.body.constraints,
+      notes: req.body.notes,
+      role: req.body.role,
+      guest_count,
+      event_id,
+    },
   });
 
+  // Save +1s if applicable
   if (guest_count > 1) {
-    // Test this
-    const guestList = req.body.guestList ? JSON.parse(req.body.guestList) : [];
-
-    for (const guest of guestList) {
-      await prisma.guests.create({
-        data: guest,
-      });
+    if (guest_list.length === 0) {
+      for (let i = 1; i < guest_count; i++) {
+        await prisma.guest_dependants.create({
+          data: {
+            parent_id: newGuest.id,
+          },
+        });
+      }
+    } else {
+      for (const guest of guest_list) {
+        await prisma.guest_dependants.create({
+          data: {
+            parent_id: newGuest.id,
+            name: guest.name,
+            tags: guest.tags,
+            constraints: guest.constraints,
+            notes: guest.notes,
+          },
+        });
+      }
     }
   }
 
@@ -176,7 +253,6 @@ router.post("/guest", async (req, res) => {
 });
 
 router.post("/guests", async (req, res) => {
-  // Assumes that guests don't have +1s (numberOfGuests = 1)
   const guests = req.body.guests; // expects an array of guests
 
   if (!Array.isArray(guests) || guests.length === 0) {
@@ -184,40 +260,72 @@ router.post("/guests", async (req, res) => {
   }
 
   for (const guest of guests) {
-    if (!guest.name || !guest.eventId) {
-      throw httpError(400, "Each guest must have a name and valid event ID.");
+    if (!guest.name || !guest.event_id) {
+      throw httpError(RESPONSE.BAD_REQUEST, `Each guest must have a name and valid event ID.`);
     }
 
-    if (guest.numberOfGuests > 1) {
-      throw httpError(
-        400,
-        "Guest count >1 not supported in bulk guest creation.",
-      );
+    if (guest.event_id) {
+      const event = await prisma.events.findUnique({
+        where: { id: guest.event_id },
+      });
+
+      if (!event) {
+        throw httpError(RESPONSE.BAD_REQUEST, `Invalid event id for guest ${guest.name}.`);
+      }
+    }
+
+    const guest_count = parseInt(guest.guest_count || "1");
+    const guest_list = guest.guest_list || [];
+
+    countMismatch(guest_list, guest_count);
+
+    const newGuest = await prisma.guests.create({
+      data: {
+        name: guest.name,
+        email: guest.email,
+        status: guest.status,
+        tags: guest.tags,
+        constraints: guest.constraints,
+        notes: guest.notes,
+        role: guest.role,
+        guest_count,
+        event_id: guest.event_id,
+      },
+    });
+
+    // Save +1s if applicable
+    if (guest_count > 1) {
+      if (guest_list.length === 0) {
+        for (let i = 1; i < guest_count; i++) {
+          await prisma.guest_dependants.create({
+            data: {
+              parent_id: newGuest.id,
+            },
+          });
+        }
+      } else {
+        for (const guest of guest_list) {
+          await prisma.guest_dependants.create({
+            data: {
+              parent_id: newGuest.id,
+              name: guest.name,
+              tags: guest.tags,
+              constraints: guest.constraints,
+              notes: guest.notes,
+            },
+          });
+        }
+      }
     }
   }
 
-  const created = await prisma.guests.createMany({
-    data: guests.map((g) => ({
-      name: g.name,
-      email: g.email,
-      status: g.status,
-      tags: g.tags,
-      constraints: g.constraints,
-      notes: g.notes,
-      role: g.role,
-      guest_count: g.numberOfGuests,
-      event_id: g.eventId,
-    })),
-    skipDuplicates: true,
-  });
-
   res
     .status(201)
-    .json({ Status: "Guests successfully created", count: created.count });
+    .json({ message: `${guests.length} guests successfully created`});
 });
 
 router.delete("/guest/:id", async (req, res) => {
-  const { id } = req.params; // maybe change to req.body
+  const { id } = req.params;
   const guest = await prisma.guests.delete({
     where: { id: id },
   });
@@ -231,7 +339,7 @@ router.delete("/guests", async (req, res) => {
     throw new Error("Guests list must be provided.");
   }
 
-  deleted = await prisma.guests.findMany({
+  deleted = await prisma.guests.deleteMany({
     where: {
       id: {
         in: guests,
@@ -239,15 +347,7 @@ router.delete("/guests", async (req, res) => {
     },
   });
 
-  await prisma.guests.deleteMany({
-    where: {
-      id: {
-        in: guests,
-      },
-    },
-  });
-
-  res.json({ message: `Successfully deleted ${deleted.length || 0} guests` });
+  res.json({ message: `Successfully deleted ${deleted.count} guests` });
 });
 
 router.get("/projects", async (req, res) => {
@@ -255,7 +355,7 @@ router.get("/projects", async (req, res) => {
   res.json(fetchedProjects);
 });
 
-router.get("/projects/:id", async (req, res) => {
+router.get("/project/:id", async (req, res) => {
   const { id } = req.params;
   const project = await prisma.events.findUnique({
     where: { id: id },
@@ -263,29 +363,74 @@ router.get("/projects/:id", async (req, res) => {
   res.json(project);
 });
 
+router.get("/members/:id", async (req, res) => {
+  const { id } = req.params;
+  const members = await prisma.event_members.findMany({
+    where: { event_id: id },
+  });
+  res.json(members);
+});
+
 router.put("/project/:id", async (req, res) => {
   const { id } = req.params;
+
+  const members = req.body.members || [];
+
+  for (const memberId of members) {
+    const user = await prisma.users.findUnique({
+      where: { id: memberId },
+    });
+
+    if (!user) {
+      throw httpError(RESPONSE.BAD_REQUEST, `Invalid user ID in members list: ${memberId}`);
+    }
+  }
+
+  if (members.length) {
+    // Delete existing members
+    await prisma.event_members.deleteMany({
+      where: { event_id: id },
+    });
+
+    // Repopulate users with given user list
+    await prisma.event_members.createMany({
+      data: members.map((member) => ({
+        event_id: id,
+        user_id: member,
+      })),
+      skipDuplicates: true,
+    });
+  }
+
   const updatedProject = await prisma.events.update({
     where: { id: id },
     data: {
       title: req.body.title,
       description: req.body.description,
       status: req.body.status,
-      members: req.body.members,
-      floorplanData: req.body.floorplanData,
+      floorplan_data: req.body.floorplan_data,
       active_at: new Date(),
       updated_at: new Date(),
     },
   });
-  res.json({
-    message: "Project updated successfully",
-    updated: updatedProject,
-  });
+  res.json(updatedProject);
 });
 
 router.post("/project", async (req, res) => {
   if (!req.body.title) {
-    throw httpError(400, "Project title must be provided.");
+    throw httpError(RESPONSE.BAD_REQUEST, "Project title must be provided.");
+  }
+
+  const members = req.body.members || [];
+
+  for (const memberId of members) {
+    const user = await prisma.users.findUnique({
+      where: { id: memberId },
+    });
+
+    if (!user) {
+      throw httpError(RESPONSE.BAD_REQUEST, `Invalid user ID in members list: ${memberId}`);
+    }
   }
 
   const newProject = await prisma.events.create({
@@ -293,15 +438,20 @@ router.post("/project", async (req, res) => {
       title: req.body.title,
       description: req.body.description,
       status: req.body.status,
-      members: req.body.members,
-      floorplanData: req.body.floorplanData,
+      floorplan_data: req.body.floorplan_data,
     },
   });
 
-  res.json({
-    message: "Project created successfully",
-    inserted: newProject,
-  });
+  for (const memberId of members) {
+    await prisma.event_members.create({
+      data: {
+        event_id: newProject.id,
+        user_id: memberId,
+      },
+    });
+  }
+
+  res.json(newProject);
 });
 
 router.post("/projects", async (req, res) => {
@@ -311,24 +461,45 @@ router.post("/projects", async (req, res) => {
     throw new Error("Projects list must be provided.");
   }
 
-  const created = await prisma.events.createMany({
-    data: projects.map((p) => ({
-      title: p.title,
-      description: p.description,
-      status: p.status,
-      members: p.members,
-      floorplanData: p.floorplanData,
-    })),
-    skipDuplicates: true,
-  });
+  for (const project of projects) {
+    const members = project.members || [];
+
+    for (const memberId of members) {
+      const user = await prisma.users.findUnique({
+        where: { id: memberId },
+      });
+
+      if (!user) {
+        throw httpError(RESPONSE.BAD_REQUEST, `Invalid user ID in members list: ${memberId}`);
+      }
+    }
+
+    const newProject = await prisma.events.create({
+      data: {
+        title: project.title,
+        description: project.description,
+        status: project.status,
+        floorplan_data: project.floorplan_data,
+      },
+    });
+
+    for (const memberId of members) {
+      await prisma.event_members.create({
+        data: {
+          event_id: newProject.id,
+          user_id: memberId,
+        },
+      });
+    }
+  }
 
   res
     .status(201)
-    .json({ Status: "Projects successfully created", count: created.count });
+    .json({ message: `${projects.length} projects successfully created` });
 });
 
 router.delete("/project/:id", async (req, res) => {
-  const { id } = req.params; // maybe change to req.body
+  const { id } = req.params;
   const project = await prisma.events.delete({
     where: { id: id },
   });
@@ -350,15 +521,7 @@ router.delete("/projects", async (req, res) => {
     },
   });
 
-  await prisma.events.deleteMany({
-    where: {
-      id: {
-        in: projects,
-      },
-    },
-  });
-
-  res.json({ message: `Successfully deleted ${deleted.length || 0} projects` });
+  res.json({ message: `Successfully deleted ${deleted.count} projects` });
 });
 
 module.exports = router;

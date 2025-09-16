@@ -5,7 +5,7 @@ import { HomePage } from "@/pages/HomePage";
 import { DashboardPage } from "@/pages/DashboardPage/DashboardPage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { GuestsPage } from "@/pages/GuestsPage";
-import { LivePage } from "@/pages/LivePage";
+import { LivePage } from "@/pages/LivePage/LivePage";
 import { SandboxPage } from "@/pages/SandboxPage/SandboxPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProfilePage } from "@/pages/ProfilePage";

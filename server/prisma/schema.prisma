@@ -8,45 +8,50 @@ datasource db {
 }
 
 model events {
-  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  title         String
-  description   String?
-  org_id        String?        @db.Uuid
-  status        event_status   @default(planning)
-  starts_at     DateTime?      @db.Timestamptz(6)
-  ends_at       DateTime?      @db.Timestamptz(6)
-  timezone      String?        @default("Australia/Brisbane")
-  venue_name    String?
-  venue_address String?
-  venue_info    String?
-  settings      String?
-  created_at    DateTime       @default(now()) @db.Timestamptz(6)
-  updated_at    DateTime       @default(now()) @db.Timestamptz(6)
-  active_at     DateTime       @default(now()) @db.Timestamptz(6)
-  floorplandata Json           @default("{}")
-  organisations organisations? @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  floorplans    floorplans[]
-  guests        guests[]
+  id             String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title          String
+  description    String?
+  owner          String?         @db.Uuid
+  status         event_status    @default(planning)
+  org_id         String?         @db.Uuid
+  starts_at      DateTime?       @db.Timestamptz(6)
+  ends_at        DateTime?       @db.Timestamptz(6)
+  timezone       String?         @default("Australia/Brisbane")
+  venue_name     String?
+  venue_address  String?
+  venue_info     String?
+  settings       String?
+  created_at     DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime        @default(now()) @db.Timestamptz(6)
+  active_at      DateTime        @default(now()) @db.Timestamptz(6)
+  floorplan_data Json            @default("{}")
+  event_members  event_members[]
+  organisations  organisations?  @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users          users?          @relation(fields: [owner], references: [id], onUpdate: NoAction)
+  floorplans     floorplans[]
+  guests         guests[]
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model guests {
-  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name         String
-  email        String?      @db.Citext
-  event_id     String       @db.Uuid
-  status       guest_status @default(invited)
-  role         guest_role   @default(guest)
-  guest_count  Int          @default(1)
-  table_number Int?
-  tags         String[]
-  constraints  String[]
-  notes        String?
-  claim_code   String       @default(dbgenerated("generate_claim_code()")) @db.Char(6)
-  created_at   DateTime     @default(now()) @db.Timestamptz(6)
-  events       events       @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  id               String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name             String
+  email            String?            @db.Citext
+  event_id         String             @db.Uuid
+  status           guest_status       @default(invited)
+  role             guest_role         @default(guest)
+  guest_count      Int                @default(1)
+  table_number     Int?
+  tags             String[]
+  constraints      String[]
+  notes            String?
+  claim_code       String             @default(dbgenerated("generate_claim_code()")) @db.Char(6)
+  created_at       DateTime           @default(now()) @db.Timestamptz(6)
+  guest_dependants guest_dependants[]
+  events           events             @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@unique([event_id, claim_code], map: "unique_claim_codes")
+  @@index([event_id], map: "idx_guests_event_id")
 }
 
 model organisations {
@@ -61,13 +66,15 @@ model organisations {
 }
 
 model users {
-  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  org_id        String?        @db.Uuid
-  email         String         @unique @db.Citext
+  id            String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  org_id        String?         @db.Uuid
+  email         String          @unique @db.Citext
   phone         String?
   full_name     String?
-  created_at    DateTime       @default(now()) @db.Timestamptz(6)
-  organisations organisations? @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  created_at    DateTime        @default(now()) @db.Timestamptz(6)
+  event_members event_members[]
+  events        events[]
+  organisations organisations?  @relation(fields: [org_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model floorplan_tables {
@@ -83,6 +90,8 @@ model floorplan_tables {
   rotation     Float      @default(0)
   created_at   DateTime   @default(now()) @db.Timestamptz(6)
   floorplans   floorplans @relation(fields: [floorplan_id], references: [floorplan_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([floorplan_id, table_number], map: "unique_table_number_per_floorplan")
 }
 
 model floorplan_walls {
@@ -105,6 +114,28 @@ model floorplans {
   floorplan_tables floorplan_tables[]
   floorplan_walls  floorplan_walls[]
   events           events             @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([event_id], map: "idx_floorplan_event")
+}
+
+model guest_dependants {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  parent_id   String   @db.Uuid
+  name        String?
+  tags        String[]
+  constraints String[]
+  notes       String?
+  created_at  DateTime @default(now()) @db.Timestamp(6)
+  guests      guests   @relation(fields: [parent_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model event_members {
+  event_id String @db.Uuid
+  user_id  String @db.Uuid
+  events   events @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users    users  @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([event_id, user_id])
 }
 
 enum event_status {
