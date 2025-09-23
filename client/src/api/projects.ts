@@ -15,7 +15,7 @@ export const projectsApi = {
 
   // Get a single project by ID
   getProject: async (id: string): Promise<Project> => {
-    const response = await fetch(`${API_BASE_URL}/projects/${id}`);
+    const response = await fetch(`${API_BASE_URL}/project/${id}`);
     if (!response.ok) {
       throw new Error(`Failed to fetch project ${id}: ${response.statusText}`);
     }
@@ -44,7 +44,7 @@ export const projectsApi = {
     id: string,
     projectData: Partial<Project>,
   ): Promise<Project> => {
-    const response = await fetch(`${API_BASE_URL}/projects/${id}`, {
+    const response = await fetch(`${API_BASE_URL}/project/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

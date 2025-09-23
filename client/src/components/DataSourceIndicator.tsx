@@ -13,7 +13,7 @@ export const DataSourceIndicator = () => {
             : "bg-green-100 text-green-800 border-green-200"
         }`}
       >
-        {shouldUseStaticData() ? "📁 Static Data" : "🌐 API Data"}
+        {shouldUseStaticData() ? "Static Data" : "API Data"}
       </div>
     </div>
   );

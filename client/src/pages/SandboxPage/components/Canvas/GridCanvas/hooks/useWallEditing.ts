@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { midpoint, unitNormal } from "@/pages/SandboxPage/utils/geom";
-import type { Wall, Point } from "../WallsLayer";
+import type { Wall, Point } from "../layers/WallsLayer";
 
 interface UseWallEditingProps {
   walls: Wall[];

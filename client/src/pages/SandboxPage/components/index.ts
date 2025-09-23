@@ -9,9 +9,6 @@ export { DesignSidebar } from "./Sidebar/DesignSidebar";
 export { EventManagerSidebar } from "./Sidebar/EventManagerSideBar";
 export { ModeTab } from "./Sidebar/ModeTab";
 
-// Status bar components
-export { AssignStatusBar } from "./StatusBar/AssignStatusBar";
-
 // Modal components
 export { default as EditProjectDetails } from "./Modals/EditProjectDetails";
 

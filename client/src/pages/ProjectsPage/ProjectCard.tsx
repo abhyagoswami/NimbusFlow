@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import * as Typography from "@/components/ui/typography";
 import { formatDate } from "@/helpers/format-date";
 import { DaysTillActiveProgressBar } from "@/pages/ProjectsPage/DaysTillActiveProgressBar";
+import { FloorplanPreview } from "@/pages/ProjectsPage/FloorplanPreview";
 import type { Project } from "@/types/Project";
 
 const statusStyles: Record<Project["status"], string> = {
@@ -14,10 +15,10 @@ const statusStyles: Record<Project["status"], string> = {
 
 export type ProjectCardProps = {
   project: Project;
-  imgSrc: string; // Path to the project image, should be fetched in the future. For now, it's static
+  imgSrc?: string; // Optional fallback - we'll use FloorplanPreview instead
 };
 
-export const ProjectCard = ({ project, imgSrc }: ProjectCardProps) => {
+export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
     <CardContainer>
       <CardBody className="bg-card relative group/card  dark:hover:shadow-2xl dark:hover:shadow-pink-500/[0.1] dark:border-white/[0.2] h-auto rounded-xl p-6 border shadow-sm outline-ring space-y-4 w-full">
@@ -44,11 +45,14 @@ export const ProjectCard = ({ project, imgSrc }: ProjectCardProps) => {
           </Typography.Muted>
         </CardItem>
         <CardItem translateZ="75" className="w-full ">
-          <img
-            src={imgSrc}
-            className="w-full h-48 object-cover rounded-xl group-hover/card:shadow-xl"
-            alt="thumbnail"
-          />
+          <div className="w-full h-48 rounded-xl group-hover/card:shadow-xl overflow-hidden">
+            <FloorplanPreview
+              floorplandata={project.floorplandata}
+              width={320}
+              height={192}
+              className="w-full h-full"
+            />
+          </div>
         </CardItem>
         <CardItem className="w-full" translateZ="60">
           <DaysTillActiveProgressBar activeAtDate={project.active_at} />

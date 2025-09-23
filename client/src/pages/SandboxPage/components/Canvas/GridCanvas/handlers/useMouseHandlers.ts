@@ -4,6 +4,8 @@ import type Konva from "konva";
 import type { Point } from "../utils/types";
 import type { Tool } from "@/pages/SandboxPage/types/Tool";
 import type { useWallDrawing } from "../hooks/useWallDrawing";
+import type { useTablePlacement } from "../hooks/useTablePlacement";
+import type { useTextPlacement } from "../hooks/useTextPlacement";
 import { MIN_SCALE, MAX_SCALE, SCALE_BY } from "../utils/constants";
 
 type MouseHandlersProps = {
@@ -19,6 +21,8 @@ type MouseHandlersProps = {
   setLastPanPoint: React.Dispatch<React.SetStateAction<Point | null>>;
   getWorldPointer: () => Point | null;
   wallDrawing: ReturnType<typeof useWallDrawing>;
+  tablePlacement: ReturnType<typeof useTablePlacement>;
+  textPlacement: ReturnType<typeof useTextPlacement>;
 };
 
 export const useMouseHandlers = ({
@@ -34,8 +38,9 @@ export const useMouseHandlers = ({
   setLastPanPoint,
   getWorldPointer,
   wallDrawing,
+  tablePlacement,
+  textPlacement,
 }: MouseHandlersProps) => {
-  // Mouse wheel zoom
   const handleWheel = useCallback(
     (e: KonvaEventObject<WheelEvent>) => {
       e.evt.preventDefault();
@@ -46,10 +51,11 @@ export const useMouseHandlers = ({
       const pointer = stage.getPointerPosition();
       if (!pointer) return;
 
-      const scaleBy = e.evt.deltaY > 0 ? 1 / SCALE_BY : SCALE_BY;
+      const zoomingOut = e.evt.deltaY > 0;
+      const scaleBy = zoomingOut ? 1 / SCALE_BY : SCALE_BY;
       const oldScale = stageScale;
       const newScale = Math.max(
-        MIN_SCALE,
+        MIN_SCALE, // don't go below min scale!
         Math.min(MAX_SCALE, oldScale * scaleBy),
       );
 
@@ -74,7 +80,26 @@ export const useMouseHandlers = ({
   // Handle panning with mouse drag on empty stage
   const handleMouseDown = useCallback(
     (e: KonvaEventObject<MouseEvent>) => {
-      // Only start panning if clicking on the stage itself (not on objects) and in select mode
+      if (e.target !== e.target.getStage()) return;
+      const tryHandleToolMouseDown = (
+        desiredTool: Tool,
+        toolHandler:
+          | typeof wallDrawing
+          | typeof tablePlacement
+          | typeof textPlacement,
+      ) => {
+        if (tool !== desiredTool) return false;
+        const wp = getWorldPointer();
+        return !wp ? false : toolHandler.handleMouseDown(wp);
+      };
+      if (
+        tryHandleToolMouseDown("wall", wallDrawing) ||
+        tryHandleToolMouseDown("table", tablePlacement) ||
+        tryHandleToolMouseDown("text", textPlacement)
+      )
+        return;
+
+      // defensive check, nothing to do here.
       if (e.target !== e.target.getStage() || tool !== "select") return;
 
       const stage = stageRef.current;
@@ -86,20 +111,38 @@ export const useMouseHandlers = ({
       setIsPanning(true);
       setLastPanPoint(pointer);
     },
-    [tool, stageRef, setIsPanning, setLastPanPoint],
+    [
+      tool,
+      stageRef,
+      setIsPanning,
+      setLastPanPoint,
+      getWorldPointer,
+      wallDrawing,
+      tablePlacement,
+      textPlacement,
+    ],
   );
 
   const handleMouseMove = useCallback(
     (_e: KonvaEventObject<MouseEvent>) => {
-      // Handle wall drawing pointer move
-      if (tool === "wall") {
+      const tryHandleToolMouseMove = (
+        desiredTool: Tool,
+        toolHandler:
+          | typeof wallDrawing
+          | typeof tablePlacement
+          | typeof textPlacement,
+      ) => {
+        if (tool !== desiredTool) return false;
         const wp = getWorldPointer();
-        if (!wp) return;
-        wallDrawing.handlePointerMove(wp);
+        return !wp ? false : toolHandler.handleMouseMove(wp);
+      };
+      if (
+        tryHandleToolMouseMove("wall", wallDrawing) ||
+        tryHandleToolMouseMove("table", tablePlacement) ||
+        tryHandleToolMouseMove("text", textPlacement)
+      )
         return;
-      }
 
-      // Handle panning
       if (!isPanning || !lastPanPoint) return;
 
       const stage = stageRef.current;
@@ -120,20 +163,52 @@ export const useMouseHandlers = ({
     },
     [
       tool,
-      getWorldPointer,
-      wallDrawing,
       isPanning,
       lastPanPoint,
       stageRef,
       setStagePos,
       setLastPanPoint,
+      getWorldPointer,
+      wallDrawing,
+      tablePlacement,
+      textPlacement,
     ],
   );
 
-  const handleMouseUp = useCallback(() => {
-    setIsPanning(false);
-    setLastPanPoint(null);
-  }, [setIsPanning, setLastPanPoint]);
+  const handleMouseUp = useCallback(
+    (_e: KonvaEventObject<MouseEvent>) => {
+      const tryHandleToolMouseUp = (
+        desiredTool: Tool,
+        toolHandler:
+          | typeof wallDrawing
+          | typeof tablePlacement
+          | typeof textPlacement,
+      ) => {
+        if (tool !== desiredTool) return false;
+        const wp = getWorldPointer();
+        return !wp ? false : toolHandler.handleMouseUp(wp);
+      };
+
+      if (
+        tryHandleToolMouseUp("wall", wallDrawing) ||
+        tryHandleToolMouseUp("table", tablePlacement) ||
+        tryHandleToolMouseUp("text", textPlacement)
+      )
+        return;
+
+      setIsPanning(false);
+      setLastPanPoint(null);
+    },
+    [
+      tool,
+      setIsPanning,
+      setLastPanPoint,
+      getWorldPointer,
+      wallDrawing,
+      tablePlacement,
+      textPlacement,
+    ],
+  );
 
   return {
     handleWheel,

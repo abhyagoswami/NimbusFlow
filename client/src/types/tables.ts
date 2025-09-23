@@ -1,5 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-
 export type TableKind = "round" | "rect";
 
 export interface TableType {
@@ -12,7 +10,6 @@ export interface TableType {
   fill?: string;
   stroke?: string;
   label?: string;
-  icon?: LucideIcon;
 }
 
 export interface PlacedTable {
@@ -22,4 +19,7 @@ export interface PlacedTable {
   y: number;
   rotation?: number;
   assignedCount?: number;
+  customWidth?: number; // Custom width if resized
+  customHeight?: number; // Custom height if resized
+  assignedGuests?: string[]; // Array of guest IDs assigned to this table
 }

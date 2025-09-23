@@ -1,12 +1,32 @@
 import { useState, useMemo } from "react";
 import type { PlacedTable } from "@/types/tables";
-import type { Wall, AnchorPoint } from "../WallsLayer";
+import type { Wall, AnchorPoint } from "../layers/WallsLayer";
+import type { Table } from "@/types/Konva";
 
-export const useSceneObjects = () => {
+export const useSceneObjects = (
+  initialWalls: Wall[] = [],
+  initialTables: Table[] = [],
+) => {
+  // Convert Table[] to PlacedTable[] explicitly
+  const convertToPlacedTables = (tables: Table[]): PlacedTable[] => {
+    return tables.map((table) => ({
+      id: table.id,
+      typeId: table.typeId,
+      x: table.x,
+      y: table.y,
+      rotation: table.rotation,
+      assignedCount: table.assignedCount,
+      customWidth: table.customWidth,
+      customHeight: table.customHeight,
+    }));
+  };
+
   // scene objects
-  const [tables, setTables] = useState<PlacedTable[]>([]);
+  const [tables, setTables] = useState<PlacedTable[]>(
+    convertToPlacedTables(initialTables),
+  );
   const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
-  const [walls, setWalls] = useState<Wall[]>([]);
+  const [walls, setWalls] = useState<Wall[]>(initialWalls);
 
   // derived anchors from walls
   const anchorPoints = useMemo<AnchorPoint[]>(

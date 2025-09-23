@@ -14,8 +14,8 @@ export type FloorplanScreenProps = {
 
 export const LivePage: React.FC = () => {
   const [stage, setStage] = React.useState<"checkin" | "floorplan">("checkin");
-  const [selectedProject, setSelectedProject] = React.useState<any | null>(
-    null
+  const [selectedProject, setSelectedProject] = React.useState<Project | null>(
+    null,
   );
 
   const handleSubmit = React.useCallback((code: string) => {
@@ -25,7 +25,7 @@ export const LivePage: React.FC = () => {
       toast.error("Invalid claim code. Please try again.");
       return;
     }
-    setSelectedProject(activity.project);
+    setSelectedProject(activity.project as Project);
     setStage("floorplan");
   }, []);
 

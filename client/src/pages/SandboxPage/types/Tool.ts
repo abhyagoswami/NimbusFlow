@@ -1,1 +1,1 @@
-export type Tool = "select" | "wall" | "erase";
+export type Tool = "select" | "wall" | "erase" | "table" | "image" | "text";

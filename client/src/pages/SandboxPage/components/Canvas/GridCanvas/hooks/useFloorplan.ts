@@ -1,11 +1,32 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 
+interface FloorplanTransform {
+  x: number;
+  y: number;
+  scaleX: number;
+  scaleY: number;
+  rotation: number;
+  width: number;
+  height: number;
+}
+
 export const useFloorplan = (showError: (msg: string) => void) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [floorplanImg, setFloorplanImg] = useState<HTMLImageElement | null>(
     null,
   );
   const [showFloorplan, setShowFloorplan] = useState<boolean>(true);
+  const [selectedFloorplan, setSelectedFloorplan] = useState<boolean>(false);
+  const [floorplanTransform, setFloorplanTransform] =
+    useState<FloorplanTransform>({
+      x: 0,
+      y: 0,
+      scaleX: 1,
+      scaleY: 1,
+      rotation: 0,
+      width: 800,
+      height: 600,
+    });
   const revokeUrlRef = useRef<string | null>(null);
 
   const triggerAddFloorplan = useCallback(() => {
@@ -32,6 +53,16 @@ export const useFloorplan = (showError: (msg: string) => void) => {
         img.onload = () => {
           setFloorplanImg(img);
           setShowFloorplan(true);
+          // Reset transform when new image is loaded
+          setFloorplanTransform({
+            x: 0,
+            y: 0,
+            scaleX: 1,
+            scaleY: 1,
+            rotation: 0,
+            width: 800,
+            height: 600,
+          });
         };
         img.onerror = () => {
           showError("Failed to load image.");
@@ -42,6 +73,17 @@ export const useFloorplan = (showError: (msg: string) => void) => {
       },
       [showError],
     );
+
+  const handleFloorplanTransform = useCallback(
+    (newTransform: Partial<FloorplanTransform>) =>
+      setFloorplanTransform((prev) => ({ ...prev, ...newTransform })),
+    [],
+  );
+
+  const handleFloorplanSelect = useCallback(
+    (selected: boolean) => setSelectedFloorplan(selected),
+    [],
+  );
 
   useEffect(() => {
     return () => {
@@ -57,7 +99,11 @@ export const useFloorplan = (showError: (msg: string) => void) => {
     floorplanImg,
     showFloorplan,
     setShowFloorplan,
+    selectedFloorplan,
+    floorplanTransform,
     triggerAddFloorplan,
     handleFloorplanChange,
+    handleFloorplanTransform,
+    handleFloorplanSelect,
   };
 };

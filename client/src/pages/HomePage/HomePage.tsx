@@ -24,7 +24,7 @@ export const HomePage = () => {
           }}
         >
           <MacBook className="transform-gpu transition-transform duration-500 hover:scale-105 w-full md:w-[75%] lg:w-[80%]">
-            <img src="/tool-demo1.png" alt="" className="h-full" />
+            <img src="/tool-demo3.png" alt="" className="h-full" />
           </MacBook>
           <IPhone className="w-[60%] md:w-[25%] lg:w-[20%] mx-auto md:mx-0 duration-500 hover:scale-105 md:-ml-8">
             <img src="/tool-demo2.png" alt="" className="h-full" />

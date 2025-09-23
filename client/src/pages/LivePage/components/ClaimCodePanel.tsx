@@ -21,7 +21,7 @@ export const ClaimCodePanel: React.FC<Props> = React.memo(
         }
         setOtp((s) => applyKey(s, k, maxLength));
       },
-      [otp, maxLength, onSubmit]
+      [otp, maxLength, onSubmit],
     );
 
     const handleComplete = React.useCallback(() => {
@@ -39,5 +39,5 @@ export const ClaimCodePanel: React.FC<Props> = React.memo(
         <Keypad onPress={handlePress} />
       </div>
     );
-  }
+  },
 );

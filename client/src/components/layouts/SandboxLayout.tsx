@@ -1,5 +1,4 @@
 import { DataSourceIndicator } from "@/components/DataSourceIndicator";
-import { Footer } from "@/components/layouts/MainLayout/Footer";
 import { NavHeader } from "@/components/layouts/MainLayout/NavHeader";
 import { Toaster } from "@/components/ui/sonner";
 import React from "react";
@@ -13,14 +12,12 @@ export const SandboxLayout = ({ children }: MainLayoutProps) => {
     <div className="min-h-screen bg-background">
       <NavHeader />
       <main className="flex-1 px-4">
-        <div className="px-4 mx-auto py-6 relative max-w-[1280px]">
+        <div className="px-4 mx-auto py-6 relative max-w-[1400px]">
           <DataSourceIndicator />
           {children}
         </div>
       </main>
       <Toaster />
-
-      <Footer />
     </div>
   );
 };

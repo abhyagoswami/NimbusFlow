@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 type QRCodeGeneratorProps = {
   targetUrl: string;
   className?: string;
-  
 };
 
 export const QRCodeComponent: React.FC<QRCodeGeneratorProps> = ({

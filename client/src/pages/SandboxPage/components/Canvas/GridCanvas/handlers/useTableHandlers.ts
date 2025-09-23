@@ -16,16 +16,13 @@ export const useTableHandlers = ({
 }: TableHandlersProps) => {
   const handleTableSelect = useCallback(
     (tableId: string) => {
-      if (tool === "select") {
-        setSelectedTableId(tableId);
-      }
+      if (tool === "select") setSelectedTableId(tableId);
     },
     [tool, setSelectedTableId],
   );
 
   const handleTableChange = useCallback(
     (updated: PlacedTable) => {
-      // Snap table to grid
       const snapped: PlacedTable = {
         ...updated,
         x: Math.round(updated.x / GRID_SIZE) * GRID_SIZE,

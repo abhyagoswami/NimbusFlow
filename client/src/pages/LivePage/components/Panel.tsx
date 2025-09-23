@@ -1,7 +1,12 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import {
-  Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
 } from "@/components/ui/card";
 
 type PanelProps = {
@@ -24,7 +29,11 @@ export const Panel: React.FC<PanelProps> = ({
       {(title || description) && (
         <CardHeader className="space-y-1 items-center text-center">
           {title && <CardTitle className="text-xl">{title}</CardTitle>}
-          {description && <CardDescription className="break-words">{description}</CardDescription>}
+          {description && (
+            <CardDescription className="break-words">
+              {description}
+            </CardDescription>
+          )}
         </CardHeader>
       )}
 

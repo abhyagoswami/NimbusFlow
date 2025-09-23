@@ -1,0 +1,1 @@
+export { CustomTableModal } from "./CustomTableModal";

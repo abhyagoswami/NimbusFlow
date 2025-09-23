@@ -6,8 +6,6 @@ import { Link } from "react-router";
 import React from "react";
 import { useProjects } from "@/hooks/useProjects";
 
-const NUM_IMAGES = 3;
-
 export const ProjectsPage = () => {
   const { data: projects, isLoading, error, refetch } = useProjects();
 
@@ -48,7 +46,7 @@ export const ProjectsPage = () => {
         setFilterValue={setFilterValue}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProjects.map((project, idx) => (
+        {filteredProjects.map((project) => (
           <Link
             key={project.id}
             to={`/sandbox/${project.id}`}
@@ -57,10 +55,7 @@ export const ProjectsPage = () => {
             className="focus:outline-none focus:ring-2 focus:ring-primary rounded-xl"
             style={{ display: "block" }}
           >
-            <ProjectCard
-              project={project}
-              imgSrc={`/floorplan${(idx % NUM_IMAGES) + 1}.png`}
-            />
+            <ProjectCard project={project} />
           </Link>
         ))}
       </div>

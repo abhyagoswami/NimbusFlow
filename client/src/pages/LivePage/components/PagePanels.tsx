@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 type Props = {
   left: React.ReactNode;
   right: React.ReactNode;
-  laneWidthRem?: number; // width of middle lane 
+  laneWidthRem?: number; // width of middle lane
   className?: string;
 };
 
@@ -20,8 +20,9 @@ export const PagePanels: React.FC<Props> = ({
         `grid h-full min-h-0 gap-4 p-4
          grid-cols-1
          md:grid-cols-[1fr_var(--lane)_1fr]`,
-        className
+        className,
       )}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       style={{ ["--lane" as any]: `${laneWidthRem}rem` }}
     >
       {/* Left panel */}

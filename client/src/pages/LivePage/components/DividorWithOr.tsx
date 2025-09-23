@@ -28,7 +28,7 @@ export const DividerWithOr: React.FC<Props> = ({
           className={cn(
             "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2",
             LABEL_BASE,
-            labelClassName
+            labelClassName,
           )}
         >
           {label}
@@ -45,7 +45,7 @@ export const DividerWithOr: React.FC<Props> = ({
           className={cn(
             "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2",
             LABEL_BASE,
-            labelClassName
+            labelClassName,
           )}
         >
           {label}

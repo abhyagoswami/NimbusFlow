@@ -49,7 +49,7 @@ export const FloorplanScreen: React.FC<FloorplanScreenProps> = ({
           </CardHeader>
           <CardContent
             className={cn(
-              "flex-1 flex flex-col items-center justify-center h-full gap-4"
+              "flex-1 flex flex-col items-center justify-center h-full gap-4",
             )}
           >
             <div className="text-left w-full max-w-xl mx-auto space-y-2">

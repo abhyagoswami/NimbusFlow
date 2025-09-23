@@ -1,3 +1,5 @@
+import type { FloorPlanData } from "./Konva";
+
 export type Project = {
   id: string;
   title: string;
@@ -14,6 +16,6 @@ export type Project = {
   created_at: string;
   updated_at: string;
   active_at: string | null;
-  floorplandata: Record<string, unknown>; // TODO: Define a proper type when available
+  floorplandata: FloorPlanData;
   members: string[]; // TODO: Replace with `User[]` type when available
 };

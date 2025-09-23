@@ -7,9 +7,11 @@ import { ProjectsPage } from "@/pages/ProjectsPage";
 import { GuestsPage } from "@/pages/GuestsPage";
 import { LivePage } from "@/pages/LivePage/LivePage";
 import { SandboxPage } from "@/pages/SandboxPage/SandboxPage";
+import { DocumentationPage } from "@/pages/DocumentationPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProfilePage } from "@/pages/ProfilePage";
 import { SignInPage } from "@/pages/SignInPage";
+import { ScrollProgress } from "@/components/magicui/scroll-progress";
 
 export const Router = () => {
   return (
@@ -26,6 +28,15 @@ export const Router = () => {
         />
 
         {/* All other routes with MainLayout */}
+        <Route
+          path="/documentation"
+          element={
+            <MainLayout>
+              <ScrollProgress className="top-[65px]" />
+              <DocumentationPage />
+            </MainLayout>
+          }
+        />
         <Route
           path="/*"
           element={

@@ -4,7 +4,8 @@ import type { Tool } from "@/pages/SandboxPage/types/Tool";
 import type { PlacedTable } from "@/types/tables";
 import type { Point } from "../utils/types";
 import type { useWallDrawing } from "../hooks/useWallDrawing";
-import { TABLE_TYPES } from "@/data/tableTypes";
+import type { useTablePlacement } from "../hooks/useTablePlacement";
+import type { useTextPlacement } from "../hooks/useTextPlacement";
 
 type StageClickHandlerProps = {
   tool: Tool;
@@ -12,60 +13,60 @@ type StageClickHandlerProps = {
   getWorldPointer: () => Point | null;
   snapToGrid: (pt: Point) => Point;
   wallDrawing: ReturnType<typeof useWallDrawing>;
+  tablePlacement: ReturnType<typeof useTablePlacement>;
+  textPlacement: ReturnType<typeof useTextPlacement>;
   setSelectedTableId: React.Dispatch<React.SetStateAction<string | null>>;
+  setSelectedTextId: React.Dispatch<React.SetStateAction<string | null>>;
   setTables: React.Dispatch<React.SetStateAction<PlacedTable[]>>;
 };
 
 export const useStageClickHandler = ({
   tool,
-  activeTableId,
+  activeTableId: _activeTableId,
   getWorldPointer,
-  snapToGrid,
+  snapToGrid: _snapToGrid,
   wallDrawing,
+  tablePlacement,
+  textPlacement,
   setSelectedTableId,
-  setTables,
+  setSelectedTextId,
+  setTables: _setTables,
 }: StageClickHandlerProps) => {
-  // table placement on empty stage click
   const handleStageClick = useCallback(
     (e: KonvaEventObject<MouseEvent>) => {
-      // Only handle clicks on the stage itself (empty areas), not on objects
       if (e.target !== e.target.getStage()) return;
 
-      if (tool === "wall") {
+      const tryHandleToolStageClick = (
+        desiredTool: Tool,
+        toolHandler:
+          | typeof wallDrawing
+          | typeof tablePlacement
+          | typeof textPlacement,
+      ) => {
+        if (tool !== desiredTool) return false;
         const wp = getWorldPointer();
-        if (!wp) return;
-        wallDrawing.handleStageClick(wp);
-        return; // Don't continue with other logic when in wall mode
-      }
+        return !wp ? false : toolHandler.handleStageClick(wp);
+      };
 
-      // Only deselect table when clicking empty space
+      if (
+        tryHandleToolStageClick("wall", wallDrawing) ||
+        tryHandleToolStageClick("table", tablePlacement) ||
+        tryHandleToolStageClick("text", textPlacement)
+      )
+        return;
+
+      // options exhausted, deselect table/text on empty space
       setSelectedTableId(null);
-
-      // Only place tables when clicking empty space and not in select mode
-      if (activeTableId) {
-        const tt = TABLE_TYPES.find((t) => t.id === activeTableId);
-        const wp = getWorldPointer();
-        if (!tt || !wp) return;
-
-        const pos = snapToGrid(wp);
-        const newTable: PlacedTable = {
-          id: `table-${Date.now()}`,
-          typeId: activeTableId,
-          x: pos.x,
-          y: pos.y,
-          rotation: 0,
-        };
-        setTables((prev) => [...prev, newTable]);
-      }
+      setSelectedTextId(null);
     },
     [
       tool,
-      activeTableId,
       getWorldPointer,
-      snapToGrid,
       wallDrawing,
+      tablePlacement,
+      textPlacement,
       setSelectedTableId,
-      setTables,
+      setSelectedTextId,
     ],
   );
 

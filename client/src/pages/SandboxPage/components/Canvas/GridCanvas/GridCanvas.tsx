@@ -1,32 +1,42 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useCallback, useState } from "react";
 import { Stage } from "react-konva";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/theme-provider";
+import { toast } from "sonner";
 import type { Mode } from "@/types/Mode";
 import { useSeating } from "@/pages/SandboxPage/contexts/SeatingContext";
 import type { Project } from "@/types/Project";
+import type { Text, FloorPlanData } from "@/types/Konva";
 import { ProjectHeader } from "@/pages/SandboxPage/components/Canvas/ProjectHeader";
 import type { Tool } from "@/pages/SandboxPage/types/Tool";
 import type Konva from "konva";
 
 // Layer components
-import { GridLayer } from "./GridLayer";
-import { FloorplanLayer } from "./FloorplanLayer";
-import { WallsLayer } from "./WallsLayer";
-import { TablesLayer } from "./TablesLayer";
-import { WallEditorOverlay } from "./WallEditorOverlay";
-import CanvasControls from "./CanvasControls";
-import { WidthHeightDisplay } from "./WidthHeightDisplay";
+import { GridLayer } from "./layers/GridLayer";
+import { ImagesLayer } from "./layers/ImagesLayer";
+import { WallsLayer } from "./layers/WallsLayer";
+import { TablesLayer } from "./layers/TablesLayer";
+import { TextLayer } from "./layers/TextLayer";
+import { WallEditorOverlay } from "./overlays/WallEditorOverlay";
+import { TextEditor } from "./overlays/TextEditor";
+import CanvasControls from "./ui/CanvasControls";
+import SecondaryCanvasControls from "./ui/SecondaryCanvasControls";
+import { WidthHeightDisplay } from "./ui/WidthHeightDisplay";
+import CurrentElementInfo from "./ui/CurrentElementInfo";
+import { GuestPopupRenderer } from "./overlays/GuestPopupRenderer";
 
 // Custom hooks
 import { useWallDrawing } from "./hooks/useWallDrawing";
 import { useWallEditing } from "./hooks/useWallEditing";
+import { useTablePlacement } from "./hooks/useTablePlacement";
+import { useTextPlacement } from "./hooks/useTextPlacement";
+import { useCopyPaste } from "./hooks/useCopyPaste";
 
 // hooks and utilities
 import { useCanvasState } from "./hooks/useCanvasState";
 import { useSceneObjects } from "./state/useSceneObjects";
 import { useErrorHandling } from "./hooks/useErrorHandling";
-import { useFloorplan } from "./hooks/useFloorplan";
+import { useImages, type ImageTransform } from "./hooks/useImages";
 import { useCoordinateUtils } from "./utils/coordinateUtils";
 import { useViewUtils } from "./utils/viewUtils";
 import { useKeyboardHandlers } from "./handlers/useKeyboardHandlers";
@@ -34,30 +44,57 @@ import { useMouseHandlers } from "./handlers/useMouseHandlers";
 import { useStageClickHandler } from "./handlers/useStageClickHandler";
 import { useTableHandlers } from "./handlers/useTableHandlers";
 import { useWallHandlers } from "./handlers/useWallHandlers";
+import { useGuestAssignment } from "./hooks/useGuestAssignment";
+import { useTableContext } from "@/pages/SandboxPage/context/TableContext";
+import { useVisualPreferences } from "@/hooks/useVisualPreferences";
+import { useUpdateProject } from "@/hooks/useProjects";
 import { GRID_SIZE, MIN_SCALE, MAX_SCALE, SCALE_BY } from "./utils/constants";
+import { StatusChecker } from "@/pages/SandboxPage/components/Canvas/GridCanvas/ui/StatusChecker";
+import { getCursorStyle } from "@/pages/SandboxPage/components/Canvas/GridCanvas/utils/getCursorStyle";
+
+type ProjectSaveData = {
+  title: string;
+  description: string;
+  status: "planning" | "active" | "completed" | "archived";
+  starts_at: string;
+  ends_at: string;
+  timezone: string;
+  venue_name: string;
+  venue_address: string;
+  venue_info: string;
+};
 
 type GridCanvasProps = {
   className?: string;
   tool: Tool;
+  onToolChange: (tool: Tool) => void;
   activeTableId: string | null;
   mode: Mode;
   project: Project;
-  onSaveProject: (updates: {
-    title: string;
-    description: string;
-  }) => Promise<void> | void;
+  onSaveProject: (updates: ProjectSaveData) => Promise<void> | void;
 };
 
 const GridCanvas: React.FC<GridCanvasProps> = ({
   className,
   tool,
+  onToolChange,
   activeTableId,
   mode,
   project,
   onSaveProject,
 }) => {
   const stageRef = useRef<Konva.Stage>(null);
-  const { selectedGuest, dropOnTable } = useSeating();
+  const {
+    selectedGuest,
+    dropOnTable,
+    getGuestsOnTable,
+    unassign,
+    unassignAllFromTable,
+    setHighlightTable,
+    cancelAssign,
+  } = useSeating();
+  const { tableTypes } = useTableContext();
+  const updateProjectMutation = useUpdateProject();
 
   // Theme
   const { theme } = useTheme();
@@ -90,23 +127,105 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
     walls,
     setWalls,
     anchorPoints,
-  } = useSceneObjects();
+  } = useSceneObjects(
+    project.floorplandata.walls,
+    project.floorplandata.tables,
+  );
 
   const { error, showError } = useErrorHandling();
 
   const {
     fileInputRef,
-    floorplanImg,
-    showFloorplan,
-    setShowFloorplan,
-    triggerAddFloorplan,
-    handleFloorplanChange,
-  } = useFloorplan(showError);
+    images,
+    showImages,
+    setShowImages,
+    selectedImageId,
+    triggerAddImage,
+    handleImageChange,
+    handleImageTransform,
+    handleImageSelect,
+    deleteImage,
+  } = useImages(
+    showError,
+    (imageId: string) => {
+      // Switch to image tool and select the new image when an image is added
+      onToolChange("image");
+      handleImageSelect(imageId);
+    },
+    project,
+  );
+
+  const {
+    showAxisLines,
+    setShowAxisLines,
+    showGridLines,
+    setShowGridLines,
+    snapToGrid: snapToGridEnabled,
+    setSnapToGrid: setSnapToGridEnabled,
+    isLoaded: preferencesLoaded,
+    resetToDefaults,
+  } = useVisualPreferences();
+
+  // Wall color state
+  const [wallColor, setWallColor] = useState<string>("auto");
+
+  // Text state
+  const [texts, setTexts] = useState<Text[]>(project.floorplandata.texts || []);
+  const [selectedTextId, setSelectedTextId] = useState<string | null>(null);
+  const [editingTextId, setEditingTextId] = useState<string | null>(null);
+  const [textEditorPosition, setTextEditorPosition] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
+
+  // Real-time transform data for CurrentElementInfo
+  const [realTimeTransform, setRealTimeTransform] = useState<{
+    imageId: string;
+    transform: Partial<ImageTransform>;
+  } | null>(null);
+
+  // Handle real-time transform updates
+  const handleRealTimeImageTransform = useCallback(
+    (imageId: string, transform: Partial<ImageTransform>) => {
+      setRealTimeTransform({ imageId, transform });
+    },
+    [],
+  );
+
+  // Clear real-time transform when transformation ends
+  const handleImageTransformEnd = useCallback(
+    (imageId: string, transform: Partial<ImageTransform>) => {
+      setRealTimeTransform(null);
+      handleImageTransform(imageId, transform);
+    },
+    [handleImageTransform],
+  );
 
   // Utility hooks
   const { getWorldPointer, worldToScreen, snapToGrid } =
     useCoordinateUtils(stageRef);
+
+  // Create conditional snap function based on user preference
+  const conditionalSnapToGrid = useCallback(
+    (point: { x: number; y: number }) => {
+      return snapToGridEnabled ? snapToGrid(point) : point;
+    },
+    [snapToGrid, snapToGridEnabled],
+  );
   const { resetView } = useViewUtils({ dim, setStageScale, setStagePos });
+
+  // Guest assignment hook
+  const { shouldShowPopup, assignedGuests, guestPopupPosition, closePopup } =
+    useGuestAssignment({
+      mode,
+      tool,
+      selectedGuest,
+      selectedTableId,
+      tables,
+      getGuestsOnTable,
+      worldToScreen,
+      stageRef,
+    });
 
   // Wall drawing hook
   const wallDrawing = useWallDrawing({
@@ -120,11 +239,28 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
           id: `wall-${Date.now()}`,
           start: wall.start,
           end: wall.end,
+          color: wall.color,
         },
       ]);
     },
     onError: showError,
+    wallColor,
+    snapToGrid: conditionalSnapToGrid,
   });
+
+  // Table placement hook
+  const tablePlacement = useTablePlacement({
+    activeTableId,
+    stageScale,
+    gridSize: GRID_SIZE,
+    onTablePlace: (table) => {
+      setTables((prev) => [...prev, table]);
+    },
+    onError: showError,
+    snapToGrid: conditionalSnapToGrid,
+  });
+
+  // Text placement hook will be defined after text handlers
 
   // Wall editing hook
   const wallEditing = useWallEditing({
@@ -135,14 +271,194 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
     worldToScreen,
   });
 
+  // Copy-paste hook
+  const copyPaste = useCopyPaste({
+    selectedTableId,
+    tables,
+    onTableAdd: (table) => setTables((prev) => [...prev, table]),
+    getWorldPointer,
+    snapToGrid: conditionalSnapToGrid,
+  });
+
+  // Clear selected table when entering table placement mode
+  useEffect(() => {
+    if (activeTableId && tool === "table") {
+      setSelectedTableId(null);
+    }
+  }, [activeTableId, tool, setSelectedTableId]);
+
+  // Clear selected image when switching away from image tool
+  useEffect(() => {
+    if (tool !== "image" && selectedImageId) {
+      handleImageSelect(null);
+    }
+  }, [tool, selectedImageId, handleImageSelect]);
+
   // Update wall editor position when transforms change
   useEffect(() => {
     wallEditing.updateEditorPosition();
   }, [stageScale, stagePos.x, stagePos.y, wallEditing]);
 
-  // Handler hooks
-  const { cancelEdit } = useKeyboardHandlers({ wallDrawing, wallEditing });
+  // Provide table highlighting function to SeatingContext
+  useEffect(() => {
+    setHighlightTable(() => (tableId: string) => {
+      setSelectedTableId(tableId);
+    });
 
+    // Cleanup function to remove the highlight function when component unmounts
+    return () => {
+      setHighlightTable(null);
+    };
+  }, [setHighlightTable, setSelectedTableId]);
+
+  // Erase handlers
+  const handleEraseTable = useCallback(
+    (tableId: string) => {
+      // Unassign all guests from this table first
+      unassignAllFromTable(tableId);
+      setTables((prev) => prev.filter((table) => table.id !== tableId));
+      // Clear selection if the erased table was selected
+      setSelectedTableId((prev) => (prev === tableId ? null : prev));
+      toast.success("Table deleted");
+    },
+    [setTables, setSelectedTableId, unassignAllFromTable],
+  );
+
+  // Mouse and stage handlers will be defined after text placement hook
+
+  // Enhanced stage click handler will be defined after stage click handler
+
+  const { handleTableSelect, handleTableChange } = useTableHandlers({
+    tool,
+    setSelectedTableId,
+    setTables,
+  });
+
+  // Enhanced table select handler to show guest popup
+  const handleEnhancedTableSelect = useCallback(
+    (tableId: string) => {
+      if (mode === "assign" && selectedGuest) {
+        dropOnTable(tableId);
+        return;
+      }
+
+      // Handle normal table selection
+      handleTableSelect(tableId);
+
+      // Update popup position is now handled by useGuestAssignment hook
+    },
+    [mode, selectedGuest, dropOnTable, handleTableSelect],
+  );
+
+  const { handleDeleteLastWall, startEditingWall, commitEdit } =
+    useWallHandlers({
+      wallDrawing,
+      wallEditing,
+      setWalls,
+      wallColor,
+    });
+
+  // Erase handlers
+  const handleEraseWall = useCallback(
+    (wallId: string) => {
+      setWalls((prev) => prev.filter((wall) => wall.id !== wallId));
+      toast.success("Wall deleted");
+    },
+    [setWalls],
+  );
+
+  // Text handlers
+  const handleTextSelect = useCallback((textId: string) => {
+    setSelectedTextId(textId);
+  }, []);
+
+  const handleTextTransform = useCallback(
+    (textId: string, updates: Partial<Text>) => {
+      setTexts((prev) =>
+        prev.map((text) =>
+          text.id === textId ? { ...text, ...updates } : text,
+        ),
+      );
+    },
+    [],
+  );
+
+  const startEditingText = useCallback(
+    (textId: string) => {
+      const text = texts.find((t) => t.id === textId);
+      if (!text) return;
+
+      const screenPos = worldToScreen({ x: text.x, y: text.y });
+      setEditingTextId(textId);
+      setTextEditorPosition(screenPos);
+    },
+    [texts, worldToScreen],
+  );
+
+  const handleTextDoubleClick = useCallback(
+    (textId: string) => {
+      startEditingText(textId);
+    },
+    [startEditingText],
+  );
+
+  const handleTextSave = useCallback(
+    (updates: Partial<Text>) => {
+      if (!editingTextId) return;
+
+      setTexts((prev) =>
+        prev.map((text) =>
+          text.id === editingTextId ? { ...text, ...updates } : text,
+        ),
+      );
+      setEditingTextId(null);
+      setTextEditorPosition(null);
+    },
+    [editingTextId],
+  );
+
+  const handleTextCancel = useCallback(() => {
+    setEditingTextId(null);
+    setTextEditorPosition(null);
+  }, []);
+
+  const handleTextDelete = useCallback(
+    (textId: string) => {
+      setTexts((prev) => prev.filter((text) => text.id !== textId));
+      if (selectedTextId === textId) {
+        setSelectedTextId(null);
+      }
+      toast.success("Text deleted");
+    },
+    [selectedTextId],
+  );
+
+  // Text placement hook
+  const textPlacement = useTextPlacement({
+    tool,
+    onTextCreate: (textData) => {
+      const newText: Text = {
+        id: `text-${Date.now()}`,
+        ...textData,
+      };
+      setTexts((prev) => [...prev, newText]);
+      // Auto-select and start editing the new text
+      setSelectedTextId(newText.id);
+      // Switch to select tool after creating text
+      onToolChange("select");
+      // Start editing immediately with the new text data
+      const screenPos = worldToScreen({ x: newText.x, y: newText.y });
+      setEditingTextId(newText.id);
+      setTextEditorPosition(screenPos);
+    },
+    onError: showError,
+    snapToGrid: conditionalSnapToGrid,
+    theme: effectiveTheme,
+    onToolChange,
+    onStartEditing: startEditingText,
+  });
+
+  // Mouse and stage handlers
   const { handleWheel, handleMouseDown, handleMouseMove, handleMouseUp } =
     useMouseHandlers({
       stageRef,
@@ -157,36 +473,109 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
       setLastPanPoint,
       getWorldPointer,
       wallDrawing,
+      tablePlacement,
+      textPlacement,
     });
 
   const { handleStageClick } = useStageClickHandler({
     tool,
     activeTableId,
     getWorldPointer,
-    snapToGrid,
+    snapToGrid: conditionalSnapToGrid,
     wallDrawing,
+    tablePlacement,
+    textPlacement,
     setSelectedTableId,
+    setSelectedTextId,
     setTables,
   });
 
-  const { handleTableSelect, handleTableChange } = useTableHandlers({
-    tool,
-    setSelectedTableId,
-    setTables,
+  // Enhanced stage click handler to also close popup and deselect floorplan
+  const handleEnhancedStageClick = useCallback(
+    (e: Konva.KonvaEventObject<MouseEvent>) => {
+      handleStageClick(e);
+      // Close guest popup when clicking on empty space, but keep table selected
+      if (shouldShowPopup) {
+        closePopup();
+      }
+      // Deselect image when clicking on empty space
+      if (selectedImageId) {
+        handleImageSelect(null);
+      }
+    },
+    [
+      handleStageClick,
+      shouldShowPopup,
+      closePopup,
+      selectedImageId,
+      handleImageSelect,
+    ],
+  );
+
+  // Handler hooks
+  const { cancelEdit } = useKeyboardHandlers({
+    wallDrawing,
+    wallEditing,
+    copyPaste,
+    tablePlacement,
+    activeTableId,
+    currentTool: tool,
+    onToolChange,
+    selectedTableId,
+    selectedTextId,
+    onDeleteTable: handleEraseTable,
+    onDeleteText: handleTextDelete,
+    onEditText: startEditingText,
+    cancelAssign,
+    hasSelectedGuest: !!selectedGuest,
+    selectedImageId,
+    onDeleteImage: deleteImage,
   });
 
-  const { handleDeleteLastWall, startEditingWall, commitEdit } =
-    useWallHandlers({
-      wallDrawing,
-      wallEditing,
-      setWalls,
-    });
+  const handleSaveFloorPlanData = useCallback(async () => {
+    try {
+      const updatedFloorPlanData: FloorPlanData = {
+        walls,
+        tables,
+        customTables: project.floorplandata.customTables,
+        texts,
+        // ! Saving Images not supported yet.
+        // images: images.map((img) => {
+        //   const originalImage = project.floorplandata.images?.find(
+        //     (orig) => orig.id === img.id,
+        //   );
+        //   return {
+        //     id: img.id,
+        //     src: originalImage?.src || img.url, // Note: newly uploaded images use blob URLs which are temporary
+        //     alt: originalImage?.alt,
+        //     transform: img.transform,
+        //     visible: originalImage?.visible ?? true,
+        //     createdAt: originalImage?.createdAt || new Date().toISOString(),
+        //   };
+        // }),
+      };
+      console.log("updatedFloorPlanData", updatedFloorPlanData);
+      // Update the project with the new floorplan data
+      await updateProjectMutation.mutateAsync({
+        id: project.id,
+        data: {
+          floorplandata: updatedFloorPlanData,
+        },
+      });
+
+      toast.success("Floor plan saved successfully!");
+    } catch (error) {
+      console.error("Failed to save floor plan:", error);
+      toast.error("Failed to save floor plan. Please try again.");
+    }
+  }, [walls, tables, project, texts, updateProjectMutation]);
 
   return (
     <div
       ref={hostRef}
       className={cn(
         "relative w-full h-full min-h-0 overflow-hidden bg-gray-50 dark:bg-slate-900",
+        getCursorStyle(isPanning, tool, mode, !!selectedGuest),
         className,
       )}
     >
@@ -196,30 +585,97 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
         </div>
       )}
 
-      <div className="absolute top-2 left-2 z-10 pointer-events-auto">
+      <div className="absolute top-2 left-2 z-10 pointer-events-auto flex flex-col gap-2">
         <ProjectHeader project={project} onSave={onSaveProject} />
+        <StatusChecker
+          tool={tool}
+          drawingMode={wallDrawing.drawingMode}
+          activeTableId={activeTableId}
+          isPlacingTable={!!tablePlacement.previewTable}
+          selectedTableId={selectedTableId}
+          selectedTextId={selectedTextId}
+          mode={mode}
+          selectedGuestName={selectedGuest?.name || null}
+          selectedImageId={selectedImageId}
+        />
       </div>
 
-      {/* top-right controls for canvas */}
-      <CanvasControls
-        className="absolute top-2 right-2 z-10 pointer-events-auto"
-        zoomPercent={Math.round(stageScale * 100)}
-        onZoomIn={() => setStageScale((s) => Math.min(MAX_SCALE, s * SCALE_BY))}
-        onZoomOut={() =>
-          setStageScale((s) => Math.max(MIN_SCALE, s / SCALE_BY))
-        }
-        onDelete={handleDeleteLastWall}
-        resetScreen={resetView}
-        onAddFloorplan={triggerAddFloorplan}
-        canToggleFloorplan={!!floorplanImg}
-        showFloorplan={showFloorplan}
-        onToggleFloorplan={() => setShowFloorplan((s) => !s)}
-      />
+      {/* Top-right controls container */}
+      <div className="absolute top-3 right-3 z-10 pointer-events-auto flex flex-col items-end gap-3">
+        <CanvasControls
+          tool={tool}
+          onToolChange={onToolChange}
+          zoomPercent={Math.round(stageScale * 100)}
+          onZoomIn={() =>
+            setStageScale((s) => Math.min(MAX_SCALE, s * SCALE_BY))
+          }
+          onZoomOut={() =>
+            setStageScale((s) => Math.max(MIN_SCALE, s / SCALE_BY))
+          }
+          onDelete={handleDeleteLastWall}
+          resetScreen={resetView}
+          onAddImage={triggerAddImage}
+          canToggleImages={images.length > 0}
+          showImages={showImages}
+          onToggleImages={() => setShowImages((s) => !s)}
+          wallColor={wallColor}
+          onWallColorChange={setWallColor}
+        />
+
+        <SecondaryCanvasControls
+          showAxisLines={showAxisLines}
+          onToggleAxisLines={setShowAxisLines}
+          showGridLines={showGridLines}
+          onToggleGridLines={setShowGridLines}
+          snapToGrid={snapToGridEnabled}
+          onToggleSnapToGrid={setSnapToGridEnabled}
+          onResetToDefaults={resetToDefaults}
+        />
+      </div>
 
       {/* Bottom left positioned absolutely. */}
       <WidthHeightDisplay
         width={Math.round(dim.w / (GRID_SIZE * stageScale))}
         height={Math.round(dim.h / (GRID_SIZE * stageScale))}
+        handleSaveFloorPlanData={handleSaveFloorPlanData}
+        isSaving={updateProjectMutation.isPending}
+      />
+
+      {/* Bottom right positioned absolutely - Current Element Info */}
+      <CurrentElementInfo
+        className="absolute bottom-2 right-2 z-10 pointer-events-auto"
+        selectedTable={
+          selectedTableId ? tables.find((t) => t.id === selectedTableId) : null
+        }
+        previewTable={tablePlacement.previewTable}
+        previewTableType={tablePlacement.previewTableType}
+        onTableChange={handleTableChange}
+        selectedImage={
+          selectedImageId
+            ? (() => {
+                const baseImage = images.find(
+                  (img) => img.id === selectedImageId,
+                );
+                if (!baseImage) return null;
+
+                // If we have real-time transform data for this image, merge it
+                if (
+                  realTimeTransform &&
+                  realTimeTransform.imageId === selectedImageId
+                ) {
+                  return {
+                    ...baseImage,
+                    transform: {
+                      ...baseImage.transform,
+                      ...realTimeTransform.transform,
+                    },
+                  };
+                }
+
+                return baseImage;
+              })()
+            : null
+        }
       />
 
       {/* image upload */}
@@ -228,10 +684,18 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
         type="file"
         accept="image/*"
         className="hidden"
-        onChange={handleFloorplanChange}
+        onChange={handleImageChange}
       />
 
-      {dim.w > 0 && dim.h > 0 && (
+      {!preferencesLoaded && (
+        <div className="absolute inset-0 flex items-center justify-center bg-background/50 backdrop-blur-sm">
+          <div className="text-sm text-muted-foreground">
+            Loading preferences...
+          </div>
+        </div>
+      )}
+
+      {dim.w > 0 && dim.h > 0 && preferencesLoaded && (
         <Stage
           ref={stageRef}
           width={dim.w}
@@ -241,7 +705,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
           x={stagePos.x}
           y={stagePos.y}
           draggable={false} // Don't make stage draggable - only individual objects should be draggable
-          onClick={handleStageClick}
+          onClick={handleEnhancedStageClick}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -256,17 +720,21 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
             stageY={stagePos.y}
             gridSize={GRID_SIZE}
             theme={effectiveTheme}
+            showAxisLines={showAxisLines}
+            showGridLines={showGridLines}
           />
 
-          {/* FLOORPLAN LAYER */}
-          {floorplanImg && showFloorplan && (
-            <FloorplanLayer
-              image={floorplanImg}
-              show={showFloorplan}
-              worldWidth={800} // Fixed size for floorplan
-              worldHeight={600}
-            />
-          )}
+          {/* IMAGES LAYER */}
+          <ImagesLayer
+            images={images}
+            show={showImages}
+            selectedImageId={selectedImageId}
+            tool={tool}
+            onTransform={handleImageTransformEnd}
+            onSelect={handleImageSelect}
+            onDelete={deleteImage}
+            onRealTimeTransform={handleRealTimeImageTransform}
+          />
 
           {/* WALLS LAYER */}
           <WallsLayer
@@ -277,7 +745,12 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
             gridSize={GRID_SIZE}
             stageScale={stageScale}
             theme={effectiveTheme}
+            tool={tool}
+            drawingMode={wallDrawing.drawingMode}
+            isDragging={wallDrawing.isDragging}
             onWallDoubleClick={startEditingWall}
+            onWallErase={handleEraseWall}
+            wallColor={wallColor}
           />
 
           {/* TABLES LAYER */}
@@ -287,15 +760,33 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
             tool={tool}
             mode={mode}
             selectedGuest={selectedGuest}
-            onTableSelect={(tableId: string) => {
-              if (mode === "assign" && selectedGuest) {
-                dropOnTable(tableId);
-                return;
-              }
-              handleTableSelect(tableId);
-            }}
+            previewTable={tablePlacement.previewTable}
+            previewTableType={tablePlacement.previewTableType}
+            onTableSelect={handleEnhancedTableSelect}
             onTableChange={handleTableChange}
-            onDropOnTable={dropOnTable}
+            onDropOnTable={(tableId: string) => {
+              // Find the table type to get capacity
+              const table = tables.find((t) => t.id === tableId);
+              const tableType = table
+                ? tableTypes.find((tt) => tt.id === table.typeId)
+                : null;
+              const capacity = tableType?.capacity;
+
+              dropOnTable(tableId, capacity);
+            }}
+            onTableErase={handleEraseTable}
+          />
+
+          {/* TEXT LAYER */}
+          <TextLayer
+            texts={texts}
+            selectedTextId={selectedTextId}
+            tool={tool}
+            theme={effectiveTheme}
+            onTextSelect={handleTextSelect}
+            onTextTransform={handleTextTransform}
+            onTextDoubleClick={handleTextDoubleClick}
+            onTextDelete={handleTextDelete}
           />
         </Stage>
       )}
@@ -308,6 +799,27 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
         onValueChange={wallEditing.setEditingValue}
         onCommit={commitEdit}
         onCancel={cancelEdit}
+      />
+
+      {/* TEXT EDITOR OVERLAY */}
+      {editingTextId && textEditorPosition && (
+        <TextEditor
+          text={texts.find((t) => t.id === editingTextId)!}
+          screenPosition={textEditorPosition}
+          onSave={handleTextSave}
+          onCancel={handleTextCancel}
+          theme={effectiveTheme}
+        />
+      )}
+
+      {/* ASSIGNED GUESTS POPUP */}
+      <GuestPopupRenderer
+        shouldShow={!!shouldShowPopup}
+        guests={assignedGuests}
+        tableId={selectedTableId}
+        position={guestPopupPosition}
+        onUnassignGuest={unassign}
+        onClose={closePopup}
       />
     </div>
   );

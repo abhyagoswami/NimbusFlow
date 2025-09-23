@@ -1,15 +1,16 @@
 import { useState, useLayoutEffect, useRef } from "react";
 import type { Point } from "../utils/types";
+import { DEFAULT_SCALE } from "../utils/constants";
 
 export const useCanvasState = () => {
   const hostRef = useRef<HTMLDivElement>(null);
   const [dim, setDim] = useState({ w: 0, h: 0 });
 
-  // stage transform (pan/zoom) - start centered
-  const [stageScale, setStageScale] = useState(1);
+  // pan/zoom
+  const [stageScale, setStageScale] = useState(DEFAULT_SCALE);
   const [stagePos, setStagePos] = useState({ x: 0, y: 0 });
 
-  // Panning state for manual drag panning
+  // detecting panning
   const [isPanning, setIsPanning] = useState(false);
   const [lastPanPoint, setLastPanPoint] = useState<Point | null>(null);
 
@@ -35,14 +36,16 @@ export const useCanvasState = () => {
     };
   }, []);
 
-  // Center the stage on initial load
+  // centering the initial stage
   useLayoutEffect(() => {
-    if (dim.w > 0 && dim.h > 0 && stagePos.x === 0 && stagePos.y === 0) {
+    const withinBounds =
+      dim.w > 0 && dim.h > 0 && stagePos.x === 0 && stagePos.y === 0;
+
+    if (withinBounds)
       setStagePos({
         x: dim.w / 2,
         y: dim.h / 2,
       });
-    }
   }, [dim.w, dim.h, stagePos.x, stagePos.y]);
 
   return {
