@@ -1,28 +1,33 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto; -- for gen_random_uuid()
 CREATE EXTENSION IF NOT EXISTS citext;   -- for case-insensitive text
 
--- Organisations
-
-DROP TABLE IF EXISTS organisations CASCADE;
-CREATE TABLE organisations (
-  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  name        text NOT NULL,
-  email       citext,
-  phone       text,
-  address     text,
-  created_at  timestamptz NOT NULL DEFAULT now()
-);
-
 -- Users (staff)
+
+DO $$ BEGIN
+  CREATE TYPE user_role AS ENUM ('staff', 'admin');
+END $$;
 
 DROP TABLE IF EXISTS users CASCADE;
 CREATE TABLE users (
-  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(), -- add organisations
-  org_id        uuid REFERENCES organisations(id) ON DELETE CASCADE,
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   email         citext UNIQUE NOT NULL, -- case-insensitive unique
   phone         text,                   -- stored as string +614...
-  full_name     text,
-  created_at    timestamptz NOT NULL DEFAULT now()
+  name          text,
+  role          user_role NOT NULL DEFAULT 'staff',
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  password      text NOT NULL,
+  token         text,
+  token_created timestamptz,
+  token_expires timestamptz
+);
+
+-- Tokens (might be used in future)
+DROP TABLE IF EXISTS tokens CASCADE;
+CREATE TABLE tokens (
+  access_token  text PRIMARY KEY,
+  user_id       uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  expires_at    timestamptz NOT NULL
 );
 
 -- Events
@@ -38,7 +43,6 @@ CREATE TABLE events (
   description   text,
   owner         uuid REFERENCES users(id) ON DELETE SET NULL, -- allows null
   status        event_status NOT NULL DEFAULT 'planning',     -- planning|active|archived|cancelled
-  org_id        uuid REFERENCES organisations(id) ON DELETE CASCADE, -- allows null
   starts_at     timestamptz,                                 -- event local times preferred
   ends_at       timestamptz,
   timezone      text DEFAULT 'Australia/Brisbane',   -- IANA tz, e.g. "Australia/Brisbane"
@@ -49,7 +53,7 @@ CREATE TABLE events (
   created_at    timestamptz NOT NULL DEFAULT now(),
   updated_at    timestamptz NOT NULL DEFAULT now(),
   active_at     timestamptz NOT NULL DEFAULT now(),
-  floorplan_data JSONB NOT NULL DEFAULT '{}'::JSONB  -- Added for easy storage and retrieval of floorplan JSON
+  floorplandata JSONB NOT NULL DEFAULT '{}'::JSONB  -- Added for easy storage and retrieval of floorplan JSON
 );
 
 DROP TABLE IF EXISTS event_members CASCADE;
@@ -86,7 +90,8 @@ CREATE TABLE guests (
   guest_count    integer NOT NULL DEFAULT 1,         -- if no +1 is specified, default to 1 guest (themselves)
   table_number   integer,                            -- optional table assignment
   tags           text[],
-  constraints    text[],
+  dietary        text[],
+  disability     text[],
   notes          text,
   claim_code     char(6) NOT NULL DEFAULT generate_claim_code(), -- 6 digit random code for kiosk/QR
   created_at     timestamptz NOT NULL DEFAULT now(),
@@ -103,7 +108,8 @@ CREATE TABLE guest_dependants (
   parent_id      uuid NOT NULL REFERENCES guests(id) ON DELETE CASCADE,
   name           text,   -- can be null
   tags           text[], -- dietary tags (vegan, etc.)
-  constraints    text[],
+  dietary        text[],
+  disability     text[],
   notes          text,
   created_at     timestamp NOT NULL DEFAULT now()
 );
@@ -111,41 +117,74 @@ CREATE TABLE guest_dependants (
 -- Floorplan
 DROP TABLE IF EXISTS floorplans CASCADE;
 CREATE TABLE floorplans (
-  -- The same event_id may have multiple floor plans
-  floorplan_id   uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  -- The same event_id may have multiple floor plans  -- I dont think this should be true?
+  id             uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   event_id       uuid NOT NULL REFERENCES events(id) ON DELETE CASCADE,
-  width          double precision NOT NULL,
-  height         double precision NOT NULL,
   created_at     timestamptz NOT NULL DEFAULT now()
 );
 
 DROP TABLE IF EXISTS floorplan_walls CASCADE;
 CREATE TABLE floorplan_walls (
-  wall_id        uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  floorplan_id   uuid NOT NULL REFERENCES floorplans(floorplan_id) ON DELETE CASCADE,
-  start_x        double precision NOT NULL,
-  start_y        double precision NOT NULL,
-  end_x          double precision NOT NULL,
-  end_y          double precision NOT NULL,
+  id             uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  floorplan_id   uuid NOT NULL REFERENCES floorplans(id) ON DELETE CASCADE,
+  wall_number    integer,
+  start_x        integer NOT NULL,  -- connfirm integers
+  start_y        integer NOT NULL,
+  end_x          integer NOT NULL,
+  end_y          integer NOT NULL,
+  colour         text,
   created_at     timestamptz NOT NULL DEFAULT now()
 );
 
 DROP TABLE IF EXISTS floorplan_tables CASCADE;
 CREATE TABLE floorplan_tables (
-  table_id      uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  floorplan_id  uuid NOT NULL REFERENCES floorplans(floorplan_id) ON DELETE CASCADE,
-  table_number  integer NOT NULL,  -- This should never be specified on insert, it is auto-incremented
-  table_label   text,              -- Optional label (e.g. "VIP", etc.)
-  num_seats     integer NOT NULL,
-  type          text NOT NULL,
-  wall_id       uuid DEFAULT gen_random_uuid(),
-  x             double precision NOT NULL,
-  y             double precision NOT NULL,
-  rotation      double precision NOT NULL DEFAULT 0,
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  floorplan_id  uuid NOT NULL REFERENCES floorplans(id) ON DELETE CASCADE,
+  table_number  integer,  -- This should never be specified on insert, it is auto-incremented
+  label         text,              -- Optional label (e.g. "VIP", etc.)
+  seats         integer NOT NULL,
+  typeId        text NOT NULL,
+  x             integer NOT NULL,  -- confirm this and next two feilds
+  y             integer NOT NULL,
+  rotation      integer NOT NULL DEFAULT 0,
   created_at    timestamptz NOT NULL DEFAULT now(),
 
   -- Ensure that each table has a unique number within its floorplan, but allowed across different floorplans
   CONSTRAINT unique_table_number_per_floorplan UNIQUE (floorplan_id, table_number)
+);
+
+DO $$ BEGIN
+  CREATE TYPE table_kind AS ENUM ('round', 'rect');  -- confirm
+END $$;
+
+-- These are guides for users on the grid, not actual tables that store guests
+DROP TABLE IF EXISTS floorplan_custom_tables CASCADE;
+CREATE TABLE floorplan_custom_tables (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  floorplan_id  uuid NOT NULL REFERENCES floorplans(id) ON DELETE CASCADE,
+  name          text,
+  table_number  integer,
+  kind          table_kind,
+  capacity      integer NOT NULL,
+  width         integer NOT NULL,
+  height        integer NOT NULL,
+  fill          text NOT NULL,
+  stroke        text NOT NULL
+);
+
+DROP TABLE IF EXISTS floorplan_texts CASCADE;
+CREATE TABLE floorplan_texts (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  floorplan_id  uuid NOT NULL REFERENCES floorplans(id) ON DELETE CASCADE,
+  x             double precision NOT NULL,
+  y             double precision NOT NULL,
+  text          text NOT NULL,
+  fontSize      integer NOT NULL,
+  fontFamily    text NOT NULL,
+  fill          text NOT NULL,
+  rotation      integer NOT NULL DEFAULT 0,  -- confirm this and below
+  width         integer NOT NULL,
+  height        integer NOT NULL
 );
 
 DROP FUNCTION IF EXISTS increment_table_numbers();
@@ -168,6 +207,11 @@ CREATE TRIGGER trg_assign_table_number
 BEFORE INSERT ON floorplan_tables
 FOR EACH ROW EXECUTE FUNCTION increment_table_numbers();
 
+-- Also for custom tables
+CREATE TRIGGER trg_assign_custom_table_number
+BEFORE INSERT ON floorplan_custom_tables
+FOR EACH ROW EXECUTE FUNCTION increment_table_numbers();
+
 -- Indexes for performance
 CREATE INDEX idx_guests_event_id ON guests(event_id); -- for querying guests by which event they belong to
 CREATE INDEX idx_floorplan_event ON floorplans(event_id); -- for querying floorplans by which event they belong to
@@ -176,11 +220,11 @@ CREATE INDEX idx_floorplan_event ON floorplans(event_id); -- for querying floorp
 -- Views for caterer export
 
 -- To protect guest privacy, we only export initials instead of full names
-DROP FUNCTION IF EXISTS get_guest_initials(text);
+DROP FUNCTION IF EXISTS get_guest_initials(text) CASCADE;
 CREATE FUNCTION get_guest_initials(name text)
 RETURNS text LANGUAGE sql IMMUTABLE STRICT AS $$
   SELECT coalesce(string_agg(upper(substr(part,1,1)), ''), '') -- For each split, take the first character as a substring, uppercase it, then aggregate
-  FROM regexp_split_to_table(trim(name), '-\s+') AS part; -- Trim removes leading/trailing spaces, then split by whitespace or hyphens
+  FROM regexp_split_to_table(trim(name), '[-\s]+') AS part; -- Trim removes leading/trailing spaces, then split by whitespace or hyphens
 $$; -- If a guest's name is null or whitespaces, this returns null. If a guest's name is "John Doe-Smith", this returns "JDS"
 
 DROP VIEW IF EXISTS caterer_export CASCADE;
@@ -189,9 +233,10 @@ SELECT e.title AS event_title,
        get_guest_initials(g.name) AS guest_initials,
        g.table_number,
        g.tags,
-       g.constraints,
+       g.dietary,
+       g.disability,
        g.notes
-FROM guests g 
+FROM guests g
 JOIN events e ON g.event_id = e.id
 WHERE g.status = 'accepted' OR g.status = 'invited'  -- Include invited guests for planning
 
@@ -200,7 +245,8 @@ SELECT e.title AS event_title,
        get_guest_initials(d.name) AS guest_initials,
        g.table_number, -- Inherit table number from parent guest
        d.tags,
-       d.constraints,
+       d.dietary,
+       d.disability,
        d.notes
 FROM guest_dependants d
 JOIN guests g ON d.parent_id = g.id

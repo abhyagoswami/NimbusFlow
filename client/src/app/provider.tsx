@@ -1,6 +1,8 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import { queryConfig } from "@/lib/react-query";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { AuthEventHandler } from "@/components/AuthEventHandler";
 import React from "react";
 
 type AppProviderProps = {
@@ -18,9 +20,12 @@ export const AppProvider = ({ children }: AppProviderProps) => {
   return (
     <>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-          {children}
-        </ThemeProvider>
+        <AuthProvider>
+          <AuthEventHandler />
+          <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+            {children}
+          </ThemeProvider>
+        </AuthProvider>
       </QueryClientProvider>
     </>
   );

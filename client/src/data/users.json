@@ -1,0 +1,32 @@
+[
+  {
+    "id": "static-user-1",
+    "email": "admin@nimbusflow.com",
+    "name": "Admin User",
+    "role": "admin",
+    "phone": "+61 400 123 456",
+    "created_at": "2024-01-01T00:00:00.000Z",
+    "updated_at": "2024-01-01T00:00:00.000Z",
+    "token": "static-demo-token-admin",
+    "token_created": "2024-01-01T00:00:00.000Z",
+    "token_expires": "2099-12-31T23:59:59.999Z",
+    "event_members": ["1", "2", "3"],
+    "events": ["1", "2", "3"],
+    "tokens": ["static-demo-token-admin"]
+  },
+  {
+    "id": "static-user-2",
+    "email": "staff@nimbusflow.com",
+    "name": "Staff User",
+    "role": "staff",
+    "phone": "+61 400 789 012",
+    "created_at": "2024-01-01T00:00:00.000Z",
+    "updated_at": "2024-01-01T00:00:00.000Z",
+    "token": "static-demo-token-staff",
+    "token_created": "2024-01-01T00:00:00.000Z",
+    "token_expires": "2099-12-31T23:59:59.999Z",
+    "event_members": ["1", "4"],
+    "events": ["1", "4"],
+    "tokens": ["static-demo-token-staff"]
+  }
+]

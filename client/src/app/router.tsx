@@ -11,12 +11,18 @@ import { DocumentationPage } from "@/pages/DocumentationPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProfilePage } from "@/pages/ProfilePage";
 import { SignInPage } from "@/pages/SignInPage";
+import { InviteForm } from "@/pages/InviteForm";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
+import { ProtectedRoute } from "@/contexts/AuthContext";
+import { ForbiddenAlert } from "@/components/ForbiddenAlert";
 
 export const Router = () => {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Invite form route - standalone without main layout */}
+        <Route path="/invite/:projectId/:guestId" element={<InviteForm />} />
+
         {/* Sandbox route with its own layout */}
         <Route
           path="/sandbox/:id"
@@ -43,9 +49,39 @@ export const Router = () => {
             <MainLayout>
               <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/guests" element={<GuestsPage />} />
+                <Route
+                  path="/dashboard"
+                  element={
+                    <ProtectedRoute
+                      requiredRole="staff"
+                      fallback={<ForbiddenAlert />}
+                    >
+                      <DashboardPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/projects"
+                  element={
+                    <ProtectedRoute
+                      requiredRole="staff"
+                      fallback={<ForbiddenAlert />}
+                    >
+                      <ProjectsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/guests"
+                  element={
+                    <ProtectedRoute
+                      requiredRole="staff"
+                      fallback={<ForbiddenAlert />}
+                    >
+                      <GuestsPage />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route path="/live" element={<LivePage />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/signin" element={<SignInPage />} />

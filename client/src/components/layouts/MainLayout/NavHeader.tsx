@@ -1,9 +1,13 @@
 import React from "react";
 import { Link } from "react-router";
 import { NavMenu } from "@/components/layouts/NavMenu";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 
 export const NavHeader = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const { isAuthenticated, logout } = useAuth();
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -30,41 +34,18 @@ export const NavHeader = () => {
 
           {/* Mobile menu button */}
           <div className="md:hidden">
-            <button
+            <Button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary"
+              variant="ghost"
+              size="icon"
             >
               <span className="sr-only">Open main menu</span>
               {mobileMenuOpen ? (
-                <svg
-                  className="block h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+                <X className="block h-6 w-6" />
               ) : (
-                <svg
-                  className="block h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
+                <Menu className="block h-6 w-6" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -100,6 +81,24 @@ export const NavHeader = () => {
             >
               Profile
             </MobileNavLink>
+            {isAuthenticated ? (
+              <MobileNavLink
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  logout();
+                }}
+                to="/signin"
+              >
+                Sign Out
+              </MobileNavLink>
+            ) : (
+              <MobileNavLink
+                onClick={() => setMobileMenuOpen(false)}
+                to="/signin"
+              >
+                Sign In
+              </MobileNavLink>
+            )}
           </div>
         </div>
       )}

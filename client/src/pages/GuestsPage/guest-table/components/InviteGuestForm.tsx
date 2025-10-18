@@ -31,7 +31,8 @@ const DEFAULT_FORM: GuestFormData = {
   guest_count: 1,
   table_number: null,
   tags: [],
-  constraints: [],
+  dietary: [],
+  disability: [],
   notes: null,
   claim_code: "", // Empty string as specified
 };
@@ -46,7 +47,8 @@ export const InviteGuestForm = ({
     event_id: selectedProject?.id || "", // Use selected project ID
   }));
   const [newTag, setNewTag] = React.useState("");
-  const [newConstraint, setNewConstraint] = React.useState("");
+  const [newDietary, setNewDietary] = React.useState("");
+  const [newDisability, setNewDisability] = React.useState("");
 
   // Update event_id when selected project changes
   React.useEffect(() => {
@@ -110,24 +112,41 @@ export const InviteGuestForm = ({
     }));
   };
 
-  const addConstraint = () => {
-    if (
-      newConstraint.trim() &&
-      !guestForm.constraints.includes(newConstraint.trim())
-    ) {
+  const addDietary = () => {
+    if (newDietary.trim() && !guestForm.dietary.includes(newDietary.trim())) {
       setGuestForm((prev) => ({
         ...prev,
-        constraints: [...prev.constraints, newConstraint.trim()],
+        dietary: [...prev.dietary, newDietary.trim()],
       }));
-      setNewConstraint("");
+      setNewDietary("");
     }
   };
 
-  const removeConstraint = (constraintToRemove: string) => {
+  const removeDietary = (dietaryToRemove: string) => {
     setGuestForm((prev) => ({
       ...prev,
-      constraints: prev.constraints.filter(
-        (constraint) => constraint !== constraintToRemove,
+      dietary: prev.dietary.filter((dietary) => dietary !== dietaryToRemove),
+    }));
+  };
+
+  const addDisability = () => {
+    if (
+      newDisability.trim() &&
+      !guestForm.disability.includes(newDisability.trim())
+    ) {
+      setGuestForm((prev) => ({
+        ...prev,
+        disability: [...prev.disability, newDisability.trim()],
+      }));
+      setNewDisability("");
+    }
+  };
+
+  const removeDisability = (disabilityToRemove: string) => {
+    setGuestForm((prev) => ({
+      ...prev,
+      disability: prev.disability.filter(
+        (disability) => disability !== disabilityToRemove,
       ),
     }));
   };
@@ -139,7 +158,8 @@ export const InviteGuestForm = ({
     };
     setGuestForm(resetForm);
     setNewTag("");
-    setNewConstraint("");
+    setNewDietary("");
+    setNewDisability("");
   };
 
   const handleProjectChange = (projectId: string) => {
@@ -158,7 +178,8 @@ export const InviteGuestForm = ({
     guestForm.name.trim() !== "" ||
     guestForm.email.trim() !== "" ||
     guestForm.tags.length > 0 ||
-    guestForm.constraints.length > 0 ||
+    guestForm.dietary.length > 0 ||
+    guestForm.disability.length > 0 ||
     (guestForm.notes && guestForm.notes.trim() !== "");
 
   return (
@@ -289,40 +310,84 @@ export const InviteGuestForm = ({
       </div>
 
       <div className="grid grid-cols-4 items-start gap-4">
-        <Label htmlFor="constraints" className="text-right pt-2">
-          Constraints
+        <Label htmlFor="dietary" className="text-right pt-2">
+          Dietary Requirements
         </Label>
         <div className="col-span-3 space-y-2">
           <div className="flex gap-2 items-center">
             <Input
-              id="constraints"
-              value={newConstraint}
-              onChange={(e) => setNewConstraint(e.target.value)}
-              placeholder="Vegetarian, Wheelchair"
+              id="dietary"
+              value={newDietary}
+              onChange={(e) => setNewDietary(e.target.value)}
+              placeholder="Vegetarian, Vegan, No Nuts"
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
-                  addConstraint();
+                  addDietary();
                 }
               }}
             />
-            <Button type="button" onClick={addConstraint} size="sm">
+            <Button type="button" onClick={addDietary} size="sm">
               Add
             </Button>
           </div>
-          {guestForm.constraints.length > 0 && (
+          {guestForm.dietary.length > 0 && (
             <div className="flex flex-wrap gap-2">
-              {guestForm.constraints.map((constraint, index) => (
+              {guestForm.dietary.map((dietary, index) => (
                 <Badge
                   key={index}
                   variant="outline"
-                  className="flex items-center gap-1"
+                  className="flex items-center gap-1 bg-green-50 border-green-200 text-green-800"
                 >
-                  {constraint}
+                  {dietary}
                   <span>
                     <X
                       className="h-3 w-3 cursor-pointer hover:text-destructive"
-                      onClick={() => removeConstraint(constraint)}
+                      onClick={() => removeDietary(dietary)}
+                    />
+                  </span>
+                </Badge>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-4 items-start gap-4">
+        <Label htmlFor="disability" className="text-right pt-2">
+          Disability Requirements
+        </Label>
+        <div className="col-span-3 space-y-2">
+          <div className="flex gap-2 items-center">
+            <Input
+              id="disability"
+              value={newDisability}
+              onChange={(e) => setNewDisability(e.target.value)}
+              placeholder="Wheelchair, No Alcohol"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addDisability();
+                }
+              }}
+            />
+            <Button type="button" onClick={addDisability} size="sm">
+              Add
+            </Button>
+          </div>
+          {guestForm.disability.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {guestForm.disability.map((disability, index) => (
+                <Badge
+                  key={index}
+                  variant="outline"
+                  className="flex items-center gap-1 bg-blue-100 border-blue-300 text-blue-700"
+                >
+                  {disability}
+                  <span>
+                    <X
+                      className="h-3 w-3 cursor-pointer hover:text-destructive"
+                      onClick={() => removeDisability(disability)}
                     />
                   </span>
                 </Badge>

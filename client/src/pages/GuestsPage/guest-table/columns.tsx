@@ -160,21 +160,46 @@ export const columns: ColumnDef<Guest>[] = [
     },
   },
   {
-    accessorKey: "constraints",
+    accessorKey: "dietary",
     size: 150,
-    header: "Constraints",
+    header: "Dietary",
     cell: ({ row }) => {
-      const constraints = row.original.constraints;
+      const dietary = row.original.dietary || [];
       return (
         <div className="flex flex-wrap gap-1">
-          {constraints.length > 0 ? (
-            constraints.map((constraint) => (
+          {dietary.length > 0 ? (
+            dietary.map((item, index) => (
               <Badge
-                key={constraint}
+                key={`${item}-${index}`}
                 variant="secondary"
-                className="capitalize"
+                className="capitalize bg-green-50 border-green-200 text-green-800"
               >
-                {constraint}
+                {item}
+              </Badge>
+            ))
+          ) : (
+            <Badge variant="outline">None</Badge>
+          )}
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "disability",
+    size: 150,
+    header: "Disability",
+    cell: ({ row }) => {
+      const disability = row.original.disability || [];
+      return (
+        <div className="flex flex-wrap gap-1">
+          {disability.length > 0 ? (
+            disability.map((item, index) => (
+              <Badge
+                key={`${item}-${index}`}
+                variant="secondary"
+                className="capitalize bg-blue-50 border-blue-200 text-blue-800"
+              >
+                {item}
               </Badge>
             ))
           ) : (

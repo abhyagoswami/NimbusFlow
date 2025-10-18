@@ -1,0 +1,23 @@
+# General
+.git
+.gitignore
+.DS_Store
+.vscode
+
+# Node dependencies and build output
+client/node_modules
+server/node_modules
+**/node_modules
+**/dist
+
+# Local environment and logs
+*.log
+*.env
+.env*
+
+# Terraform state/cache
+terraform/.terraform
+terraform/terraform.tfstate*
+
+# Misc
+coverage

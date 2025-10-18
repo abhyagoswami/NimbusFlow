@@ -52,7 +52,7 @@ export const AnimatedTooltip = ({
       {items.map((item, _idx) => (
         <div
           className="group relative -mr-3"
-          key={item.name}
+          key={item.id}
           onMouseEnter={() => setHoveredIndex(item.id)}
           onMouseLeave={() => setHoveredIndex(null)}
         >

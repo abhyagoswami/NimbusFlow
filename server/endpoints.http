@@ -1,240 +1,193 @@
-@baseUrl = http://localhost:3000
+# Testing endpoints
+#
+# Since authorisation is now enforced on nearly all endpoints, you must first
+# use /test to create a user, /login to get a valid token, and then paste the
+# token in the @token variable below (without quotation marks).
+#
 
+@baseUrl = http://localhost:3000/api
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDAiLCJlbWFpbCI6InRlc3QtdXNlckBleGFtcGxlLmNvbSIsImlhdCI6MTc2MDc2ODQ3NywiZXhwIjoxNzYwNzc1Njc3fQ.2-h0BH2TokbtpkDdMYXXOcChMxHZPg5Si8mMlQBQz30
 ### Health check
 GET {{baseUrl}}/health
 
-### Test user creation
+### Test data creation
 GET {{baseUrl}}/test
+
+### Seed db
+GET {{baseUrl}}/seed
 
 ### Purge db (for testing only)
 DELETE {{baseUrl}}/purge
 
-### Get all users
+### Get all users (for testing only)
 GET {{baseUrl}}/users
 
-### Get user by id (add id after /)
-GET {{baseUrl}}/users/00000000-0000-0000-0000-000000000000
+### Get user by id (for testing only)
+GET {{baseUrl}}/user/00000000-0000-0000-0000-000000000000
 
-### Post user
-# TODO
+### Register user
+POST /register HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.1.0
+Host: localhost:3000
+Content-Length: 88
 
-### Post many users
-# TODO
+< ./data/register.json
 
-### Update user
-# TODO
+### Login user
+POST {{baseUrl}}/login HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.1.0
+Host: localhost:3000
+Content-Length: 62
+
+< ./data/login.json
+
+### Logout user
+POST /logout HTTP/1.1
+User-Agent: insomnia/11.1.0
+Authorization: Bearer {{token}}
+Host: localhost:3000
 
 ### Delete user
-# TODO
-
-### Delete many users
-# TODO
+DELETE /user/00000000-0000-0000-0000-000000000000 HTTP/1.1
+User-Agent: insomnia/11.1.0
+Authorization: Bearer {{token}}
+Host: localhost:3000
 
 ### Get all guests
-GET {{baseUrl}}/guests
+GET {{baseUrl}}/guests HTTP/1.1
+User-Agent: insomnia/11.1.0
+Authorization: Bearer {{token}}
+Host: localhost:3000
 
 ### Get guest by id
-GET {{baseUrl}}/guest/22222222-2222-2222-2222-222222222222
+GET {{baseUrl}}/guest/22222222-2222-2222-2222-222222222222 HTTP/1.1
+User-Agent: insomnia/11.1.0
+Authorization: Bearer {{token}}
+Host: localhost:3000
 
 ### Get guest dependants
-GET /dependants/22222222-2222-2222-2222-222222222222 HTTP/1.1
+GET {{baseUrl}}/dependants/22222222-2222-2222-2222-222222222222 HTTP/1.1
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 
 ### Post guest
-POST /guest HTTP/1.1
+POST {{baseUrl}}/guest HTTP/1.1
 Content-Type: application/json
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 Content-Length: 117
 
-{
-	"name": "test",
-	"email": "email@test.com",
-	"status": "invited",
-	"role": "guest",
-	"guest_count": "1",
-	"event_id": "11111111-1111-1111-1111-111111111111",
-	"tags": ["sd"],
-	"constraints": [],
-	"notes": "This is a note",
-	"guest_list": [
-
-	]
-}
+< ./data/guest.json
 
 ### Post many guests
-POST /guests HTTP/1.1
+POST {{baseUrl}}/guests HTTP/1.1
 Content-Type: application/json
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 Content-Length: 780
 
-{
-	"guests": [
-		{
-		"name": "test-group-1",
-		"email": "email@testg1.com",
-		"status": "invited",
-		"role": "guest",
-		"guest_count": 2,
-		"event_id": "11111111-1111-1111-1111-111111111111",
-		"tags": [],
-		"constraints": [],
-		"notes": ""
-		},
-		{
-		"name": "test-group-2",
-		"email": "email@testg2.com",
-		"status": "accepted",
-		"role": "planner",
-		"guest_count": 2,
-		"event_id": "11111111-1111-1111-1111-111111111111",
-		"tags": [],
-		"constraints": [],
-		"notes": "",
-		"guest_list": [
-			{
-				"name": "testroup1 dep 1"
-			}
-		]
-		},
-		{
-		"name": "test-group-3",
-		"email": "email@testg3.com",
-		"status": "invited",
-		"role": "guest",
-		"guest_count": 1,
-		"event_id": "11111111-1111-1111-1111-111111111111",
-		"tags": [],
-		"constraints": [],
-		"notes": ""
-		}
-	]
-}
+< ./data/guests.json
 
 ### Update guest
-PUT /guest/22222222-2222-2222-2222-222222222222 HTTP/1.1
+PUT {{baseUrl}}/guests/22222222-2222-2222-2222-222222222222 HTTP/1.1
 Content-Type: application/json
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 Content-Length: 160
 
-{
-	"name": "test-group-1-updated",
-	"email": "email@testg1.com",
-	"status": "invited",
-	"role": "guest",
-	"notes": "",
-	"guest_count": "2",
-	"guest_list": [
-		{
-			"name": "d"
-		}
-	]
-}
+< ./data/guest-update.json
 
 ### Delete guest
-DELETE {{baseUrl}}/guest/22222222-2222-2222-2222-222222222222
+DELETE /guest/22222222-2222-2222-2222-222222222222 HTTP/1.1
+User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
+Host: localhost:3000
 
 ### Delete many guests
-DELETE /guests HTTP/1.1
+DELETE {{baseUrl}}/guests HTTP/1.1
 Content-Type: application/json
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 Content-Length: 102
 
-{
-	"guests": [
-		"77777777-7777-7777-7777-777777777777",
-		"88888888-8888-8888-8888-888888888888"
-	]
-}
+< ./data/guests-delete.json
 
 ### Get all projects
-GET {{baseUrl}}/projects
+GET {{baseUrl}}/projects HTTP/1.1
+User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
+Host: localhost:3000
 
 ### Get project by id
-GET {{baseUrl}}/project/11111111-1111-1111-1111-111111111111
+GET /project/11111111-1111-1111-1111-111111111111 HTTP/1.1
+User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
+Host: localhost:3000
 
 ### Get project members
-GET /members/11111111-1111-1111-1111-111111111111 HTTP/1.1
+GET {{baseUrl}}/members/11111111-1111-1111-1111-111111111111 HTTP/1.1
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 
 ### Post project
-POST /project HTTP/1.1
+POST {{baseUrl}}/project HTTP/1.1
 Content-Type: application/json
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 Content-Length: 10
 
-{
-	"title": "New project 1",
-	"members": [
-		"00000000-0000-0000-0000-000000000000"
-	]
-}
+< ./data/project.json
 
 ### Post many projects
-POST /projects HTTP/1.1
+POST {{baseUrl}}/projects HTTP/1.1
 Content-Type: application/json
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 Content-Length: 253
 
-{
-	"projects": [
-		{
-			"title": "test group 1",
-			"description": "desc 1",
-			"status": "planning",
-			"floorplan_data": {},
-			"members": [
-				"00000000-0000-0000-0000-000000000000"
-			]
-		},
-		{
-			"title": "test group 2",
-			"description": "this is a test",
-			"status": "planning",
-			"floorplan_data": {}
-	}
-	]
-}
+< ./data/projects.json
 
 ### Update project
-PUT /project/11111111-1111-1111-1111-111111111111 HTTP/1.1
+PUT {{baseUrl}}/projects/11111111-1111-1111-1111-111111111111 HTTP/1.1
 Content-Type: application/json
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 Content-Length: 283
 
-{
-  "title": "test-udated2",
-  "description": null,
-  "org_id": null,
-  "status": "planning",
-  "starts_at": null,
-  "ends_at": null,
-  "timezone": "Australia/Brisbane",
-  "venue_name": null,
-  "venue_address": null,
-  "venue_info": null,
-  "settings": null,
-  "floorplan_data": {},
-  "members": [
-    "00000000-0000-0000-0000-000000000000"
-  ]
-}
+< ./data/project-update.json
 
-### Delete project
-DELETE {{baseUrl}}/project/11111111-1111-1111-1111-111111111111
-
-### Delete many projects
-DELETE /projects HTTP/1.1
+### Patch floorplan
+PATCH /project/11111111-1111-1111-1111-111111111111 HTTP/1.1
 Content-Type: application/json
 User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
+Host: localhost:3000
+Content-Length: 8741
+
+< ./data/floorplan.json
+
+### Delete project
+DELETE /project/11111111-1111-1111-1111-111111111111 HTTP/1.1
+User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
+Host: localhost:3000
+
+### Delete many projects
+DELETE {{baseUrl}}/projects HTTP/1.1
+Content-Type: application/json
+User-Agent: insomnia/11.0.2
+Authorization: Bearer {{token}}
 Host: localhost:3000
 Content-Length: 104
 

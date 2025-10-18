@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { projectsService } from "@/services/projects";
 import type { Project } from "@/types/Project";
+import { toast } from "sonner";
 
 // Query keys for consistent cache management
 export const projectsKeys = {
@@ -48,6 +49,10 @@ export const useCreateProject = () => {
     onSuccess: () => {
       // Invalidate and refetch projects list
       queryClient.invalidateQueries({ queryKey: projectsKeys.lists() });
+      toast.success("Project created successfully");
+    },
+    onError: () => {
+      toast.error("Failed to create project");
     },
   });
 };
@@ -64,6 +69,10 @@ export const useUpdateProject = () => {
       queryClient.invalidateQueries({
         queryKey: projectsKeys.detail(variables.id),
       });
+      toast.success("Project updated successfully");
+    },
+    onError: () => {
+      toast.error("Failed to update project");
     },
   });
 };
@@ -76,6 +85,10 @@ export const useDeleteProject = () => {
     onSuccess: () => {
       // Invalidate projects list
       queryClient.invalidateQueries({ queryKey: projectsKeys.lists() });
+      // the toast notif is handled in the component after navigation
+    },
+    onError: () => {
+      toast.error("Failed to delete project");
     },
   });
 };

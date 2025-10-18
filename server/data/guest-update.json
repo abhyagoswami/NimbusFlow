@@ -1,0 +1,13 @@
+{
+  "name": "test-group-1-updated",
+  "email": "email@testg1.com",
+  "status": "invited",
+  "role": "guest",
+  "notes": "",
+  "guest_count": "2",
+  "guest_list": [
+    {
+      "name": "Dependant"
+    }
+  ]
+}

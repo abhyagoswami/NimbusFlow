@@ -8,19 +8,17 @@ import staticProjectsData from "@/data/projects.json";
 export const projectsService = {
   getProjects: async (): Promise<Project[]> => {
     if (shouldUseStaticData()) {
-      console.log("📁 Using static projects data");
       // Simulate API delay for realistic behavior
       await new Promise((resolve) => setTimeout(resolve, 500));
       return staticProjectsData as Project[];
     }
 
-    console.log("🌐 Fetching projects from API");
+    console.log("Fetching projects from API");
     return projectsApi.getProjects();
   },
 
   getProject: async (id: string): Promise<Project> => {
     if (shouldUseStaticData()) {
-      console.log(`📁 Using static project data for ID: ${id}`);
       await new Promise((resolve) => setTimeout(resolve, 300));
 
       const project = (staticProjectsData as Project[]).find(
@@ -32,7 +30,7 @@ export const projectsService = {
       return project;
     }
 
-    console.log(`🌐 Fetching project ${id} from API`);
+    console.log(`Fetching project ${id} from API`);
     return projectsApi.getProject(id);
   },
 
@@ -57,7 +55,7 @@ export const projectsService = {
     return projectsApi.updateProject(id, projectData);
   },
 
-  deleteProject: async (id: string): Promise<void> => {
+  deleteProject: async (id: string): Promise<Project> => {
     if (shouldUseStaticData()) {
       throw new Error("Cannot delete projects in static mode");
     }

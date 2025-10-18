@@ -47,6 +47,7 @@ export const useCopyPaste = ({
       id: `table-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       x: snappedPosition.x,
       y: snappedPosition.y,
+      assignedGuests: [],
     };
 
     onTableAdd(newTable);

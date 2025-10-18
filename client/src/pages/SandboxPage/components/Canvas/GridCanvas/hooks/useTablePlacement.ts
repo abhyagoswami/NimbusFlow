@@ -101,6 +101,7 @@ export const useTablePlacement = ({
         rotation: 0,
         customWidth: tableType.width,
         customHeight: tableType.height,
+        assignedGuests: [],
       };
 
       onTablePlace(newTable);

@@ -1,14 +1,13 @@
 "use client";
 
+import type { Guest } from "@/types/Guest";
 import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from "react";
-import type { Guest } from "@/types/Guest";
 import { toast } from "sonner";
 
 type Assignment = {
@@ -53,35 +52,24 @@ const SeatingContext = createContext<SeatingState | null>(null);
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const useSeating = () => {
-  const ctx = useContext(SeatingContext);
-  if (!ctx) throw new Error("useSeating must be used within SeatingProvider");
-  return ctx;
+  const context = useContext(SeatingContext);
+  if (!context)
+    throw new Error("useSeating must be used within SeatingProvider");
+  return context;
 };
 
 export const SeatingProvider: React.FC<{
   eventId: string;
   guests: Guest[];
+  initialAssignments?: Record<string, Assignment>;
   children: React.ReactNode;
-}> = ({ eventId, guests, children }) => {
-  const storageKey = `assignments:${eventId}`;
+}> = ({ guests, initialAssignments = {}, children }) => {
   const [selectedGuest, setSelectedGuest] = useState<Guest | null>(null);
-  const [assignments, setAssignments] = useState<Record<string, Assignment>>(
-    {},
-  );
+  const [assignments, setAssignments] =
+    useState<Record<string, Assignment>>(initialAssignments);
   const [highlightTable, setHighlightTable] = useState<
     ((tableId: string) => void) | null
   >(null);
-
-  // load persisted assignments
-  useEffect(() => {
-    const raw = localStorage.getItem(storageKey);
-    if (raw) setAssignments(JSON.parse(raw));
-  }, [storageKey]);
-
-  // persist on change
-  useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(assignments));
-  }, [storageKey, assignments]);
 
   const startAssign = useCallback((g: Guest) => setSelectedGuest(g), []);
   const cancelAssign = useCallback(() => setSelectedGuest(null), []);

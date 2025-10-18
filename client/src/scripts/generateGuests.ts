@@ -29,16 +29,16 @@ export const generateGuests = (numGuests: number = 50): Guest[] => {
     "Panelist",
     "Guest of Honor",
   ];
-  const possibleConstraints = [
+  const possibleDietary = [
     "Vegetarian",
     "Vegan",
-    "No Alcohol",
-    "Wheelchair",
     "No Nuts",
     "No Dairy",
     "Gluten Free",
     "Allergy",
   ];
+
+  const possibleDisability = ["Wheelchair", "No Alcohol"];
 
   return Array.from({ length: numGuests }).map(() => {
     // 75% chance guest, 12.5% planner, 12.5% admin
@@ -65,7 +65,7 @@ export const generateGuests = (numGuests: number = 50): Guest[] => {
       Math.random() > 0.3 ? faker.number.int({ min: 1, max: 20 }) : null;
 
     // Generate claim code (6 character alphanumeric)
-    const claimCode = faker.string.alphanumeric({ length: 6, casing: "upper" });
+    const claimCode = faker.string.numeric({ length: 6 });
 
     return {
       id: faker.string.uuid(),
@@ -77,9 +77,13 @@ export const generateGuests = (numGuests: number = 50): Guest[] => {
       guest_count: guestCount,
       table_number: tableNumber,
       tags: faker.helpers.arrayElements(possibleTags, { min: 0, max: 3 }),
-      constraints: faker.helpers.arrayElements(possibleConstraints, {
+      dietary: faker.helpers.arrayElements(possibleDietary, {
         min: 0,
         max: 2,
+      }),
+      disability: faker.helpers.arrayElements(possibleDisability, {
+        min: 0,
+        max: 1,
       }),
       notes: Math.random() > 0.3 ? faker.lorem.sentence() : null, // 30% chance of no notes
       claim_code: claimCode,

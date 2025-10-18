@@ -12,6 +12,7 @@ import { ShadowBadge } from "@/components/ui/shadow-badge";
 import { Tooltip, TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipContent } from "@radix-ui/react-tooltip";
 import type { ReactNode } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface TooltipBadgeProps {
   icon: ReactNode;
@@ -38,6 +39,9 @@ const TooltipBadge = ({ icon, count, tooltip }: TooltipBadgeProps) => {
 };
 
 export const MainDashboardContentProfileCard = () => {
+  const { user, isLoading } = useAuth();
+  if (isLoading) return <div>Loading user info...</div>;
+
   return (
     <Card className="border sm:w-[42.5%] lg:min-h-[400px] gap-8">
       <CardHeader className="flex justify-between items-center">
@@ -55,7 +59,7 @@ export const MainDashboardContentProfileCard = () => {
           />
         </div>
         <div className="text-center">
-          <Typography.Large className="">Jason Pog</Typography.Large>
+          <Typography.Large className="">{user?.name}</Typography.Large>
           <p className="text-xs text-card-foreground">Event Manager</p>
         </div>
       </CardContent>

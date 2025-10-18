@@ -33,8 +33,10 @@ export const TableProvider: React.FC<TableProviderProps> = ({
       ...table,
       id: `custom-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
     };
-
-    setTableTypes((prev) => [...prev, newTable]);
+    setTableTypes((prev) => {
+      if (!prev || !prev.length) return [newTable];
+      return [...prev, newTable];
+    });
   }, []);
 
   return (

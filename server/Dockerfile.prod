@@ -1,0 +1,53 @@
+####
+# Stage 1: Build the React client
+####
+FROM node:20-alpine AS client-builder
+
+WORKDIR /app/client
+
+COPY client/package*.json ./
+RUN npm ci
+
+COPY client/ ./
+
+# Allow overriding the API base URL at build-time (defaults to same-origin `/api`)
+ARG VITE_API_BASE_URL=/api
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+
+RUN npm run build
+
+####
+# Stage 2: Prepare the Express server with Prisma
+####
+FROM node:20-alpine AS server-builder
+
+WORKDIR /app
+
+COPY server/package*.json ./
+RUN npm ci --omit=dev
+
+COPY server/prisma ./prisma/
+RUN npx prisma generate
+
+####
+# Stage 3: Final runtime image
+####
+FROM node:20-alpine
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+# Copy node_modules and Prisma client from the builder stage
+COPY --from=server-builder /app/node_modules ./node_modules
+COPY --from=server-builder /app/prisma ./prisma
+
+# Copy the server source code
+COPY server/ ./
+
+# Copy built frontend assets into the public directory served by Express
+COPY --from=client-builder /app/client/dist ./public
+
+EXPOSE 3000
+
+CMD ["node", "app.js"]

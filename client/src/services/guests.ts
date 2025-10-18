@@ -8,19 +8,17 @@ import staticGuestsData from "@/data/guests.json";
 export const guestsService = {
   getGuests: async (): Promise<Guest[]> => {
     if (shouldUseStaticData()) {
-      console.log("📁 Using static guests data");
       // Simulate API delay for realistic behavior
       await new Promise((resolve) => setTimeout(resolve, 500));
       return staticGuestsData as Guest[];
     }
 
-    console.log("🌐 Fetching guests from API");
+    console.log("Fetching guests from API");
     return guestsApi.getGuests();
   },
 
   getGuest: async (id: string): Promise<Guest> => {
     if (shouldUseStaticData()) {
-      console.log(`📁 Using static guest data for ID: ${id}`);
       await new Promise((resolve) => setTimeout(resolve, 300));
 
       const guest = (staticGuestsData as Guest[]).find((g) => g.id === id);
@@ -30,13 +28,12 @@ export const guestsService = {
       return guest;
     }
 
-    console.log(`🌐 Fetching guest ${id} from API`);
+    console.log(`Fetching guest ${id} from API`);
     return guestsApi.getGuest(id);
   },
 
   getGuestsByEvent: async (eventId: string): Promise<Guest[]> => {
     if (shouldUseStaticData()) {
-      console.log(`📁 Using static guests data for event: ${eventId}`);
       await new Promise((resolve) => setTimeout(resolve, 400));
 
       // Filter static data by event_id
@@ -46,7 +43,7 @@ export const guestsService = {
       return eventGuests;
     }
 
-    console.log(`🌐 Fetching guests for event ${eventId} from API`);
+    console.log(`Fetching guests for event ${eventId} from API`);
     return guestsApi.getGuestsByEvent(eventId);
   },
 

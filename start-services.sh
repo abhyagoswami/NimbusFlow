@@ -62,9 +62,9 @@ if docker compose up -d; then
     
     echo ""
     print_success "Access your application:"
-    echo "  🌐 Frontend: http://localhost:5173"
-    echo "  🔗 API:      http://localhost:3000"
-    echo "  🗄️  Database: localhost:5432 (internal)"
+    echo "  Frontend: http://localhost:5173"
+    echo "  API:      http://localhost:3000"
+    echo "  Database: localhost:5432 (internal)"
     echo ""
     
     print_status "To view logs: docker compose logs -f"
@@ -72,7 +72,7 @@ if docker compose up -d; then
     
 else
     echo ""
-    print_error "Failed to start services! ❌"
+    print_error "Failed to start services"
     print_status "Check the error messages above for details."
     print_status "You can try:"
     print_status "  • docker compose down (to clean up)"

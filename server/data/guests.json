@@ -1,0 +1,45 @@
+{
+  "guests": [
+    {
+      "name": "test-group-1",
+      "email": "email@testg1.com",
+      "status": "invited",
+      "role": "guest",
+      "guest_count": 2,
+      "event_id": "11111111-1111-1111-1111-111111111111",
+      "tags": [],
+      "dietary": [],
+      "disability": [],
+      "notes": ""
+    },
+    {
+      "name": "test-group-2",
+      "email": "email@testg2.com",
+      "status": "accepted",
+      "role": "planner",
+      "guest_count": 2,
+      "event_id": "11111111-1111-1111-1111-111111111111",
+      "tags": [],
+      "dietary": [],
+      "disability": [],
+      "notes": "",
+      "guest_list": [
+        {
+          "name": "testroup1 dep 1"
+        }
+      ]
+    },
+    {
+      "name": "test-group-3",
+      "email": "email@testg3.com",
+      "status": "invited",
+      "role": "guest",
+      "guest_count": 1,
+      "event_id": "11111111-1111-1111-1111-111111111111",
+      "tags": [],
+      "dietary": [],
+      "disability": [],
+      "notes": ""
+    }
+  ]
+}

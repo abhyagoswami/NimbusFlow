@@ -6,6 +6,12 @@ module.exports = function (err, req, res, next) {
   // log and send error
   console.error("Error handler:", err.message);
 
+  if (err.name === "PrismaClientKnownRequestError") {
+    res
+      .status(err.status || 500)
+      .json({ message: err.message || "Database failure" });
+  }
+
   res.status(err.status || 500).json({
     message: err.message || "Internal Server Error",
   });

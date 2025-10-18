@@ -1,0 +1,17 @@
+{
+  "title": "test-udated2",
+  "description": null,
+  "org_id": null,
+  "status": "planning",
+  "starts_at": null,
+  "ends_at": null,
+  "timezone": "Australia/Brisbane",
+  "venue_name": null,
+  "venue_address": null,
+  "venue_info": null,
+  "settings": null,
+  "floorplandata": {},
+  "members": [
+    "00000000-0000-0000-0000-000000000000"
+  ]
+}

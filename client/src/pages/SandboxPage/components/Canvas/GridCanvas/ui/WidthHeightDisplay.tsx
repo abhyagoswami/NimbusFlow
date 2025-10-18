@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { BookOpen, Save, Loader2 } from "lucide-react";
-import { useNavigate } from "react-router";
+import { BookOpen, Loader2, Save } from "lucide-react";
+import { Link } from "react-router";
 
 export const WidthHeightDisplay = ({
   width,
@@ -13,12 +13,6 @@ export const WidthHeightDisplay = ({
   handleSaveFloorPlanData: () => void;
   isSaving?: boolean;
 }) => {
-  const navigate = useNavigate();
-
-  const handleDocumentationClick = () => {
-    navigate("/documentation");
-  };
-
   return (
     <div className="absolute bottom-2 left-2 z-10 flex flex-col items-start gap-2 min-w-0">
       <Button
@@ -35,13 +29,20 @@ export const WidthHeightDisplay = ({
         {isSaving ? "Saving..." : "Save Project"}
       </Button>
       <Button
+        asChild
         variant="secondary"
-        onClick={handleDocumentationClick}
         className="h-8 w-full px-3 rounded-lg bg-secondary/80 hover:bg-secondary/90 backdrop-blur-sm border-0 text-secondary-foreground hover:text-secondary-foreground pointer-events-auto text-xs justify-start"
         title="Open Help and Documentation"
       >
-        <BookOpen className="h-3 w-3" />
-        Help and Documentation
+        <Link
+          to="/documentation"
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={0}
+        >
+          <BookOpen className="h-3 w-3" />
+          Help and Documentation
+        </Link>
       </Button>
       <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-black/20 dark:bg-white/10 backdrop-blur-sm text-xs text-white dark:text-gray-200 pointer-events-none w-full justify-center">
         <div className="flex items-center gap-1">

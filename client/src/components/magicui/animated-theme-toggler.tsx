@@ -20,7 +20,6 @@ export const AnimatedThemeToggler = ({ className }: props) => {
 
     await document.startViewTransition(() => {
       flushSync(() => {
-        console.log("theme", theme);
         setTheme(theme === "dark" ? "light" : "dark");
         setIsDarkMode(theme === "dark" ? false : true);
       });

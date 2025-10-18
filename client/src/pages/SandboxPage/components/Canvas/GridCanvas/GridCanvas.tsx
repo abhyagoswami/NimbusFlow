@@ -72,6 +72,7 @@ type GridCanvasProps = {
   mode: Mode;
   project: Project;
   onSaveProject: (updates: ProjectSaveData) => Promise<void> | void;
+  onDeleteProject: () => Promise<void> | void;
 };
 
 const GridCanvas: React.FC<GridCanvasProps> = ({
@@ -82,6 +83,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
   mode,
   project,
   onSaveProject,
+  onDeleteProject,
 }) => {
   const stageRef = useRef<Konva.Stage>(null);
   const {
@@ -92,6 +94,7 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
     unassignAllFromTable,
     setHighlightTable,
     cancelAssign,
+    assignments, // this syncs up the assignments with the table data
   } = useSeating();
   const { tableTypes } = useTableContext();
   const updateProjectMutation = useUpdateProject();
@@ -310,6 +313,31 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
       setHighlightTable(null);
     };
   }, [setHighlightTable, setSelectedTableId]);
+
+  useEffect(() => {
+    setTables((prevTables) => {
+      return prevTables.map((table) => {
+        const assignedGuestIds = Object.values(assignments)
+          .filter((assignment) => assignment.tableId === table.id)
+          .map((assignment) => assignment.guestId);
+
+        const currentAssignedGuests = table.assignedGuests ?? [];
+        const hasChanged =
+          assignedGuestIds.length !== currentAssignedGuests.length ||
+          !assignedGuestIds.every((id) => currentAssignedGuests.includes(id));
+
+        if (hasChanged) {
+          return {
+            ...table,
+            assignedGuests: assignedGuestIds,
+            assignedCount: assignedGuestIds.length,
+          };
+        }
+
+        return table;
+      });
+    });
+  }, [assignments, setTables]);
 
   // Erase handlers
   const handleEraseTable = useCallback(
@@ -534,25 +562,25 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
 
   const handleSaveFloorPlanData = useCallback(async () => {
     try {
+      // Convert PlacedTable[] back to Table[] format for saving
+      const tablesToSave = tables.map((table) => ({
+        id: table.id,
+        typeId: table.typeId,
+        x: table.x,
+        y: table.y,
+        rotation: table.rotation,
+        assignedCount: table.assignedCount,
+        customWidth: table.customWidth,
+        customHeight: table.customHeight,
+        assignedGuests: table.assignedGuests ?? [],
+      }));
+
       const updatedFloorPlanData: FloorPlanData = {
         walls,
-        tables,
-        customTables: project.floorplandata.customTables,
+        tables: tablesToSave,
+        customTables: tableTypes,
         texts,
-        // ! Saving Images not supported yet.
-        // images: images.map((img) => {
-        //   const originalImage = project.floorplandata.images?.find(
-        //     (orig) => orig.id === img.id,
-        //   );
-        //   return {
-        //     id: img.id,
-        //     src: originalImage?.src || img.url, // Note: newly uploaded images use blob URLs which are temporary
-        //     alt: originalImage?.alt,
-        //     transform: img.transform,
-        //     visible: originalImage?.visible ?? true,
-        //     createdAt: originalImage?.createdAt || new Date().toISOString(),
-        //   };
-        // }),
+        // ! Saving Images not supported final.
       };
       console.log("updatedFloorPlanData", updatedFloorPlanData);
       // Update the project with the new floorplan data
@@ -568,7 +596,10 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
       console.error("Failed to save floor plan:", error);
       toast.error("Failed to save floor plan. Please try again.");
     }
-  }, [walls, tables, project, texts, updateProjectMutation]);
+  }, [walls, tables, project, texts, updateProjectMutation, tableTypes]);
+
+  console.log("project", project);
+  console.log("tables", tables);
 
   return (
     <div
@@ -586,7 +617,11 @@ const GridCanvas: React.FC<GridCanvasProps> = ({
       )}
 
       <div className="absolute top-2 left-2 z-10 pointer-events-auto flex flex-col gap-2">
-        <ProjectHeader project={project} onSave={onSaveProject} />
+        <ProjectHeader
+          project={project}
+          onSave={onSaveProject}
+          onDelete={onDeleteProject}
+        />
         <StatusChecker
           tool={tool}
           drawingMode={wallDrawing.drawingMode}

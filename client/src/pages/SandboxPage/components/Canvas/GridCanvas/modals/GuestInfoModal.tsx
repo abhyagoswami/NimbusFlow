@@ -154,8 +154,9 @@ export const GuestInfoModal: React.FC<GuestInfoModalProps> = ({
             </Badge>
           </div>
 
-          {/* Requirements - Compact layout */}
-          {(guest.tags.length > 0 || guest.constraints.length > 0) && (
+          {(guest.tags.length > 0 ||
+            (guest.dietary && guest.dietary.length > 0) ||
+            (guest.disability && guest.disability.length > 0)) && (
             <div className="space-y-1.5">
               {/* Tags */}
               {guest.tags.length > 0 && (
@@ -185,28 +186,56 @@ export const GuestInfoModal: React.FC<GuestInfoModalProps> = ({
                 </div>
               )}
 
-              {/* Constraints */}
-              {guest.constraints.length > 0 && (
+              {/* Dietary Requirements */}
+              {guest.dietary && guest.dietary.length > 0 && (
                 <div>
                   <Typography.Small className="text-muted-foreground text-[10px] mb-1 block">
-                    Limits
+                    Dietary
                   </Typography.Small>
                   <div className="flex flex-wrap gap-1">
-                    {guest.constraints.slice(0, 2).map((constraint, index) => (
+                    {guest.dietary.slice(0, 2).map((dietary, index) => (
                       <Badge
                         key={index}
                         variant="outline"
-                        className="text-[10px] py-0.5 px-1.5 border-amber-200 text-amber-700 dark:border-amber-800 dark:text-amber-400"
+                        className="text-[10px] py-0.5 px-1.5 border-green-200 text-green-700 dark:border-green-800 dark:text-green-400"
                       >
-                        {constraint}
+                        {dietary}
                       </Badge>
                     ))}
-                    {guest.constraints.length > 2 && (
+                    {guest.dietary.length > 2 && (
                       <Badge
                         variant="outline"
-                        className="text-[10px] py-0.5 px-1.5 border-amber-200 text-amber-700 dark:border-amber-800 dark:text-amber-400"
+                        className="text-[10px] py-0.5 px-1.5 border-green-200 text-green-700 dark:border-green-800 dark:text-green-400"
                       >
-                        +{guest.constraints.length - 2}
+                        +{guest.dietary.length - 2}
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Disability Requirements */}
+              {guest.disability && guest.disability.length > 0 && (
+                <div>
+                  <Typography.Small className="text-muted-foreground text-[10px] mb-1 block">
+                    Disability
+                  </Typography.Small>
+                  <div className="flex flex-wrap gap-1">
+                    {guest.disability.slice(0, 2).map((disability, index) => (
+                      <Badge
+                        key={index}
+                        variant="outline"
+                        className="text-[10px] py-0.5 px-1.5 border-blue-200 text-blue-700 dark:border-blue-800 dark:text-blue-400"
+                      >
+                        {disability}
+                      </Badge>
+                    ))}
+                    {guest.disability.length > 2 && (
+                      <Badge
+                        variant="outline"
+                        className="text-[10px] py-0.5 px-1.5 border-blue-200 text-blue-700 dark:border-blue-800 dark:text-blue-400"
+                      >
+                        +{guest.disability.length - 2}
                       </Badge>
                     )}
                   </div>

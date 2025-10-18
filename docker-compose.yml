@@ -54,6 +54,8 @@ services:
     pull_policy: build
     container_name: express-app
     command: ["npm", "run", "dev"]
+    env_file:
+    - ./server/.env
     environment:
       # Database connection using internal Docker hostname 'db'
       DATABASE_URL: "postgresql://dev:dev@db:5432/appdb"

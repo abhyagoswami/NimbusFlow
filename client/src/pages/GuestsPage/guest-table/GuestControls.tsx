@@ -1,16 +1,22 @@
 import { FloatingDock } from "@/components/ui/floating-dock";
+import { config } from "@/config";
+import { createInvitationHTML } from "@/helpers/createInvitationHTML";
 import { useCreateGuest } from "@/hooks/useGuests";
+import { useMail } from "@/hooks/useMail";
+import { useProjectContext } from "@/pages/GuestsPage/context/ProjectContext/useProjectContext";
 import { ComingSoon } from "@/pages/GuestsPage/guest-table/components/ComingSoon";
 import { DialogLayout } from "@/pages/GuestsPage/guest-table/components/DialogLayout";
 import {
   InviteGuestForm,
   type GuestFormData,
 } from "@/pages/GuestsPage/guest-table/components/InviteGuestForm";
+import { CsvImportPopup } from "@/pages/GuestsPage/guest-table/components/CsvImportPopup";
+import { PdfExportPopup } from "@/pages/GuestsPage/guest-table/components/PdfExportPopup";
+import { AnalyticsDialogue } from "@/pages/GuestsPage/modals/analytics/AnalyticsDialogue";
 import {
   IconUserPlus,
   IconFileImport,
   IconFileTypePdf,
-  IconDownload,
   IconMail,
   IconChartBar,
 } from "@tabler/icons-react";
@@ -34,6 +40,9 @@ export const GuestControls = () => {
     reset: resetMutation,
   } = useCreateGuest();
 
+  const { mutate: sendMail } = useMail();
+  const { selectedProject } = useProjectContext();
+
   const closeDialog = () => {
     setActiveDialog(null);
     // Reset the mutation state when closing the dialog
@@ -44,8 +53,29 @@ export const GuestControls = () => {
     // Handle guest invitation logic here
     console.log("Inviting guest:", guestData);
     createGuest(guestData, {
-      onSuccess: (newGuest) => {
+      onSuccess: async (newGuest) => {
         console.log("Guest created successfully:", newGuest);
+
+        const invitationLink = `${config.clientBaseUrl}/invite/${selectedProject?.id}/${newGuest.id}`;
+        const html = createInvitationHTML({
+          guestName: newGuest.name,
+          eventTitle: selectedProject?.title ?? "Event",
+          invitationLink,
+          eventDate: new Date(
+            selectedProject?.starts_at ?? Date.now(),
+          ).toLocaleDateString(),
+          eventTime: new Date(
+            selectedProject?.starts_at ?? Date.now(),
+          ).toLocaleTimeString(),
+          eventLocation: selectedProject?.venue_name ?? "Event Location",
+          eventDescription: selectedProject?.description ?? "Event Description",
+        });
+
+        await sendMail({
+          to: newGuest.email,
+          subject: `You have been invited to the ${selectedProject?.title} event`,
+          html,
+        });
         // Close dialog only on success
         closeDialog();
       },
@@ -59,48 +89,26 @@ export const GuestControls = () => {
     }
   }, [isError, createGuestError]);
 
-  const handleImportCSV = () => {
-    console.log("Opening CSV import dialog");
-    // Add CSV import logic here
-  };
-
-  const handleImportPDF = () => {
-    console.log("Opening PDF import dialog");
-    // Add PDF import logic here
-  };
-
-  const handleExportList = () => {
-    console.log("Exporting guest list");
-    // Add export logic here
-  };
-
   const handleSendInvitations = () => {
     console.log("Opening bulk invitation sender");
     // Add bulk email logic here
   };
 
-  const handleAnalytics = () => {
-    console.log("Opening guest analytics");
-    // Add analytics logic here
-  };
-  const popupData = {
-    invite: { title: "Invite Guest", icon: IconUserPlus },
-    "import-csv": { title: "Import CSV", icon: IconFileImport },
-    "import-pdf": { title: "Import PDF", icon: IconFileTypePdf },
-    export: { title: "Export List", icon: IconDownload },
-    email: { title: "Send Invitations", icon: IconMail },
-    analytics: { title: "Analytics", icon: IconChartBar },
-  };
+  const popupItems = [
+    { key: "invite", title: "Invite Guest", icon: IconUserPlus },
+    { key: "import-csv", title: "Import CSV", icon: IconFileImport },
+    { key: "export", title: "Export PDF", icon: IconFileTypePdf },
+    { key: "email", title: "Send Invitations", icon: IconMail },
+    { key: "analytics", title: "Analytics", icon: IconChartBar },
+  ] as const;
 
-  const popups = Object.entries(popupData).map(
-    ([key, { title, icon: Icon }]) => ({
-      title,
-      icon: (
-        <Icon className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-      ),
-      onClick: () => setActiveDialog(key as DialogType),
-    }),
-  );
+  const popups = popupItems.map(({ key, title, icon: IconComponent }) => ({
+    title,
+    icon: (
+      <IconComponent className="h-full w-full text-neutral-500 dark:text-neutral-300" />
+    ),
+    onClick: () => setActiveDialog(key),
+  }));
 
   return (
     <>
@@ -122,28 +130,10 @@ export const GuestControls = () => {
       <DialogLayout
         isOpen={activeDialog === "import-csv"}
         onOpenChange={(open) => !open && closeDialog()}
-        title="Import CSV"
-        description="Upload a CSV file to import multiple guests at once."
+        title="Import Guests"
+        description="Download the template, add your guests, then upload the completed file."
       >
-        <ComingSoon
-          message="CSV import functionality coming soon..."
-          closeDialog={closeDialog}
-          handleFn={handleImportCSV}
-        />
-      </DialogLayout>
-
-      {/* Import PDF Dialog */}
-      <DialogLayout
-        isOpen={activeDialog === "import-pdf"}
-        onOpenChange={(open) => !open && closeDialog()}
-        title="Import PDF"
-        description="Upload a PDF file to extract guest information."
-      >
-        <ComingSoon
-          message="PDF import functionality coming soon..."
-          closeDialog={closeDialog}
-          handleFn={handleImportPDF}
-        />
+        <CsvImportPopup onSuccess={closeDialog} onClose={closeDialog} />
       </DialogLayout>
 
       {/* Export List Dialog */}
@@ -151,13 +141,9 @@ export const GuestControls = () => {
         isOpen={activeDialog === "export"}
         onOpenChange={(open) => !open && closeDialog()}
         title="Export Guest List"
-        description="Export your guest list in various formats."
+        description="Export your guest list in PDF format."
       >
-        <ComingSoon
-          message="Export functionality coming soon..."
-          closeDialog={closeDialog}
-          handleFn={handleExportList}
-        />
+        <PdfExportPopup onSuccess={closeDialog} onClose={closeDialog} />
       </DialogLayout>
 
       {/* Send Invitations Dialog */}
@@ -175,74 +161,10 @@ export const GuestControls = () => {
       </DialogLayout>
 
       {/* Analytics Dialog */}
-      <DialogLayout
+      <AnalyticsDialogue
         isOpen={activeDialog === "analytics"}
         onOpenChange={(open) => !open && closeDialog()}
-        title="Guest Analytics"
-        description="View detailed analytics about your guest list."
-      >
-        <ComingSoon
-          message="CSV import functionality coming soon..."
-          closeDialog={closeDialog}
-          handleFn={handleAnalytics}
-        />
-      </DialogLayout>
-
-      {/* Import PDF Dialog */}
-      <DialogLayout
-        isOpen={activeDialog === "import-pdf"}
-        onOpenChange={(open) => !open && closeDialog()}
-        title="Import PDF"
-        description="Upload a PDF file to extract guest information."
-      >
-        <ComingSoon
-          message="PDF import functionality coming soon..."
-          closeDialog={closeDialog}
-          handleFn={handleImportPDF}
-        />
-      </DialogLayout>
-
-      {/* Export List Dialog */}
-      <DialogLayout
-        isOpen={activeDialog === "export"}
-        onOpenChange={(open) => !open && closeDialog()}
-        title="Export Guest List"
-        description="Export your guest list in various formats."
-      >
-        <ComingSoon
-          message="Export functionality coming soon..."
-          closeDialog={closeDialog}
-          handleFn={handleExportList}
-        />
-      </DialogLayout>
-
-      {/* Send Invitations Dialog */}
-      <DialogLayout
-        isOpen={activeDialog === "email"}
-        onOpenChange={(open) => !open && closeDialog()}
-        title="Send Invitations"
-        description="Send bulk invitations to all guests."
-      >
-        <ComingSoon
-          message="Bulk invitation functionality coming soon..."
-          closeDialog={closeDialog}
-          handleFn={handleSendInvitations}
-        />
-      </DialogLayout>
-
-      {/* Analytics Dialog */}
-      <DialogLayout
-        isOpen={activeDialog === "analytics"}
-        onOpenChange={(open) => !open && closeDialog()}
-        title="Guest Analytics"
-        description="View detailed analytics about your guest list."
-      >
-        <ComingSoon
-          message="CSV import functionality coming soon..."
-          closeDialog={closeDialog}
-          handleFn={handleAnalytics}
-        />
-      </DialogLayout>
+      />
     </>
   );
 };

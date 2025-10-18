@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ContainerTextFlip } from "@/components/ui/container-text-flip";
 import * as Typography from "@/components/ui/typography";
 import { cn } from "@/lib/utils";
+import { useNavigate } from "react-router";
 
 const ALTERNATIVE_WORDS = [
   "perfected",
@@ -11,6 +12,7 @@ const ALTERNATIVE_WORDS = [
   "elevated",
 ];
 export const IntroContent = ({ className }: { className?: string }) => {
+  const navigate = useNavigate();
   return (
     <div className={cn("gap-2 xl:gap-6", className)}>
       <div className="text-center md:text-start">
@@ -29,10 +31,14 @@ export const IntroContent = ({ className }: { className?: string }) => {
           <Button
             variant="secondary"
             className="flex-1 md:flex-0 shadow-lg shadow-secondary/30 hover:shadow-lg hover:shadow-secondary/50 transition-shadow duration-300"
+            onClick={() => navigate("/live")}
           >
-            Templates
+            Attendee Check-in
           </Button>
-          <Button className="flex-1 md:flex-0 shadow-lg shadow-primary/30 hover:shadow-lg hover:shadow-primary/50 transition-shadow duration-300">
+          <Button
+            className="flex-1 md:flex-0 shadow-lg shadow-primary/30 hover:shadow-lg hover:shadow-primary/50 transition-shadow duration-300"
+            onClick={() => navigate("/signin")}
+          >
             Start Managing
           </Button>
         </div>

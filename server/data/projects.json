@@ -1,0 +1,3154 @@
+{
+  "projects": [
+    {
+      "title": "test group 1",
+      "description": "desc 1",
+      "status": "planning",
+      "floorplandata": {},
+      "members": [
+        "00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    {
+      "title": "test group 2",
+      "description": "this is a test",
+      "status": "planning",
+      "floorplandata": {}
+    },
+    {
+      "id": "1",
+      "title": "Jack's Wedding",
+      "description": "Elegant ballroom layout for Jack and Emma's wedding, featuring a central dance floor, guest tables, and a stage for the band.",
+      "org_id": null,
+      "status": "archived",
+      "starts_at": "2025-09-23T04:50:27.690Z",
+      "ends_at": "2025-09-29T04:50:27.690Z",
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Howell, Kling and Wisozk Event Center",
+      "venue_address": "60258 Jace Shore Suite 132",
+      "venue_info": "Autus tutis amaritudo atque tego arma.",
+      "settings": null,
+      "created_at": "2025-04-04T16:19:32.154Z",
+      "updated_at": "2025-07-29T16:15:21.117Z",
+      "active_at": null,
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -600,
+              "y": -400
+            },
+            "end": {
+              "x": 600,
+              "y": -400
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 600,
+              "y": -400
+            },
+            "end": {
+              "x": 600,
+              "y": 400
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 600,
+              "y": 400
+            },
+            "end": {
+              "x": -600,
+              "y": 400
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -600,
+              "y": 400
+            },
+            "end": {
+              "x": -600,
+              "y": -400
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-4-seat-round",
+            "x": -440,
+            "y": -240,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-6-seat-round",
+            "x": -240,
+            "y": -240,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-4-seat-round",
+            "x": -40,
+            "y": -240,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-4-seat-round",
+            "x": 160,
+            "y": -240,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-4-seat-round",
+            "x": 360,
+            "y": -240,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-4-seat-round",
+            "x": -440,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-7",
+            "typeId": "custom-4-seat-round",
+            "x": -240,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-8",
+            "typeId": "custom-4-seat-round",
+            "x": 360,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-9",
+            "typeId": "custom-6-seat-round",
+            "x": -440,
+            "y": 160,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-10",
+            "typeId": "custom-4-seat-round",
+            "x": -240,
+            "y": 160,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-11",
+            "typeId": "custom-6-seat-round",
+            "x": 160,
+            "y": 160,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-12",
+            "typeId": "custom-6-seat-round",
+            "x": 360,
+            "y": 160,
+            "rotation": 0,
+            "assignedCount": 2
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": [
+          {
+            "id": "floorplan-bg-1",
+            "src": "/images/floorplan1.png",
+            "alt": "Floorplan background for project 1",
+            "transform": {
+              "width": 933,
+              "height": 622,
+              "scaleX": 1.06,
+              "scaleY": 1.07,
+              "rotation": 1,
+              "x": 69,
+              "y": -86
+            },
+            "visible": true,
+            "createdAt": "2025-09-15T04:50:27.693Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "title": "Tech Expo 2025",
+      "description": "Open expo hall layout for the annual Tech Expo, with modular booths, demo zones, and a networking lounge.",
+      "org_id": null,
+      "status": "active",
+      "starts_at": "2025-11-13T04:50:27.693Z",
+      "ends_at": "2025-11-19T04:50:27.693Z",
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Kozey - Bode Event Center",
+      "venue_address": "37725 Amiya Hills Apt. 211",
+      "venue_info": "Adaugeo doloremque asporto defero suscipit conduco temperantia arx subiungo uterque.",
+      "settings": null,
+      "created_at": "2025-01-13T00:56:38.709Z",
+      "updated_at": "2025-06-10T19:22:36.913Z",
+      "active_at": "2025-10-14T04:50:27.693Z",
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -800,
+              "y": -600
+            },
+            "end": {
+              "x": 800,
+              "y": -600
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 800,
+              "y": -600
+            },
+            "end": {
+              "x": 800,
+              "y": 600
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 800,
+              "y": 600
+            },
+            "end": {
+              "x": -800,
+              "y": 600
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -800,
+              "y": 600
+            },
+            "end": {
+              "x": -800,
+              "y": -600
+            }
+          },
+          {
+            "id": "wall-5",
+            "start": {
+              "x": -580,
+              "y": -500
+            },
+            "end": {
+              "x": -580,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-6",
+            "start": {
+              "x": -340,
+              "y": -500
+            },
+            "end": {
+              "x": -340,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-7",
+            "start": {
+              "x": -120,
+              "y": -500
+            },
+            "end": {
+              "x": -120,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-8",
+            "start": {
+              "x": 120,
+              "y": -500
+            },
+            "end": {
+              "x": 120,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-9",
+            "start": {
+              "x": 340,
+              "y": -500
+            },
+            "end": {
+              "x": 340,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-10",
+            "start": {
+              "x": 580,
+              "y": -500
+            },
+            "end": {
+              "x": 580,
+              "y": -300
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-4-seat-rect",
+            "x": -600,
+            "y": -400,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-4-seat-rect",
+            "x": -440,
+            "y": -400,
+            "rotation": 90,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-4-seat-rect",
+            "x": -280,
+            "y": -400,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-4-seat-rect",
+            "x": -120,
+            "y": -400,
+            "rotation": 90,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-4-seat-rect",
+            "x": 40,
+            "y": -400,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-4-seat-rect",
+            "x": 200,
+            "y": -400,
+            "rotation": 90,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-7",
+            "typeId": "custom-4-seat-rect",
+            "x": 360,
+            "y": -400,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-8",
+            "typeId": "custom-4-seat-rect",
+            "x": 520,
+            "y": -400,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-9",
+            "typeId": "custom-4-seat-rect",
+            "x": 680,
+            "y": -400,
+            "rotation": 90,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-10",
+            "typeId": "custom-4-seat-rect",
+            "x": -600,
+            "y": -200,
+            "rotation": 90,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-11",
+            "typeId": "custom-4-seat-rect",
+            "x": -440,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-12",
+            "typeId": "custom-4-seat-rect",
+            "x": -280,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-13",
+            "typeId": "custom-4-seat-rect",
+            "x": -120,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-14",
+            "typeId": "custom-4-seat-rect",
+            "x": 40,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-15",
+            "typeId": "custom-4-seat-rect",
+            "x": 200,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-16",
+            "typeId": "custom-4-seat-rect",
+            "x": 360,
+            "y": -200,
+            "rotation": 90,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-17",
+            "typeId": "custom-4-seat-rect",
+            "x": 520,
+            "y": -200,
+            "rotation": 90,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-18",
+            "typeId": "custom-4-seat-rect",
+            "x": 680,
+            "y": -200,
+            "rotation": 90,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-19",
+            "typeId": "custom-4-seat-rect",
+            "x": -600,
+            "y": 0,
+            "rotation": 90,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-20",
+            "typeId": "custom-4-seat-rect",
+            "x": -440,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-21",
+            "typeId": "custom-4-seat-rect",
+            "x": -280,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-22",
+            "typeId": "custom-4-seat-rect",
+            "x": -120,
+            "y": 0,
+            "rotation": 90,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-23",
+            "typeId": "custom-4-seat-rect",
+            "x": 40,
+            "y": 0,
+            "rotation": 90,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-24",
+            "typeId": "custom-4-seat-rect",
+            "x": 200,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-25",
+            "typeId": "custom-4-seat-rect",
+            "x": 360,
+            "y": 0,
+            "rotation": 90,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-26",
+            "typeId": "custom-4-seat-rect",
+            "x": 520,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-27",
+            "typeId": "custom-4-seat-rect",
+            "x": 680,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 3
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "id": "3",
+      "title": "Startup Pitch Night",
+      "description": "Theater-style seating for a pitch event, with a main stage, judges' table, and audience area.",
+      "org_id": null,
+      "status": "active",
+      "starts_at": "2025-10-13T04:50:27.693Z",
+      "ends_at": "2025-10-19T04:50:27.693Z",
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Friesen, Connelly and Murphy Event Center",
+      "venue_address": "699 Hilll Street Apt. 175",
+      "venue_info": "Apud aggredior natus umbra quas cunabula demergo.",
+      "settings": null,
+      "created_at": "2024-12-13T20:59:52.554Z",
+      "updated_at": "2025-01-20T10:40:13.337Z",
+      "active_at": null,
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -500,
+              "y": -350
+            },
+            "end": {
+              "x": 500,
+              "y": -350
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 500,
+              "y": -350
+            },
+            "end": {
+              "x": 500,
+              "y": 350
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 500,
+              "y": 350
+            },
+            "end": {
+              "x": -500,
+              "y": 350
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -500,
+              "y": 350
+            },
+            "end": {
+              "x": -500,
+              "y": -350
+            }
+          },
+          {
+            "id": "wall-5",
+            "start": {
+              "x": -400,
+              "y": -240
+            },
+            "end": {
+              "x": 400,
+              "y": -240
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-2-seat-rect",
+            "x": -300,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-2-seat-rect",
+            "x": -200,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-2-seat-rect",
+            "x": -100,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-2-seat-rect",
+            "x": 0,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-2-seat-rect",
+            "x": 100,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-2-seat-rect",
+            "x": 200,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-7",
+            "typeId": "custom-2-seat-rect",
+            "x": 300,
+            "y": -40,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-8",
+            "typeId": "custom-2-seat-rect",
+            "x": -300,
+            "y": 80,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-9",
+            "typeId": "custom-2-seat-rect",
+            "x": -200,
+            "y": 80,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-10",
+            "typeId": "custom-2-seat-rect",
+            "x": -100,
+            "y": 80,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-11",
+            "typeId": "custom-2-seat-rect",
+            "x": 0,
+            "y": 80,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-12",
+            "typeId": "custom-2-seat-rect",
+            "x": 100,
+            "y": 80,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-13",
+            "typeId": "custom-2-seat-rect",
+            "x": 200,
+            "y": 80,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-14",
+            "typeId": "custom-2-seat-rect",
+            "x": 300,
+            "y": 80,
+            "rotation": 0,
+            "assignedCount": 2
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": [
+          {
+            "id": "floorplan-bg-3",
+            "src": "/images/floorplan3.png",
+            "alt": "Floorplan background for project 3",
+            "transform": {
+              "width": 1103,
+              "height": 815,
+              "scaleX": 0.9,
+              "scaleY": 1.1,
+              "rotation": -2,
+              "x": -14,
+              "y": 38
+            },
+            "visible": true,
+            "createdAt": "2025-09-15T04:50:27.694Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "title": "Annual Gala Dinner",
+      "description": "Banquet layout for a formal dinner event, with round tables, a stage for speeches, and a dance floor.",
+      "org_id": null,
+      "status": "planning",
+      "starts_at": "2025-10-06T04:50:27.694Z",
+      "ends_at": "2025-10-06T04:50:27.694Z",
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Ebert Group Event Center",
+      "venue_address": "207 Nigel Knoll Suite 716",
+      "venue_info": "Conspergo depereo attollo.",
+      "settings": null,
+      "created_at": "2025-03-07T09:40:50.294Z",
+      "updated_at": "2025-05-30T01:45:30.114Z",
+      "active_at": "2025-10-12T04:50:27.694Z",
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -700,
+              "y": -450
+            },
+            "end": {
+              "x": 700,
+              "y": -450
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 700,
+              "y": -450
+            },
+            "end": {
+              "x": 700,
+              "y": 450
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 700,
+              "y": 450
+            },
+            "end": {
+              "x": -700,
+              "y": 450
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -700,
+              "y": 450
+            },
+            "end": {
+              "x": -700,
+              "y": -450
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-6-seat-round",
+            "x": -540,
+            "y": -300,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-6-seat-round",
+            "x": -340,
+            "y": -300,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-4-seat-round",
+            "x": -140,
+            "y": -300,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-4-seat-round",
+            "x": 60,
+            "y": -300,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-6-seat-round",
+            "x": 260,
+            "y": -300,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-4-seat-round",
+            "x": 460,
+            "y": -300,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-7",
+            "typeId": "custom-6-seat-round",
+            "x": -540,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-8",
+            "typeId": "custom-6-seat-round",
+            "x": -340,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-9",
+            "typeId": "custom-4-seat-round",
+            "x": 260,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-10",
+            "typeId": "custom-6-seat-round",
+            "x": 460,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-11",
+            "typeId": "custom-4-seat-round",
+            "x": -540,
+            "y": 100,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-12",
+            "typeId": "custom-6-seat-round",
+            "x": -340,
+            "y": 100,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-13",
+            "typeId": "custom-6-seat-round",
+            "x": 260,
+            "y": 100,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-14",
+            "typeId": "custom-4-seat-round",
+            "x": 460,
+            "y": 100,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-15",
+            "typeId": "custom-4-seat-round",
+            "x": -540,
+            "y": 300,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-16",
+            "typeId": "custom-4-seat-round",
+            "x": -340,
+            "y": 300,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-17",
+            "typeId": "custom-4-seat-round",
+            "x": -140,
+            "y": 300,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-18",
+            "typeId": "custom-4-seat-round",
+            "x": 60,
+            "y": 300,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-19",
+            "typeId": "custom-6-seat-round",
+            "x": 260,
+            "y": 300,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-20",
+            "typeId": "custom-6-seat-round",
+            "x": 460,
+            "y": 300,
+            "rotation": 0,
+            "assignedCount": 3
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": []
+      }
+    },
+    {
+      "id": "5",
+      "title": "Medical Conference",
+      "description": "Conference layout for medical professionals, with lecture halls, poster sessions, and networking areas.",
+      "org_id": null,
+      "status": "archived",
+      "starts_at": "2025-09-30T04:50:27.694Z",
+      "ends_at": "2025-10-06T04:50:27.694Z",
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Collins - Mohr Event Center",
+      "venue_address": "71960 Jaiden Brooks Suite 245",
+      "venue_info": "Repellendus coadunatio undique arx arca cura amiculum vigilo.",
+      "settings": null,
+      "created_at": "2025-01-21T12:22:07.331Z",
+      "updated_at": "2025-06-02T10:15:36.915Z",
+      "active_at": "2025-10-14T04:50:27.695Z",
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -550,
+              "y": -400
+            },
+            "end": {
+              "x": 550,
+              "y": -400
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 550,
+              "y": -400
+            },
+            "end": {
+              "x": 550,
+              "y": 400
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 550,
+              "y": 400
+            },
+            "end": {
+              "x": -550,
+              "y": 400
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -550,
+              "y": 400
+            },
+            "end": {
+              "x": -550,
+              "y": -400
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-6-seat-round",
+            "x": 300,
+            "y": 200,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-4-seat-round",
+            "x": -300,
+            "y": 260,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-6-seat-round",
+            "x": -300,
+            "y": 140,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-6-seat-round",
+            "x": -240,
+            "y": 20,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-4-seat-round",
+            "x": -160,
+            "y": -60,
+            "rotation": 0,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-6-seat-round",
+            "x": -40,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-7",
+            "typeId": "custom-4-seat-round",
+            "x": 100,
+            "y": -80,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-8",
+            "typeId": "custom-4-seat-round",
+            "x": 200,
+            "y": -20,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-9",
+            "typeId": "custom-4-seat-round",
+            "x": 280,
+            "y": 80,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-10",
+            "typeId": "custom-4-seat-rect",
+            "x": -340,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-11",
+            "typeId": "custom-4-seat-rect",
+            "x": -200,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-12",
+            "typeId": "custom-4-seat-rect",
+            "x": -60,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-13",
+            "typeId": "custom-4-seat-rect",
+            "x": 80,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-14",
+            "typeId": "custom-4-seat-rect",
+            "x": 220,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-15",
+            "typeId": "custom-4-seat-rect",
+            "x": 360,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-16",
+            "typeId": "custom-4-seat-rect",
+            "x": -340,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-17",
+            "typeId": "custom-4-seat-rect",
+            "x": -200,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-18",
+            "typeId": "custom-4-seat-rect",
+            "x": -60,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-19",
+            "typeId": "custom-4-seat-rect",
+            "x": 80,
+            "y": -200,
+            "rotation": 0,
+            "assignedCount": 2
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": [
+          {
+            "id": "floorplan-bg-5",
+            "src": "/images/floorplan2.png",
+            "alt": "Floorplan background for project 5",
+            "transform": {
+              "width": 1156,
+              "height": 717,
+              "scaleX": 1.04,
+              "scaleY": 0.96,
+              "rotation": 3,
+              "x": 89,
+              "y": 71
+            },
+            "visible": true,
+            "createdAt": "2025-09-15T04:50:27.695Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "title": "Art Exhibition",
+      "description": "Gallery-style layout for an art exhibition, featuring display walls, lighting, and open walkways.",
+      "org_id": null,
+      "status": "archived",
+      "starts_at": null,
+      "ends_at": null,
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Sporer, Langworth and Beatty Event Center",
+      "venue_address": "637 East Street Apt. 455",
+      "venue_info": "Aegre aranea volaticus balbus corroboro decens uberrime tricesimus.",
+      "settings": null,
+      "created_at": "2025-04-17T17:47:27.063Z",
+      "updated_at": "2025-04-24T19:54:21.503Z",
+      "active_at": "2025-10-03T04:50:27.695Z",
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -450,
+              "y": -300
+            },
+            "end": {
+              "x": 450,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 450,
+              "y": -300
+            },
+            "end": {
+              "x": 450,
+              "y": 300
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 450,
+              "y": 300
+            },
+            "end": {
+              "x": -450,
+              "y": 300
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -450,
+              "y": 300
+            },
+            "end": {
+              "x": -450,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-5",
+            "start": {
+              "x": -240,
+              "y": -140
+            },
+            "end": {
+              "x": -240,
+              "y": 160
+            }
+          },
+          {
+            "id": "wall-6",
+            "start": {
+              "x": 260,
+              "y": -140
+            },
+            "end": {
+              "x": 260,
+              "y": 160
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-2-seat-round",
+            "x": 60,
+            "y": 140,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-4-seat-round",
+            "x": -20,
+            "y": 140,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-4-seat-round",
+            "x": -260,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-2-seat-round",
+            "x": -20,
+            "y": 120,
+            "rotation": 0,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-2-seat-round",
+            "x": 60,
+            "y": 120,
+            "rotation": 0,
+            "assignedCount": 3
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": [
+          {
+            "id": "floorplan-bg-6",
+            "src": "/images/floorplan3.png",
+            "alt": "Floorplan background for project 6",
+            "transform": {
+              "width": 893,
+              "height": 702,
+              "scaleX": 1.04,
+              "scaleY": 1.09,
+              "rotation": -2,
+              "x": -98,
+              "y": -88
+            },
+            "visible": true,
+            "createdAt": "2025-09-15T04:50:27.695Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "title": "Charity Auction",
+      "description": "Auction hall setup for a charity event, with item displays, a stage for bidding, and a cocktail area.",
+      "org_id": null,
+      "status": "archived",
+      "starts_at": "2025-11-04T04:50:27.695Z",
+      "ends_at": "2025-11-07T04:50:27.695Z",
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Trantow and Sons Event Center",
+      "venue_address": "14937 Wellington Street Suite 466",
+      "venue_info": "Uberrime abeo stillicidium turpis conicio canonicus.",
+      "settings": null,
+      "created_at": "2025-07-02T13:51:45.235Z",
+      "updated_at": "2025-07-07T02:38:15.920Z",
+      "active_at": "2025-09-17T04:50:27.695Z",
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -550,
+              "y": -350
+            },
+            "end": {
+              "x": 550,
+              "y": -350
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 550,
+              "y": -350
+            },
+            "end": {
+              "x": 550,
+              "y": 350
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 550,
+              "y": 350
+            },
+            "end": {
+              "x": -550,
+              "y": 350
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -550,
+              "y": 350
+            },
+            "end": {
+              "x": -550,
+              "y": -350
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-2-seat-rect",
+            "x": -300,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-2-seat-rect",
+            "x": -200,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-2-seat-rect",
+            "x": -100,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-2-seat-rect",
+            "x": 0,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-2-seat-rect",
+            "x": 100,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-2-seat-rect",
+            "x": 200,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-7",
+            "typeId": "custom-2-seat-rect",
+            "x": -300,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-8",
+            "typeId": "custom-2-seat-rect",
+            "x": -200,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-9",
+            "typeId": "custom-2-seat-rect",
+            "x": -100,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-10",
+            "typeId": "custom-2-seat-rect",
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-11",
+            "typeId": "custom-2-seat-rect",
+            "x": 100,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-12",
+            "typeId": "custom-2-seat-rect",
+            "x": 200,
+            "y": 0,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-13",
+            "typeId": "custom-2-seat-rect",
+            "x": -300,
+            "y": 100,
+            "rotation": 0,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-14",
+            "typeId": "custom-6-seat-round",
+            "x": -200,
+            "y": 160,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-15",
+            "typeId": "custom-6-seat-round",
+            "x": 0,
+            "y": 160,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-16",
+            "typeId": "custom-6-seat-round",
+            "x": 200,
+            "y": 160,
+            "rotation": 0,
+            "assignedCount": 4
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": [
+          {
+            "id": "floorplan-bg-7",
+            "src": "/images/floorplan1.png",
+            "alt": "Floorplan background for project 7",
+            "transform": {
+              "width": 1010,
+              "height": 662,
+              "scaleX": 1.07,
+              "scaleY": 0.91,
+              "rotation": 0,
+              "x": 55,
+              "y": 17
+            },
+            "visible": true,
+            "createdAt": "2025-09-15T04:50:27.695Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "8",
+      "title": "Corporate Retreat",
+      "description": "Retreat layout with breakout rooms, team-building zones, and a main conference area.",
+      "org_id": null,
+      "status": "archived",
+      "starts_at": "2025-09-26T04:50:27.695Z",
+      "ends_at": "2025-10-02T04:50:27.695Z",
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Altenwerth, Murphy and Ullrich Event Center",
+      "venue_address": "6269 Moore Oval Suite 638",
+      "venue_info": "Eligendi aestus talio eaque crapula terebro comedo tabella terminatio.",
+      "settings": null,
+      "created_at": "2025-04-04T14:51:43.161Z",
+      "updated_at": "2025-07-29T19:46:00.891Z",
+      "active_at": "2025-09-16T04:50:27.695Z",
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -400,
+              "y": -300
+            },
+            "end": {
+              "x": 400,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 400,
+              "y": -300
+            },
+            "end": {
+              "x": 400,
+              "y": 300
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 400,
+              "y": 300
+            },
+            "end": {
+              "x": -400,
+              "y": 300
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -400,
+              "y": 300
+            },
+            "end": {
+              "x": -400,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-5",
+            "start": {
+              "x": 0,
+              "y": -200
+            },
+            "end": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "id": "wall-6",
+            "start": {
+              "x": 0,
+              "y": 0
+            },
+            "end": {
+              "x": 300,
+              "y": 0
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-4-seat-round",
+            "x": -200,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-6-seat-round",
+            "x": -200,
+            "y": 20,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-6-seat-round",
+            "x": -200,
+            "y": 140,
+            "rotation": 0,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-4-seat-round",
+            "x": 60,
+            "y": -100,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-6-seat-round",
+            "x": 60,
+            "y": 20,
+            "rotation": 0,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-4-seat-round",
+            "x": 60,
+            "y": 140,
+            "rotation": 0,
+            "assignedCount": 3
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": [
+          {
+            "id": "floorplan-bg-8",
+            "src": "/images/floorplan2.png",
+            "alt": "Floorplan background for project 8",
+            "transform": {
+              "width": 800,
+              "height": 815,
+              "scaleX": 1.09,
+              "scaleY": 0.98,
+              "rotation": 0,
+              "x": -71,
+              "y": -53
+            },
+            "visible": true,
+            "createdAt": "2025-09-15T04:50:27.695Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9",
+      "title": "Fashion Show",
+      "description": "Runway layout for a fashion show, with seating for guests and backstage prep areas.",
+      "org_id": null,
+      "status": "active",
+      "starts_at": "2025-09-21T04:50:27.695Z",
+      "ends_at": "2025-09-22T04:50:27.695Z",
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Hettinger - Nitzsche Event Center",
+      "venue_address": "9442 Predovic Motorway Suite 508",
+      "venue_info": "Cetera antea temperantia cicuta crinis.",
+      "settings": null,
+      "created_at": "2024-11-28T05:23:58.286Z",
+      "updated_at": "2025-04-10T04:49:44.264Z",
+      "active_at": "2025-09-27T04:50:27.695Z",
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -700,
+              "y": -300
+            },
+            "end": {
+              "x": 700,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 700,
+              "y": -300
+            },
+            "end": {
+              "x": 700,
+              "y": 300
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 700,
+              "y": 300
+            },
+            "end": {
+              "x": -700,
+              "y": 300
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -700,
+              "y": 300
+            },
+            "end": {
+              "x": -700,
+              "y": -300
+            }
+          },
+          {
+            "id": "wall-5",
+            "start": {
+              "x": -100,
+              "y": -100
+            },
+            "end": {
+              "x": -100,
+              "y": 100
+            }
+          },
+          {
+            "id": "wall-6",
+            "start": {
+              "x": 100,
+              "y": -100
+            },
+            "end": {
+              "x": 100,
+              "y": 100
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-2-seat-rect",
+            "x": -300,
+            "y": -40,
+            "rotation": 90,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-2-seat-rect",
+            "x": -300,
+            "y": 40,
+            "rotation": 90,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-2-seat-rect",
+            "x": -300,
+            "y": 120,
+            "rotation": 90,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-2-seat-rect",
+            "x": 300,
+            "y": -40,
+            "rotation": 270,
+            "assignedCount": 1
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-2-seat-rect",
+            "x": 300,
+            "y": 40,
+            "rotation": 270,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-2-seat-rect",
+            "x": 300,
+            "y": 120,
+            "rotation": 270,
+            "assignedCount": 2
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": [
+          {
+            "id": "floorplan-bg-9",
+            "src": "/images/floorplan3.png",
+            "alt": "Floorplan background for project 9",
+            "transform": {
+              "width": 876,
+              "height": 768,
+              "scaleX": 0.95,
+              "scaleY": 0.95,
+              "rotation": -5,
+              "x": 12,
+              "y": 11
+            },
+            "visible": true,
+            "createdAt": "2025-09-15T04:50:27.695Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "title": "Birthday Bash",
+      "description": "Party layout for a milestone birthday, with a dance floor, buffet, and lounge seating.",
+      "org_id": null,
+      "status": "completed",
+      "starts_at": "2025-10-10T04:50:27.696Z",
+      "ends_at": null,
+      "timezone": "Australia/Brisbane",
+      "venue_name": "Franecki, Mosciski and Conn Event Center",
+      "venue_address": "8865 Natasha Overpass Suite 297",
+      "venue_info": "Caute conspergo adfero.",
+      "settings": null,
+      "created_at": "2024-11-13T23:14:22.698Z",
+      "updated_at": "2025-01-07T10:23:42.248Z",
+      "active_at": "2025-09-24T04:50:27.696Z",
+      "floorplandata": {
+        "walls": [
+          {
+            "id": "wall-1",
+            "start": {
+              "x": -350,
+              "y": -250
+            },
+            "end": {
+              "x": 350,
+              "y": -250
+            }
+          },
+          {
+            "id": "wall-2",
+            "start": {
+              "x": 350,
+              "y": -250
+            },
+            "end": {
+              "x": 350,
+              "y": 250
+            }
+          },
+          {
+            "id": "wall-3",
+            "start": {
+              "x": 350,
+              "y": 250
+            },
+            "end": {
+              "x": -350,
+              "y": 250
+            }
+          },
+          {
+            "id": "wall-4",
+            "start": {
+              "x": -350,
+              "y": 250
+            },
+            "end": {
+              "x": -350,
+              "y": -250
+            }
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-1",
+            "typeId": "custom-4-seat-rect",
+            "x": 120,
+            "y": -40,
+            "rotation": 180,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-2",
+            "typeId": "custom-4-seat-rect",
+            "x": -80,
+            "y": -20,
+            "rotation": 90,
+            "assignedCount": 2
+          },
+          {
+            "id": "table-3",
+            "typeId": "custom-4-seat-round",
+            "x": 180,
+            "y": -100,
+            "rotation": 90,
+            "assignedCount": 5
+          },
+          {
+            "id": "table-4",
+            "typeId": "custom-4-seat-round",
+            "x": 140,
+            "y": 100,
+            "rotation": 180,
+            "assignedCount": 4
+          },
+          {
+            "id": "table-5",
+            "typeId": "custom-4-seat-rect",
+            "x": -40,
+            "y": -80,
+            "rotation": 270,
+            "assignedCount": 3
+          },
+          {
+            "id": "table-6",
+            "typeId": "custom-4-seat-rect",
+            "x": 20,
+            "y": 40,
+            "rotation": 0,
+            "assignedCount": 6
+          },
+          {
+            "id": "table-7",
+            "typeId": "custom-6-seat-round",
+            "x": -80,
+            "y": 20,
+            "rotation": 180,
+            "assignedCount": 4
+          }
+        ],
+        "customTables": [
+          {
+            "id": "custom-2-seat-round",
+            "name": "2-Seat Round Table",
+            "kind": "round",
+            "capacity": 2,
+            "width": 60,
+            "height": 60,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-4-seat-round",
+            "name": "4-Seat Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 80,
+            "height": 80,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-6-seat-round",
+            "name": "6-Seat Round Table",
+            "kind": "round",
+            "capacity": 6,
+            "width": 100,
+            "height": 100,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-8-seat-round",
+            "name": "8-Seat Round Table",
+            "kind": "round",
+            "capacity": 8,
+            "width": 120,
+            "height": 120,
+            "fill": "#f8fafc",
+            "stroke": "#3b82f6"
+          },
+          {
+            "id": "custom-2-seat-rect",
+            "name": "2-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 100,
+            "height": 50,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-4-seat-rect",
+            "name": "4-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 4,
+            "width": 140,
+            "height": 70,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-6-seat-rect",
+            "name": "6-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 6,
+            "width": 180,
+            "height": 80,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-8-seat-rect",
+            "name": "8-Seat Rectangle Table",
+            "kind": "rect",
+            "capacity": 8,
+            "width": 200,
+            "height": 90,
+            "fill": "#fef2f2",
+            "stroke": "#ef4444"
+          },
+          {
+            "id": "custom-cocktail-round",
+            "name": "Cocktail Round Table",
+            "kind": "round",
+            "capacity": 4,
+            "width": 70,
+            "height": 70,
+            "fill": "#f0fdf4",
+            "stroke": "#22c55e"
+          },
+          {
+            "id": "custom-buffet-rect",
+            "name": "Buffet Table",
+            "kind": "rect",
+            "capacity": 0,
+            "width": 240,
+            "height": 80,
+            "fill": "#fffbeb",
+            "stroke": "#f59e0b"
+          },
+          {
+            "id": "custom-registration-rect",
+            "name": "Registration Table",
+            "kind": "rect",
+            "capacity": 2,
+            "width": 160,
+            "height": 60,
+            "fill": "#faf5ff",
+            "stroke": "#a855f7"
+          }
+        ],
+        "images": [
+          {
+            "id": "floorplan-bg-10",
+            "src": "/images/floorplan1.png",
+            "alt": "Floorplan background for project 10",
+            "transform": {
+              "width": 863,
+              "height": 773,
+              "scaleX": 1.1,
+              "scaleY": 0.94,
+              "rotation": -3,
+              "x": -84,
+              "y": -22
+            },
+            "visible": true,
+            "createdAt": "2025-09-15T04:50:27.696Z"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -46,12 +46,16 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
         </CardItem>
         <CardItem translateZ="75" className="w-full ">
           <div className="w-full h-48 rounded-xl group-hover/card:shadow-xl overflow-hidden">
-            <FloorplanPreview
-              floorplandata={project.floorplandata}
-              width={320}
-              height={192}
-              className="w-full h-full"
-            />
+            {/* failsafe, since we don't have walls, tables or custom tables supported yet */}
+            {project?.floorplandata &&
+              Object.keys(project.floorplandata).length > 0 && (
+                <FloorplanPreview
+                  floorplandata={project.floorplandata}
+                  width={320}
+                  height={192}
+                  className="w-full h-full"
+                />
+              )}
           </div>
         </CardItem>
         <CardItem className="w-full" translateZ="60">

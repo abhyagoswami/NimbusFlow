@@ -25,7 +25,10 @@ export const ClaimCodePanel: React.FC<Props> = React.memo(
     );
 
     const handleComplete = React.useCallback(() => {
-      if (otp.length === maxLength) onSubmit?.(otp);
+      if (otp.length === maxLength) {
+        onSubmit?.(otp);
+        setOtp("");
+      }
     }, [otp, maxLength, onSubmit]);
 
     return (

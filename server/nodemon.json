@@ -6,7 +6,8 @@
     "middleware/",
     "constants/",
     "models/",
-    "helpers/"
+    "helpers/",
+    "scripts/"
   ],
   "ext": "js,json",
   "ignore": ["node_modules/", "*.test.js", "*.spec.js", "logs/", "*.log"],

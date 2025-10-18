@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/select";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { H4, Small } from "@/components/ui/typography";
+import Typography, { H4, Small } from "@/components/ui/typography";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import {
   Popover,
@@ -128,38 +128,8 @@ const EditProjectDetails: React.FC<EditProjectDetailsProps> = ({
       ? "End date must be after start date"
       : null;
 
-  // Check if form is dirty
-  const isDirty = React.useMemo(() => {
-    const projectStartsAt = project.starts_at
-      ? new Date(project.starts_at)
-      : undefined;
-    const projectEndsAt = project.ends_at
-      ? new Date(project.ends_at)
-      : undefined;
-    const projectStartsAtTime = project.starts_at
-      ? format(new Date(project.starts_at), "HH:mm")
-      : "09:00";
-    const projectEndsAtTime = project.ends_at
-      ? format(new Date(project.ends_at), "HH:mm")
-      : "17:00";
-
-    return (
-      formData.title.trim() !== project.title.trim() ||
-      formData.description.trim() !== (project.description ?? "").trim() ||
-      formData.status !== project.status ||
-      formData.starts_at?.getTime() !== projectStartsAt?.getTime() ||
-      formData.starts_at_time !== projectStartsAtTime ||
-      formData.ends_at?.getTime() !== projectEndsAt?.getTime() ||
-      formData.ends_at_time !== projectEndsAtTime ||
-      formData.timezone !== project.timezone ||
-      formData.venue_name.trim() !== (project.venue_name ?? "").trim() ||
-      formData.venue_address.trim() !== (project.venue_address ?? "").trim() ||
-      formData.venue_info.trim() !== (project.venue_info ?? "").trim()
-    );
-  }, [formData, project]);
-
-  const canSave =
-    isDirty && !titleError && !dateError && !(isSaving ?? localSaving);
+  const canSave = !titleError && !dateError && !(isSaving ?? localSaving);
+  console.log({ canSave, titleError, dateError, isSaving, localSaving });
 
   const handleInputChange = (field: keyof ProjectFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -183,24 +153,29 @@ const EditProjectDetails: React.FC<EditProjectDetailsProps> = ({
     if (!canSave) return;
     try {
       setLocalSaving(true);
-
+      const startsAt =
+        formData.starts_at && formData.starts_at_time
+          ? new Date(
+              `${format(formData.starts_at, "yyyy-MM-dd")}T${formData.starts_at_time}`,
+            ).toISOString()
+          : new Date().toISOString();
+      const endsAt =
+        formData.ends_at && formData.ends_at_time
+          ? new Date(
+              `${format(formData.ends_at, "yyyy-MM-dd")}T${formData.ends_at_time}`,
+            ).toISOString()
+          : new Date(
+              startsAt
+                ? new Date(startsAt).getTime() + 1000
+                : Date.now() + 1000,
+            ).toISOString();
       // Convert dates back to ISO strings for the API
       const saveData = {
         title: formData.title.trim(),
         description: formData.description.trim(),
         status: formData.status,
-        starts_at:
-          formData.starts_at && formData.starts_at_time
-            ? new Date(
-                `${format(formData.starts_at, "yyyy-MM-dd")}T${formData.starts_at_time}`,
-              ).toISOString()
-            : "",
-        ends_at:
-          formData.ends_at && formData.ends_at_time
-            ? new Date(
-                `${format(formData.ends_at, "yyyy-MM-dd")}T${formData.ends_at_time}`,
-              ).toISOString()
-            : "",
+        starts_at: startsAt,
+        ends_at: endsAt,
         timezone: formData.timezone,
         venue_name: formData.venue_name.trim(),
         venue_address: formData.venue_address.trim(),
@@ -341,6 +316,7 @@ const EditProjectDetails: React.FC<EditProjectDetailsProps> = ({
 
                   <div className="grid gap-3">
                     <Label>End Date & Time</Label>
+                    <Typography.Small className="text-destructive">{dateError}</Typography.Small>
                     <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3">
                       <Popover>
                         <PopoverTrigger asChild>

@@ -15,6 +15,9 @@ import { type Mode } from "@/pages/SandboxPage/types/Mode";
 import type { Tool } from "@/pages/SandboxPage/types/Tool";
 import type { Project } from "@/types/Project";
 import React from "react";
+import { useDeleteProject, useUpdateProject } from "@/hooks/useProjects";
+import { useNavigate } from "react-router";
+import { toast } from "sonner";
 
 type SandboxPlaygroundProps = {
   project: Project;
@@ -25,6 +28,30 @@ export const SandboxPlayground = ({ project }: SandboxPlaygroundProps) => {
   const [mode, setMode] = React.useState<Mode>("design");
   const [activeTableId, setActiveTableId] = React.useState<string | null>(null);
   const { data: guests } = useGuestsByEvent(project.id);
+  const updateProjectMutation = useUpdateProject();
+  const deleteProjectMutation = useDeleteProject();
+  const navigate = useNavigate();
+
+  // Convert table assignments to SeatingContext Record<string, Assignment> format
+  const initialAssignments = React.useMemo(() => {
+    const assignments: Record<string, { guestId: string; tableId: string }> =
+      {};
+
+    if (project?.floorplandata?.tables) {
+      project.floorplandata.tables.forEach((table) => {
+        if (table.assignedGuests) {
+          table.assignedGuests.forEach((guestId) => {
+            assignments[guestId] = {
+              guestId,
+              tableId: table.id,
+            };
+          });
+        }
+      });
+    }
+
+    return assignments;
+  }, [project?.floorplandata?.tables]);
 
   const handleToolChange = (selectedTool: Tool) => {
     setTool(selectedTool);
@@ -51,12 +78,30 @@ export const SandboxPlayground = ({ project }: SandboxPlaygroundProps) => {
     venue_info: string;
   }) => {
     console.log("Saving project updates:", updates);
-    // TODO: Implement actual project update API call
+    await updateProjectMutation.mutateAsync({
+      id: project.id,
+      data: updates,
+    });
   };
 
+  const handleDeleteProject = async () => {
+    const p = await deleteProjectMutation.mutateAsync(project.id);
+    await navigate("/projects");
+    setTimeout(() => {
+      toast.success(`Event "${p.title}" deleted successfully`);
+    }, 1000); // manual delay to ensure navigation completes before toast
+  };
+
+  // TODO: confirm the custom tables are initialised to maybe remove ??
   return (
-    <TableProvider initialTableTypes={project.floorplandata.customTables}>
-      <SeatingProvider eventId={project.id} guests={guests ?? []}>
+    <TableProvider
+      initialTableTypes={project?.floorplandata?.customTables ?? []}
+    >
+      <SeatingProvider
+        eventId={project.id}
+        guests={guests ?? []}
+        initialAssignments={initialAssignments}
+      >
         <ResizablePanelGroup direction="horizontal" className="h-full">
           <ResizablePanel defaultSize={25} minSize={10} maxSize={40}>
             <Sidebar
@@ -89,6 +134,7 @@ export const SandboxPlayground = ({ project }: SandboxPlaygroundProps) => {
                 mode={mode}
                 project={project}
                 onSaveProject={handleSaveProject}
+                onDeleteProject={handleDeleteProject}
               />
             </div>
           </ResizablePanel>

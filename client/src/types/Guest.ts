@@ -8,7 +8,8 @@ export type Guest = {
   guest_count: number;
   table_number: number | null;
   tags: string[];
-  constraints: string[];
+  dietary: string[];
+  disability: string[];
   notes: string | null;
   claim_code: string;
   created_at: string;

@@ -1,40 +1,47 @@
-// Placeholder auth, to be refined
+var { PrismaClient } = require("@prisma/client");
+const prisma = new PrismaClient();
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
+const httpError = require("../helpers/http-error");
+const RESPONSE = require("../constants/status-codes");
 
-module.exports = function (req, res, next) {
-  const bearer = req.headers["authorization"];
-
-  if (!bearer) {
-    return res.status(401).json({
-      error: true,
-      message: "Authorization header ('Bearer token') not found",
-    });
+module.exports = async function (req, res, next) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader) {
+    throw httpError(RESPONSE.UNAUTHORIZED, "Authorization header missing");
   }
 
-  const token = bearer.split(" ");
-
-  if (token.length !== 2 || token[0] !== "Bearer") {
-    return res.status(401).json({
-      error: true,
-      message: "Authorization header ('Bearer token') not found",
-    });
+  const token = authHeader.split(" ")[1];
+  if (!token) {
+    throw httpError(RESPONSE.UNAUTHORIZED, "Token missing");
   }
-
-  const tokenValue = token[1];
 
   try {
-    jwt.verify(tokenValue, process.env.JWT_SECRET);
-  } catch (e) {
-    if (e.name === "TokenExpiredError") {
-      return res
-        .status(401)
-        .json({ error: true, message: "JWT token has expired" });
+    // Verify token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    user = await prisma.users.findUnique({
+      where: { id: decoded.userId, email: decoded.email },
+    });
+
+    if (!user.token) {
+      throw httpError(RESPONSE.UNAUTHORIZED, "Invalid token");
+    }
+
+    // Check if token matches the stored hashed token
+    const tokenMatch =
+      crypto.createHash("sha256").update(token).digest("hex") === user.token;
+    if (!tokenMatch) {
+      throw httpError(RESPONSE.UNAUTHORIZED, "Invalid token");
+    }
+
+    req.user = user; // Attach user info to request
+    next();
+  } catch (err) {
+    if (err.name === "TokenExpiredError") {
+      throw httpError(RESPONSE.UNAUTHORIZED, "Token expired");
     } else {
-      return res
-        .status(401)
-        .json({ error: true, message: "Invalid JWT token" });
+      throw httpError(RESPONSE.UNAUTHORIZED, "Invalid token");
     }
   }
-
-  next();
 };

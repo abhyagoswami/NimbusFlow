@@ -805,7 +805,9 @@ export const DocumentationPage: React.FC = () => {
                           <li>Detailed guest information including email</li>
                           <li>Party size and unique claim code</li>
                           <li>Colored status and role indicators</li>
-                          <li>Guest tags and dietary constraints</li>
+                          <li>
+                            Guest tags and dietary/disability requirements
+                          </li>
                           <li>Personal notes and special requirements</li>
                           <li>Smart positioning near table popup</li>
                         </ul>

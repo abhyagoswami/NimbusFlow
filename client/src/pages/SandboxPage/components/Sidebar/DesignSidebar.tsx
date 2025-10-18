@@ -196,7 +196,7 @@ export const DesignSidebar: React.FC<DesignSidebarProps> = ({
         <div className="flex-1 min-h-0">
           <ScrollArea className="h-full">
             <ShowItems
-              tableTypes={tableTypes}
+              tableTypes={tableTypes ?? []}
               activeTableId={activeTableId}
               onTableSelect={onTableSelect}
             />

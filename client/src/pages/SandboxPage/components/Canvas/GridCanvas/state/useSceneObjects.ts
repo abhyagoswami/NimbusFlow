@@ -18,6 +18,7 @@ export const useSceneObjects = (
       assignedCount: table.assignedCount,
       customWidth: table.customWidth,
       customHeight: table.customHeight,
+      assignedGuests: table.assignedGuests ?? [],
     }));
   };
 

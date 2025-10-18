@@ -3,8 +3,57 @@ import type { Project } from "@/types/Project";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import EditProjectDetails from "@/pages/SandboxPage/components/Modals/EditProjectDetails";
-import { Pen, MapPin, Calendar } from "lucide-react";
+import { Pen, MapPin, Calendar, Trash } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
+const DeleteConfirmationDialog = ({
+  title,
+  onConfirm,
+}: {
+  title: string;
+  onConfirm: () => void | Promise<void> | undefined;
+}) => {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button size="icon" variant="destructive" aria-label="Delete project">
+          <Trash className="h-3.5 w-3.5" />
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>
+            Are you sure you want to delete "{title}"?
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            This action cannot be undone. This will permanently delete the event
+            and remove all data from our servers.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            onClick={onConfirm}
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+          >
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+};
 
 type ProjectSaveData = {
   title: string;
@@ -20,7 +69,8 @@ type ProjectSaveData = {
 
 type ProjectHeaderProps = {
   project: Project;
-  onSave?: (updates: ProjectSaveData) => void | Promise<void>;
+  onSave: (updates: ProjectSaveData) => void | Promise<void>;
+  onDelete: () => void | Promise<void>;
 };
 
 const getStatusColor = (status: Project["status"]) => {
@@ -55,7 +105,11 @@ const getStatusIcon = (status: Project["status"]) => {
   }
 };
 
-export const ProjectHeader = ({ project, onSave }: ProjectHeaderProps) => {
+export const ProjectHeader = ({
+  project,
+  onSave,
+  onDelete,
+}: ProjectHeaderProps) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -67,15 +121,21 @@ export const ProjectHeader = ({ project, onSave }: ProjectHeaderProps) => {
           </h2>
         </div>
 
-        <Button
-          size="icon"
-          variant="outline"
-          onClick={() => setOpen(true)}
-          aria-label="Edit project details"
-          className="h-8 w-8 shrink-0 hover:bg-accent/80 transition-colors"
-        >
-          <Pen className="h-3.5 w-3.5" />
-        </Button>
+        <div className="flex gap-2 items-center">
+          <DeleteConfirmationDialog
+            title={project.title}
+            onConfirm={onDelete}
+          />
+          <Button
+            size="icon"
+            variant="outline"
+            onClick={() => setOpen(true)}
+            aria-label="Edit project details"
+            className=""
+          >
+            <Pen className="h-3.5 w-3.5" />
+          </Button>
+        </div>
       </div>
 
       <div className="space-y-2">

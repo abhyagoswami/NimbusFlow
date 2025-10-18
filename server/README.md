@@ -2,7 +2,8 @@
 
 Before proceeding, please make sure you copy DATABASE_URL from `.env.example` to
 an `.env` file. Also populate the URL with relevant fields mentioned in the
-comments.
+comments. Also make sure to follow instructions in `.env.example` to generate a
+random string for JWT secret and paste it in.
 
 ### 1. Start Database and Express Server
 

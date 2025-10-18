@@ -4,5 +4,8 @@ FROM postgres:15
 # Copy manual SQL files into the container for developer access
 COPY ./sql/manual /var/lib/postgresql/manual_sql
 
+# Copy initialisation scripts to the Docker entrypoint directory
+COPY ./sql/initialize /docker-entrypoint-initdb.d
+
 # Ensure proper permissions for PostgreSQL
 RUN chown -R postgres:postgres /var/lib/postgresql/manual_sql

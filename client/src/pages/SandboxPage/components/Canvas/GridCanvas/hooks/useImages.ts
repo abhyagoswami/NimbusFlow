@@ -132,7 +132,7 @@ export const useImages = (
   // Load images from project data when project changes
   useEffect(() => {
     const loadProjectImages = async () => {
-      if (!project?.floorplandata.images) {
+      if (!project?.floorplandata?.images) {
         setImages([]);
         return;
       }
@@ -180,7 +180,7 @@ export const useImages = (
     };
 
     loadProjectImages();
-  }, [project?.id, project?.floorplandata.images, showError]);
+  }, [project?.id, project?.floorplandata?.images, showError]);
 
   // Cleanup on unmount
   useEffect(() => {

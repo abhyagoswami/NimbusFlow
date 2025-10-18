@@ -1,0 +1,288 @@
+{
+  "title": "Jack's Wedding",
+  "description": "Elegant ballroom layout for Jack and Emma's wedding, featuring a central dance floor, guest tables, and a stage for the band.",
+  "org_id": null,
+  "status": "archived",
+  "starts_at": "2025-09-23T04:50:27.690Z",
+  "ends_at": "2025-09-29T04:50:27.690Z",
+  "timezone": "Australia/Brisbane",
+  "venue_name": "Howell, Kling and Wisozk Event Center",
+  "venue_address": "60258 Jace Shore Suite 132",
+  "venue_info": "Autus tutis amaritudo atque tego arma.",
+  "settings": null,
+  "created_at": "2025-04-04T16:19:32.154Z",
+  "updated_at": "2025-07-29T16:15:21.117Z",
+  "active_at": null,
+  "floorplandata": {
+    "walls": [
+      {
+        "id": "wall-1",
+        "start": {
+          "x": -600,
+          "y": -400
+        },
+        "end": {
+          "x": 600,
+          "y": -400
+        }
+      },
+      {
+        "id": "wall-2",
+        "start": {
+          "x": 600,
+          "y": -400
+        },
+        "end": {
+          "x": 600,
+          "y": 400
+        }
+      },
+      {
+        "id": "wall-3",
+        "start": {
+          "x": 600,
+          "y": 400
+        },
+        "end": {
+          "x": -600,
+          "y": 400
+        }
+      },
+      {
+        "id": "wall-4",
+        "start": {
+          "x": -600,
+          "y": 400
+        },
+        "end": {
+          "x": -600,
+          "y": -400
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "table-1",
+        "typeId": "custom-4-seat-round",
+        "x": -440,
+        "y": -240,
+        "rotation": 0,
+        "assignedCount": 6
+      },
+      {
+        "id": "table-2",
+        "typeId": "custom-6-seat-round",
+        "x": -240,
+        "y": -240,
+        "rotation": 0,
+        "assignedCount": 3
+      },
+      {
+        "id": "table-3",
+        "typeId": "custom-4-seat-round",
+        "x": -40,
+        "y": -240,
+        "rotation": 0,
+        "assignedCount": 6
+      },
+      {
+        "id": "table-4",
+        "typeId": "custom-4-seat-round",
+        "x": 160,
+        "y": -240,
+        "rotation": 0,
+        "assignedCount": 2
+      },
+      {
+        "id": "table-5",
+        "typeId": "custom-4-seat-round",
+        "x": 360,
+        "y": -240,
+        "rotation": 0,
+        "assignedCount": 3
+      },
+      {
+        "id": "table-6",
+        "typeId": "custom-4-seat-round",
+        "x": -440,
+        "y": -40,
+        "rotation": 0,
+        "assignedCount": 2
+      },
+      {
+        "id": "table-7",
+        "typeId": "custom-4-seat-round",
+        "x": -240,
+        "y": -40,
+        "rotation": 0,
+        "assignedCount": 3
+      },
+      {
+        "id": "table-8",
+        "typeId": "custom-4-seat-round",
+        "x": 360,
+        "y": -40,
+        "rotation": 0,
+        "assignedCount": 4
+      },
+      {
+        "id": "table-9",
+        "typeId": "custom-6-seat-round",
+        "x": -440,
+        "y": 160,
+        "rotation": 0,
+        "assignedCount": 2
+      },
+      {
+        "id": "table-10",
+        "typeId": "custom-4-seat-round",
+        "x": -240,
+        "y": 160,
+        "rotation": 0,
+        "assignedCount": 6
+      },
+      {
+        "id": "table-11",
+        "typeId": "custom-6-seat-round",
+        "x": 160,
+        "y": 160,
+        "rotation": 0,
+        "assignedCount": 5
+      },
+      {
+        "id": "table-12",
+        "typeId": "custom-6-seat-round",
+        "x": 360,
+        "y": 160,
+        "rotation": 0,
+        "assignedCount": 2
+      }
+    ],
+    "customTables": [
+      {
+        "id": "custom-2-seat-round",
+        "name": "2-Seat Round Table",
+        "kind": "round",
+        "capacity": 2,
+        "width": 60,
+        "height": 60,
+        "fill": "#f8fafc",
+        "stroke": "#3b82f6"
+      },
+      {
+        "id": "custom-4-seat-round",
+        "name": "4-Seat Round Table",
+        "kind": "round",
+        "capacity": 4,
+        "width": 80,
+        "height": 80,
+        "fill": "#f8fafc",
+        "stroke": "#3b82f6"
+      },
+      {
+        "id": "custom-6-seat-round",
+        "name": "6-Seat Round Table",
+        "kind": "round",
+        "capacity": 6,
+        "width": 100,
+        "height": 100,
+        "fill": "#f8fafc",
+        "stroke": "#3b82f6"
+      },
+      {
+        "id": "custom-8-seat-round",
+        "name": "8-Seat Round Table",
+        "kind": "round",
+        "capacity": 8,
+        "width": 120,
+        "height": 120,
+        "fill": "#f8fafc",
+        "stroke": "#3b82f6"
+      },
+      {
+        "id": "custom-2-seat-rect",
+        "name": "2-Seat Rectangle Table",
+        "kind": "rect",
+        "capacity": 2,
+        "width": 100,
+        "height": 50,
+        "fill": "#fef2f2",
+        "stroke": "#ef4444"
+      },
+      {
+        "id": "custom-4-seat-rect",
+        "name": "4-Seat Rectangle Table",
+        "kind": "rect",
+        "capacity": 4,
+        "width": 140,
+        "height": 70,
+        "fill": "#fef2f2",
+        "stroke": "#ef4444"
+      },
+      {
+        "id": "custom-6-seat-rect",
+        "name": "6-Seat Rectangle Table",
+        "kind": "rect",
+        "capacity": 6,
+        "width": 180,
+        "height": 80,
+        "fill": "#fef2f2",
+        "stroke": "#ef4444"
+      },
+      {
+        "id": "custom-8-seat-rect",
+        "name": "8-Seat Rectangle Table",
+        "kind": "rect",
+        "capacity": 8,
+        "width": 200,
+        "height": 90,
+        "fill": "#fef2f2",
+        "stroke": "#ef4444"
+      },
+      {
+        "id": "custom-cocktail-round",
+        "name": "Cocktail Round Table",
+        "kind": "round",
+        "capacity": 4,
+        "width": 70,
+        "height": 70,
+        "fill": "#f0fdf4",
+        "stroke": "#22c55e"
+      },
+      {
+        "id": "custom-buffet-rect",
+        "name": "Buffet Table",
+        "kind": "rect",
+        "capacity": 0,
+        "width": 240,
+        "height": 80,
+        "fill": "#fffbeb",
+        "stroke": "#f59e0b"
+      },
+      {
+        "id": "custom-registration-rect",
+        "name": "Registration Table",
+        "kind": "rect",
+        "capacity": 2,
+        "width": 160,
+        "height": 60,
+        "fill": "#faf5ff",
+        "stroke": "#a855f7"
+      }
+    ],
+    "texts": [
+      {
+        "id": "text-1758001108785",
+        "x": 39.58333333333337,
+        "y": 125.83333333333337,
+        "text": "snadklajsdsa",
+        "fontSize": 36,
+        "fontFamily": "Georgia",
+        "fill": "#a855f7",
+        "rotation": 0,
+        "width": 200,
+        "height": 50
+      }
+    ]
+  }
+}
